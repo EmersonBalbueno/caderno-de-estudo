@@ -1,4 +1,11 @@
 const FONT_SCALES = ["sm", "md", "lg", "xl"];
+const SKINS = ["editorial", "universitario", "acervo"];
+
+const THEME_COLORS = {
+  editorial: { light: "#14384E", dark: "#0F2433" },
+  universitario: { light: "#5D1727", dark: "#360E18" },
+  acervo: { light: "#183B2C", dark: "#0F241B" }
+};
 
 export class A11yAudioManager {
   constructor(initialPrefs) {
@@ -9,6 +16,9 @@ export class A11yAudioManager {
 
   aplicarPreferencias() {
     const root = document.documentElement;
+    const skin = SKINS.includes(this._prefs.skin) ? this._prefs.skin : "editorial";
+    root.setAttribute("data-skin", skin);
+
     if (this._prefs.theme === "light" || this._prefs.theme === "dark") {
       root.setAttribute("data-theme", this._prefs.theme);
     } else {
@@ -17,6 +27,13 @@ export class A11yAudioManager {
 
     const scale = FONT_SCALES.includes(this._prefs.fontScale) ? this._prefs.fontScale : "md";
     root.setAttribute("data-font-scale", scale);
+
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const efetivo = this._prefs.theme === "auto" ? (prefersDark ? "dark" : "light") : this._prefs.theme;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", THEME_COLORS[skin][efetivo === "dark" ? "dark" : "light"]);
+    }
   }
 
   atualizarPrefs(nextPrefs) {
@@ -91,7 +108,8 @@ export class A11yAudioManager {
         correct: { freqStart: 523.25, freqEnd: 659.25, dur: 0.14, wave: "sine" },
         wrong: { freqStart: 260, freqEnd: 196, dur: 0.18, wave: "triangle" },
         hint: { freqStart: 440, freqEnd: 493.88, dur: 0.1, wave: "sine" },
-        flip: { freqStart: 392, freqEnd: 440, dur: 0.08, wave: "sine" }
+        flip: { freqStart: 392, freqEnd: 440, dur: 0.08, wave: "sine" },
+        bell: { freqStart: 659.25, freqEnd: 880, dur: 0.35, wave: "sine" }
       };
 
       const cfg = presets[tipo] || presets.hint;

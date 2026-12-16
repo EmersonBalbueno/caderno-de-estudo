@@ -1,20 +1,123 @@
 const KEY_PREFS = "caderno_estudo_prefs_v1";
 const KEY_PROGRESS = "caderno_estudo_progresso_v1";
 const KEY_IMPORTED = "caderno_estudo_importados_v1";
+const KEY_NOTES = "caderno_estudo_notas_v1";
+const KEY_AGENDA = "caderno_estudo_agenda_v1";
+const KEY_BASES = "caderno_estudo_bases_v1";
+const KEY_FOCUS = "caderno_estudo_foco_v1";
 
 const DEFAULT_PREFS = {
+  skin: "editorial",
   theme: "auto",
   fontScale: "md",
   soundEnabled: true,
   ttsMuted: false
 };
 
+export const DEFAULT_RESEARCH_BASES = [
+  {
+    id: "base-capes",
+    nome: "Portal de Periódicos CAPES",
+    categoria: "artigos",
+    icone: "database",
+    url: "https://www.periodicos.capes.gov.br/",
+    searchUrl: "https://www.periodicos.capes.gov.br/index.php/acervo/buscador.html?q={q}",
+    descricao: "Acervo científico multidisciplinar com acesso institucional (CAFe) para universidades brasileiras.",
+    padrao: true
+  },
+  {
+    id: "base-scielo",
+    nome: "SciELO",
+    categoria: "artigos",
+    icone: "book",
+    url: "https://search.scielo.org/",
+    searchUrl: "https://search.scielo.org/?q={q}&lang=pt",
+    descricao: "Biblioteca eletrônica de periódicos científicos de acesso aberto do Brasil e América Latina.",
+    padrao: true
+  },
+  {
+    id: "base-scholar",
+    nome: "Google Acadêmico",
+    categoria: "artigos",
+    icone: "search",
+    url: "https://scholar.google.com.br/",
+    searchUrl: "https://scholar.google.com.br/scholar?q={q}",
+    descricao: "Busca ampla em artigos, citações, livros acadêmicos e anais de congressos.",
+    padrao: true
+  },
+  {
+    id: "base-doaj",
+    nome: "DOAJ (Open Access Journals)",
+    categoria: "artigos",
+    icone: "database",
+    url: "https://doaj.org/",
+    searchUrl: "https://doaj.org/search/articles?ref=homepage-box&source=%7B%22query%22%3A%7B%22query_string%22%3A%7B%22query%22%3A%22{q}%22%7D%7D%7D",
+    descricao: "Diretório internacional independente de periódicos revisados por pares em acesso aberto.",
+    padrao: true
+  },
+  {
+    id: "base-bdtd",
+    nome: "BDTD (IBICT)",
+    categoria: "teses",
+    icone: "shelf",
+    url: "https://bdtd.ibict.br/",
+    searchUrl: "https://bdtd.ibict.br/vufind/Search/Results?lookfor={q}&type=AllFields",
+    descricao: "Biblioteca Digital Brasileira de Teses e Dissertações defendidas nas universidades do país.",
+    padrao: true
+  },
+  {
+    id: "base-oasisbr",
+    nome: "Oasisbr (IBICT)",
+    categoria: "teses",
+    icone: "shelf",
+    url: "https://oasisbr.ibict.br/",
+    searchUrl: "https://oasisbr.ibict.br/vufind/Search/Results?lookfor={q}&type=AllFields",
+    descricao: "Portal brasileiro de publicações e dados científicos em acesso aberto (repositórios e revistas).",
+    padrao: true
+  },
+  {
+    id: "base-openlibrary",
+    nome: "Open Library / Internet Archive",
+    categoria: "livros",
+    icone: "book",
+    url: "https://openlibrary.org/",
+    searchUrl: "https://openlibrary.org/search?q={q}",
+    descricao: "Catálogo aberto de livros clássicos, obras de referência e edições digitais.",
+    padrao: true
+  },
+  {
+    id: "base-crossref",
+    nome: "Crossref Metadata Search",
+    categoria: "especializada",
+    icone: "bookmark",
+    url: "https://search.crossref.org/",
+    searchUrl: "https://search.crossref.org/?q={q}&from_ui=yes",
+    descricao: "Verificação de DOI, autoria e metadados bibliográficos oficiais (útil contra alucinações).",
+    padrao: true
+  },
+  {
+    id: "base-brapci",
+    nome: "BRAPCI",
+    categoria: "especializada",
+    icone: "database",
+    url: "https://brapci.inf.br/",
+    searchUrl: "https://brapci.inf.br/index.php/res/?q={q}",
+    descricao: "Base de Dados em Ciência da Informação, Biblioteconomia, Arquivologia e Museologia.",
+    padrao: true
+  }
+];
+
 function safeReadJSON(key, fallback) {
   try {
     const raw = window.localStorage.getItem(key);
     if (!raw) return structuredClone(fallback);
     const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === "object" ? parsed : structuredClone(fallback);
+    if (Array.isArray(fallback)) {
+      return Array.isArray(parsed) ? parsed : structuredClone(fallback);
+    }
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? parsed
+      : structuredClone(fallback);
   } catch {
     return structuredClone(fallback);
   }
@@ -80,6 +183,95 @@ export function removeImportedDeck(baralhoId) {
     return safeWriteJSON(KEY_IMPORTED, map);
   }
   return false;
+}
+
+/* --- APONTAMENTOS & FICHAMENTO --- */
+export function getNotes() {
+  return safeReadJSON(KEY_NOTES, []);
+}
+
+export function saveNotes(list) {
+  return safeWriteJSON(KEY_NOTES, Array.isArray(list) ? list : []);
+}
+
+/* --- CALENDÁRIO & AGENDA --- */
+export function getAgendaEvents() {
+  return safeReadJSON(KEY_AGENDA, []);
+}
+
+export function saveAgendaEvents(list) {
+  return safeWriteJSON(KEY_AGENDA, Array.isArray(list) ? list : []);
+}
+
+/* --- BASES DE PESQUISA --- */
+export function getResearchBases() {
+  const saved = safeReadJSON(KEY_BASES, null);
+  if (Array.isArray(saved) && saved.length > 0) {
+    return saved;
+  }
+  return structuredClone(DEFAULT_RESEARCH_BASES);
+}
+
+export function saveResearchBases(list) {
+  return safeWriteJSON(KEY_BASES, Array.isArray(list) ? list : []);
+}
+
+/* --- REGISTRO DE FOCO (POMODORO) --- */
+export function getFocusStats() {
+  return safeReadJSON(KEY_FOCUS, { porDia: {} });
+}
+
+export function incrementFocusDay(isoDate) {
+  const stats = getFocusStats();
+  if (!stats.porDia || typeof stats.porDia !== "object") {
+    stats.porDia = {};
+  }
+  stats.porDia[isoDate] = (Number(stats.porDia[isoDate]) || 0) + 1;
+  safeWriteJSON(KEY_FOCUS, stats);
+  return stats;
+}
+
+/* --- BACKUP PORTÁTIL COMPLETO --- */
+export function exportarBackupCompleto() {
+  return {
+    backupVersion: "2.0.0",
+    exportadoEm: new Date().toISOString(),
+    app: "Caderno de Estudo",
+    prefs: getPrefs(),
+    progresso: getAllProgress(),
+    baralhosImportados: getImportedDecksMap(),
+    anotacoes: getNotes(),
+    agenda: getAgendaEvents(),
+    basesPesquisa: getResearchBases(),
+    foco: getFocusStats()
+  };
+}
+
+export function restaurarBackupCompleto(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    return { ok: false, erro: "Arquivo de backup inválido." };
+  }
+  if (data.app !== "Caderno de Estudo" || typeof data.backupVersion !== "string") {
+    return { ok: false, erro: "Este arquivo não é um backup válido do Caderno de Estudo." };
+  }
+
+  if (data.prefs && typeof data.prefs === "object") safeWriteJSON(KEY_PREFS, { ...DEFAULT_PREFS, ...data.prefs });
+  if (data.progresso && typeof data.progresso === "object") safeWriteJSON(KEY_PROGRESS, data.progresso);
+  if (data.baralhosImportados && typeof data.baralhosImportados === "object") {
+    const validos = {};
+    for (const [id, deck] of Object.entries(data.baralhosImportados)) {
+      if (validarBaralhoJSON(deck).valido) {
+        validos[id] = deck;
+      }
+    }
+    safeWriteJSON(KEY_IMPORTED, validos);
+  }
+  if (Array.isArray(data.anotacoes)) safeWriteJSON(KEY_NOTES, data.anotacoes);
+  if (Array.isArray(data.agenda)) safeWriteJSON(KEY_AGENDA, data.agenda);
+  if (Array.isArray(data.basesPesquisa)) safeWriteJSON(KEY_BASES, data.basesPesquisa);
+  if (data.foco && typeof data.foco === "object") safeWriteJSON(KEY_FOCUS, data.foco);
+
+  return { ok: true };
 }
 
 export function validarBaralhoJSON(data) {

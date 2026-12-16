@@ -1,5 +1,5 @@
-const CACHE_SHELL = "caderno-estudo-shell-v1";
-const CACHE_DATA = "caderno-estudo-data-v1";
+const CACHE_SHELL = "caderno-estudo-shell-v3";
+const CACHE_DATA = "caderno-estudo-data-v3";
 
 const SHELL_ASSETS = [
   "./",
@@ -10,12 +10,14 @@ const SHELL_ASSETS = [
   "./assets/js/storage.js",
   "./assets/js/study-engine.js",
   "./assets/js/a11y-tts.js",
+  "./assets/js/workspace.js",
   "./assets/js/app.js",
   "./assets/icons/icon.svg",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
   "./estudos/index.json",
-  "./estudos/exemplo-modelo.json"
+  "./estudos/exemplo-modelo.json",
+  "./estudos/baralho-mattos-prudencio-2026-sr-ia.json"
 ];
 
 self.addEventListener("install", (event) => {

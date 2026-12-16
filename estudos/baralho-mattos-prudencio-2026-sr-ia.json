@@ -1,0 +1,738 @@
+{
+  "schemaVersion": "1.0.0",
+  "baralho": {
+    "id": "mattos-prudencio-2026-sr-ia",
+    "titulo": "Serviço de referência de bibliotecas universitárias e inteligência artificial: usos e perspectivas",
+    "disciplina": "Serviço de Referência (Teste)",
+    "periodo": "2026.2",
+    "prova": "Artigo-Teste",
+    "artigoBase": {
+      "referencia": "MATTOS, Julia Machado Monteiro de; PRUDENCIO, Dayanne da Silva. Serviço de referência de bibliotecas universitárias e inteligência artificial: usos e perspectivas. Revista Brasileira de Biblioteconomia e Documentação, São Paulo, v. 22, p. 1-23, 2026. DOI: 10.58876/rbbd.2026.2212164.",
+      "observacao": "Metadados de disciplina, período e prova preenchidos provisoriamente para teste da dinâmica do app."
+    },
+    "tags": [
+      "serviço de referência",
+      "inteligência artificial",
+      "biblioteca universitária",
+      "RBBD 2026",
+      "alucinações"
+    ],
+    "atualizadoEm": "2026-12-16"
+  },
+  "cartas": [
+    {
+      "id": "sria-001",
+      "codigo": "SRIA-01",
+      "tema": "Objetivo e justificativa do estudo",
+      "dificuldade": "facil",
+      "enunciado": "Qual é o objetivo central declarado por Mattos e Prudencio (2026) no artigo e qual lacuna justifica a pesquisa?",
+      "respostaAberta": "Analisar as aplicações da inteligência artificial no serviço de referência de bibliotecas universitárias brasileiras, identificando desafios e percepções dos bibliotecários, diante da escassez de estudos nacionais sobre o tema.",
+      "quiz": {
+        "alternativas": {
+          "A": "Desenvolver um chatbot próprio para substituir o atendimento presencial nas bibliotecas das universidades federais.",
+          "B": "Analisar as aplicações da IA no serviço de referência de bibliotecas universitárias brasileiras, identificando desafios e percepções dos bibliotecários, dada a escassez de estudos nacionais.",
+          "C": "Comparar o orçamento de infraestrutura de IA entre bibliotecas públicas municipais e bibliotecas escolares brasileiras.",
+          "D": "Elaborar uma norma técnica brasileira obrigatória para substituir a ISO/IEC 42001 nas universidades."
+        },
+        "gabarito": "B",
+        "eliminarNo5050": [
+          "A",
+          "D"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Pense no diagnóstico que as autoras fazem ao contrastar a literatura internacional com o cenário científico brasileiro.",
+        "pistaArtigo": "Seção 1 (Introdução), parte final da justificativa e objetivo do estudo."
+      },
+      "verso": {
+        "justificativaCorreta": "As autoras afirmam que, embora haja estudos internacionais variados sobre IA em bibliotecas, no cenário brasileiro a produção sobre IA aplicada ao serviço de referência é escassa, justificando o objetivo de analisar suas aplicações, desafios e percepções dos bibliotecários em bibliotecas universitárias brasileiras.",
+        "errosDasDemais": {
+          "A": "O estudo não propõe desenvolver chatbot nem substituir o atendimento presencial.",
+          "C": "O recorte é de bibliotecas universitárias brasileiras (em especial universidades federais na pesquisa de campo), não públicas municipais ou escolares.",
+          "D": "O artigo não tem o objetivo de criar norma técnica substitutiva à ISO/IEC 42001."
+        },
+        "fonteArtigo": {
+          "referencia": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Resumo, p. 1; Seção 1 (Introdução), p. 3"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "sria-002",
+      "codigo": "SRIA-02",
+      "tema": "Conceito de mundo VUCA",
+      "dificuldade": "facil",
+      "enunciado": "Na Introdução, as autoras mobilizam o acrônimo VUCA para contextualizar o ambiente contemporâneo das bibliotecas universitárias. O que significa VUCA e qual sua origem mencionada no texto?",
+      "respostaAberta": "Significa Volatility, Uncertainty, Complexity e Ambiguity (volátil, incerto, complexo e ambíguo), termo criado pelo exército dos Estados Unidos para descrever o mundo pós-Guerra Fria.",
+      "quiz": {
+        "alternativas": {
+          "A": "Virtual, Unificado, Conectado e Automatizado; criado pela IFLA em 2024.",
+          "B": "Variável, Urbano, Computacional e Algorítmico; formalizado na Conferência de Dartmouth em 1956.",
+          "C": "Verificável, Universal, Colaborativo e Acessível; proposto por Ranganathan em 1940.",
+          "D": "Volátil, Incerto, Complexo e Ambíguo; criado pelo exército dos Estados Unidos para descrever o mundo pós-Guerra Fria."
+        },
+        "gabarito": "D",
+        "eliminarNo5050": [
+          "A",
+          "C"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "O acrônimo vem do inglês e descreve um cenário de rápidas e imprevisíveis mudanças que exige adaptabilidade e resiliência.",
+        "pistaArtigo": "Seção 1 (Introdução), segundo parágrafo (com citação a Prudencio, 2025)."
+      },
+      "verso": {
+        "justificativaCorreta": "O texto define VUCA como acrônimo de Volatility, Uncertainty, Complexity e Ambiguity (volátil, incerto, complexo e ambíguo), criado pelo exército dos EUA no contexto pós-Guerra Fria e hoje usado para caracterizar um ambiente de mudanças rápidas e imprevisíveis.",
+        "errosDasDemais": {
+          "A": "Não é acrônimo criado pela IFLA nem se refere a conectividade ou automação.",
+          "B": "A Conferência de Dartmouth (1956) marca a formalização do termo Inteligência Artificial, não de VUCA.",
+          "C": "Ranganathan (1940) é citado pela fundamentação do serviço de referência, não pelo termo VUCA."
+        },
+        "fonteArtigo": {
+          "referencia": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 1 (Introdução), p. 2"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "sria-003",
+      "codigo": "SRIA-03",
+      "tema": "Definição de Serviço de Referência e SRV",
+      "dificuldade": "facil",
+      "enunciado": "Segundo a fundamentação teórica do artigo, qual é a principal diferença operacional trazida pelo Serviço de Referência Virtual (SRV) em relação ao modelo presencial tradicional?",
+      "respostaAberta": "O SRV enfatiza a interação remota, síncrona ou assíncrona, entre bibliotecários e usuários por meio de ferramentas digitais (como chats, videoconferências e e-mails), superando barreiras geográficas e limitações presenciais.",
+      "quiz": {
+        "alternativas": {
+          "A": "O SRV elimina o papel do bibliotecário e restringe o atendimento exclusivamente a respostas automáticas sem mediação.",
+          "B": "O SRV limita-se a interações síncronas por telefone, excluindo e-mail e chats digitais.",
+          "C": "O SRV baseia-se na interação remota, síncrona ou assíncrona, por ferramentas digitais como chats, videoconferências e e-mails, ampliando o atendimento além de barreiras geográficas.",
+          "D": "O SRV já substituiu completamente o serviço de referência presencial, que deixou de ser o mais desenvolvido no Brasil."
+        },
+        "gabarito": "C",
+        "eliminarNo5050": [
+          "A",
+          "B"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Observe se o atendimento remoto pode ocorrer tanto em tempo real quanto em momentos distintos e se o presencial deixou de predominar no Brasil.",
+        "pistaArtigo": "Seção 3 (Serviço de Referência e a Inteligência Artificial), discussão sobre TICs e SRV."
+      },
+      "verso": {
+        "justificativaCorreta": "Com base em RUSA (2017) e ALA (2021), o artigo define o SRV pela ênfase na interação remota, síncrona ou assíncrona, via chats, videoconferências e e-mails, expandindo o atendimento para além de barreiras geográficas ou limitações presenciais.",
+        "errosDasDemais": {
+          "A": "O SRV envolve interação entre bibliotecários e usuários; o texto destaca que a automação não deve substituir a mediação humana.",
+          "B": "O SRV inclui interações síncronas e assíncronas, citando explicitamente chats, videoconferências e e-mails.",
+          "D": "O próprio artigo ressalta que o serviço de referência presencial/tradicional continua sendo o mais desenvolvido nas bibliotecas brasileiras."
+        },
+        "fonteArtigo": {
+          "referencia": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 3, p. 7"
+        },
+        "fontesComplementares": [
+          {
+            "referencia": "RUSA; ALA (2017; 2021) — Guidelines for Implementing and Maintaining Virtual Reference Services / Definitions of Reference",
+            "observacao": "Diretrizes citadas pelas autoras no artigo (p. 7 e Referências, p. 19 e 22); não consultadas diretamente fora do texto-base."
+          }
+        ]
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "sria-004",
+      "codigo": "SRIA-04",
+      "tema": "Marcos históricos da Inteligência Artificial",
+      "dificuldade": "facil",
+      "enunciado": "Quais dois marcos históricos dos anos 1950 são destacados na Seção 3.1 como inaugurais para a avaliação de comportamento inteligente e para a formalização do termo 'Inteligência Artificial'?",
+      "respostaAberta": "O Teste de Turing, proposto por Alan Turing em 1950, e a Conferência de Dartmouth, em 1956, quando John McCarthy introduziu o termo 'Inteligência Artificial'.",
+      "quiz": {
+        "alternativas": {
+          "A": "O Teste de Turing (1950), proposto por Alan Turing, e a Conferência de Dartmouth (1956), onde John McCarthy introduziu o termo 'Inteligência Artificial'.",
+          "B": "A criação do sistema Eliza (1950) e o lançamento do IBM Watson (1956).",
+          "C": "A publicação da ISO/IEC 42001 (1950) e a criação do robô Xiaotu (1956).",
+          "D": "A formulação das leis da robótica por John McCarthy (1950) e o Teste de Turing na Conferência de Dartmouth (1956)."
+        },
+        "gabarito": "A",
+        "eliminarNo5050": [
+          "B",
+          "C"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Associe corretamente o matemático de 1950 ao teste de comportamento inteligente e o pesquisador de 1956 à conferência que batizou o campo.",
+        "pistaArtigo": "Seção 3.1 (Inteligência Artificial: breves apontamentos conceituais e histórico de desenvolvimento), primeiro parágrafo."
+      },
+      "verso": {
+        "justificativaCorreta": "A Seção 3.1 aponta o Teste de Turing (1950), proposto por Alan Turing como critério de avaliação de comportamento inteligente, e a Conferência de Dartmouth (1956), que formalizou a disciplina com a introdução do termo 'Inteligência Artificial' por John McCarthy.",
+        "errosDasDemais": {
+          "B": "Eliza é situado no Verão da IA (final dos anos 1950 a 1970) e o IBM Watson aparece como exemplo contemporâneo de Deep Learning.",
+          "C": "Ambos são marcos recentes (ISO/IEC 42001 de 2023/2024 e Xiaotu citado em Yao et al., 2015).",
+          "D": "As leis da robótica são atribuídas a Isaac Asimov, e o Teste de Turing ocorreu em 1950, antes de Dartmouth (1956)."
+        },
+        "fonteArtigo": {
+          "referencia": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 3.1, p. 9"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "sria-005",
+      "codigo": "SRIA-05",
+      "tema": "Subcampos da Inteligência Artificial",
+      "dificuldade": "facil",
+      "enunciado": "Na caracterização dos subcampos da IA apresentada no artigo, qual deles permite aos sistemas analisar, interpretar e gerar linguagem humana em texto ou voz, sendo usado em tradução automática, assistentes virtuais e chatbots?",
+      "respostaAberta": "Processamento de Linguagem Natural (PLN).",
+      "quiz": {
+        "alternativas": {
+          "A": "Robótica autônoma.",
+          "B": "Banco de dados relacional estruturado.",
+          "C": "Análise de conteúdo mista.",
+          "D": "Processamento de Linguagem Natural (PLN)."
+        },
+        "gabarito": "D",
+        "eliminarNo5050": [
+          "B",
+          "C"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Pense no subcampo diretamente ligado à compreensão e produção de texto e fala humana.",
+        "pistaArtigo": "Seção 3.1, parágrafos que descrevem ML, DL, RNA, PLN e Robótica."
+      },
+      "verso": {
+        "justificativaCorreta": "O texto define o Processamento de Linguagem Natural (PLN) como o subcampo que permite aos sistemas analisar, interpretar e gerar linguagem humana em formato de texto ou voz, aplicado em tradução automática, assistentes virtuais e chatbots.",
+        "errosDasDemais": {
+          "A": "A Robótica dedica-se à concepção e construção de robôs capazes de interagir com o ambiente e executar tarefas com autonomia.",
+          "B": "Bancos relacionais são citados na classificação de dados estruturados, não como subcampo de linguagem da IA.",
+          "C": "Análise de conteúdo (Bardin) com modelo misto (Laville e Dionne) é técnica metodológica usada pelas autoras na pesquisa."
+        },
+        "fonteArtigo": {
+          "referencia": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 3.1, p. 10-11"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "sria-006",
+      "codigo": "SRIA-06",
+      "tema": "Demanda por capacitação nos resultados",
+      "dificuldade": "facil",
+      "enunciado": "Na pesquisa de campo realizada com bibliotecários de universidades federais, qual percentual de participantes manifestou interesse em receber treinamentos sobre o uso de IA no serviço de referência?",
+      "respostaAberta": "100% dos participantes expressaram desejo por formação sobre o uso de IA no serviço de referência, motivados sobretudo por encontrar fontes relevantes (29%) e brainstorming de pesquisas (28%).",
+      "quiz": {
+        "alternativas": {
+          "A": "22% dos participantes.",
+          "B": "61% dos participantes.",
+          "C": "100% dos participantes.",
+          "D": "48% dos participantes."
+        },
+        "gabarito": "C"
+      },
+      "ajudas": {
+        "dicaConceitual": "Na discussão dos resultados, as autoras descrevem essa demanda por capacitação como 'unânime'.",
+        "pistaArtigo": "Seção 4 (Resultados), trecho sobre interesse em treinamentos e motivações."
+      },
+      "verso": {
+        "justificativaCorreta": "Os resultados indicam que 100% dos respondentes expressaram desejo por formação sobre IA no serviço de referência, destacando como principais motivações encontrar fontes relevantes (29%) e brainstorming de pesquisas (28%).",
+        "errosDasDemais": {
+          "A": "22% corresponde à parcela de instituições que efetivamente aplicam IA no serviço de referência.",
+          "B": "61% refere-se à parcela de bibliotecas centrais, à familiaridade com IA e ao uso de assistentes virtuais de apoio.",
+          "D": "48% é o percentual de respondentes que afirmaram nunca ter utilizado sistemas de recomendação baseados em IA."
+        },
+        "fonteArtigo": {
+          "referencia": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 4 (Resultados), p. 15; Seção 4.1 (Discussão), p. 17"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "sria-007",
+      "codigo": "SRIA-07",
+      "tema": "Recorte temporal na pesquisa bibliográfica",
+      "dificuldade": "media",
+      "enunciado": "Por que as autoras adotaram recortes temporais distintos na coleta bibliográfica — 1972 a 2023 na BRAPCI e 2013 a 2023 na Web of Science e na Scopus?",
+      "respostaAberta": "Para adequar a busca às características de cada fonte: na BRAPCI, buscou-se um recorte amplo desde os primeiros registros para acompanhar a trajetória nacional; na Web of Science e na Scopus, priorizou-se a produção internacional mais recente sobre IA no serviço de referência.",
+      "quiz": {
+        "alternativas": {
+          "A": "Porque a Web of Science e a Scopus não possuem registros anteriores a 2013 em Ciência da Informação.",
+          "B": "Para adequar a busca às características de cada base: recorte amplo na BRAPCI (trajetória nacional desde os primeiros registros) e recorte mais recente na Web of Science e Scopus (produção internacional atual).",
+          "C": "Porque a BRAPCI só permite exportação de metadados em períodos superiores a 50 anos.",
+          "D": "Porque as autoras aplicaram o mesmo critério temporal na Scopus e na BRAPCI, mas houve perda de dados de 1972 a 2012."
+        },
+        "gabarito": "B",
+        "eliminarNo5050": [
+          "C",
+          "D"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "As autoras explicam que não queriam impor o mesmo período a bases diferentes, mas respeitar o tipo de produção recuperável em cada uma.",
+        "pistaArtigo": "Seção 2 (Procedimentos Metodológicos), parágrafos sobre cobertura temporal das bases."
+      },
+      "verso": {
+        "justificativaCorreta": "O artigo esclarece que na BRAPCI o período de 1972 a 2023 visou contemplar a produção nacional desde os primeiros registros e compreender a trajetória do tema no Brasil, enquanto na Web of Science e na Scopus (2013 a 2023) priorizou-se a produção internacional mais recente.",
+        "errosDasDemais": {
+          "A": "A escolha foi metodológica para priorizar literatura internacional recente, não por ausência de registros anteriores nessas bases.",
+          "C": "O artigo não menciona nenhuma limitação técnica de exportação na BRAPCI.",
+          "D": "As autoras afirmam explicitamente que a delimitação não teve a finalidade de aplicar o mesmo critério às diferentes bases."
+        },
+        "fonteArtigo": {
+          "referencia": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 2 (Procedimentos Metodológicos), p. 4"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "sria-008",
+      "codigo": "SRIA-08",
+      "tema": "Composição da amostra e procedimentos éticos",
+      "dificuldade": "media",
+      "enunciado": "Sobre o mapeamento, a aplicação do questionário e os cuidados éticos da pesquisa de campo, qual alternativa descreve corretamente os procedimentos adotados no estudo?",
+      "respostaAberta": "Mapeou-se via e-MEC 52 universidades federais com bacharelado ativo em Biblioteconomia (contabilizando cada instituição uma única vez); 41 foram contatadas por e-mail com questionário de 30 questões fechadas (Microsoft Forms), obtendo-se 23 respostas completas; o estudo seguiu as Resoluções CNS nº 466/2012 e nº 510/2016 e foi aprovado pelo CEP da UFF.",
+      "quiz": {
+        "alternativas": {
+          "A": "Foram mapeadas 52 universidades federais com bacharelado ativo em Biblioteconomia no e-MEC (cada instituição contada uma única vez), 41 foram contatadas e 23 responderam integralmente ao questionário de 30 questões fechadas, com aprovação ética do CEP/UFF.",
+          "B": "Foram incluídas todas as 52 universidades federais e estaduais do país, contando separadamente cada turno e modalidade EaD da mesma universidade, com 41 respostas completas.",
+          "C": "O questionário continha 30 questões abertas processadas em software estatístico especializado, dispensando submissão ao Comitê de Ética por envolver apenas bibliotecários.",
+          "D": "Das 23 unidades respondentes, 5 foram excluídas da análise por deixarem questões em branco no formulário do Microsoft Forms."
+        },
+        "gabarito": "A",
+        "eliminarNo5050": [
+          "C",
+          "D"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Lembre-se do exemplo da UNIRIO (vários turnos/modalidades contados como uma instituição) e do funil 52 → 41 → 23.",
+        "pistaArtigo": "Seção 2 (Procedimentos Metodológicos) e início da Seção 4 (Resultados)."
+      },
+      "verso": {
+        "justificativaCorreta": "As autoras selecionaram apenas universidades federais com bacharelado ativo em Biblioteconomia via e-MEC (52 instituições, contando cada IES uma única vez), contataram 41 (por indisponibilidade de e-mail nos sites das demais) com 30 questões fechadas no Microsoft Forms, receberam 23 respostas completas (sem exclusões) e tiveram aprovação do CEP/UFF (parecer nº 059474/2024) conforme as Resoluções CNS 466/2012 e 510/2016.",
+        "errosDasDemais": {
+          "B": "O recorte incluiu apenas universidades federais, contabilizou cada universidade uma única vez (caso citado da UNIRIO) e teve 23 respostas, não 41.",
+          "C": "As 30 questões eram fechadas, tabuladas no Excel sem software específico de análise, e houve submissão e aprovação no CEP/UFF.",
+          "D": "O artigo destaca que nenhuma questão deixou de ser respondida e nenhum participante foi excluído."
+        },
+        "fonteArtigo": {
+          "referencia": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 2, p. 5-6 (incl. nota 1); Seção 4, p. 13"
+        },
+        "fontesComplementares": [
+          {
+            "referencia": "Conselho Nacional de Saúde — Resoluções nº 466/2012 e nº 510/2016",
+            "observacao": "Normativas éticas brasileiras para pesquisa com seres humanos citadas pelas autoras (p. 6); não consultadas diretamente fora do artigo."
+          }
+        ]
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "sria-009",
+      "codigo": "SRIA-09",
+      "tema": "As 'Quatro Estações da IA'",
+      "dificuldade": "media",
+      "enunciado": "Na retrospectiva histórica baseada em Haenlein e Kaplan (2019), o que caracterizou o segundo Verão (era de ouro) e o subsequente Outono da IA?",
+      "respostaAberta": "O segundo Verão (final dos anos 1970 e anos 1980) foi marcado pelo avanço e aplicação comercial dos sistemas especialistas; o Outono (anos 1990) resultou das limitações dos sistemas baseados em regras algorítmicas, impulsionando a retomada do interesse em Redes Neurais Artificiais e Deep Learning.",
+      "quiz": {
+        "alternativas": {
+          "A": "O segundo Verão ocorreu nos anos 1940 com o Teste de Turing, e o Outono ocorreu nos anos 1960 devido aos cortes de financiamento.",
+          "B": "O segundo Verão e o Outono correspondem ao mesmo período (anos 1950), marcado pelo desenvolvimento exclusivo do sistema Eliza.",
+          "C": "O segundo Verão (anos 1990) consolidou o ChatGPT nas bibliotecas, e o Outono (anos 2000) marcou o abandono definitivo das redes neurais.",
+          "D": "O segundo Verão (final dos anos 1970 e anos 1980) teve foco nos sistemas especialistas aplicados comercialmente; o Outono (anos 1990) expôs as limitações dos sistemas baseados em regras algorítmicas, impulsionando o interesse em RNA e Deep Learning."
+        },
+        "gabarito": "D",
+        "eliminarNo5050": [
+          "A",
+          "C"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Relacione os anos 1980 aos sistemas especialistas e os anos 1990 à crise dos sistemas baseados em regras.",
+        "pistaArtigo": "Seção 3.1, parágrafos sobre o segundo Verão e o Outono da IA."
+      },
+      "verso": {
+        "justificativaCorreta": "Segundo o artigo, o segundo Verão (final dos anos 1970 e anos 1980), chamado de era de ouro, foi marcado pela aplicação comercial de sistemas especialistas (marketing e automação). Nos anos 1990, o Outono da IA decorreu das limitações de sistemas baseados em regras algorítmicas, impulsionando o interesse em RNA e Deep Learning.",
+        "errosDasDemais": {
+          "A": "Os anos 1940-1950 correspondem à primeira Primavera, e os anos 1960 ao primeiro Inverno da IA.",
+          "B": "Eliza e General Problem Solver pertencem ao primeiro Verão (final dos anos 1950 a 1970).",
+          "C": "Os anos 2000 até o presente são descritos como uma nova Primavera marcada justamente pelo avanço do Deep Learning e das redes neurais profundas."
+        },
+        "fonteArtigo": {
+          "referencia": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 3.1, p. 9-10"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "sria-010",
+      "codigo": "SRIA-10",
+      "tema": "Tipologia de dados na infraestrutura de IA",
+      "dificuldade": "media",
+      "enunciado": "Com base em Taulli (2020), como o artigo classifica os três tipos de dados que sustentam a infraestrutura de IA e qual exige técnicas avançadas como RNA e modelos de linguagem natural?",
+      "respostaAberta": "Divide em dados estruturados (tabelas relacionais), semiestruturados (formatos como XML e JSON, com metadados) e não estruturados (imagens, vídeos e textos livres), sendo estes últimos os que demandam RNA e modelos de linguagem natural para interpretação contextual.",
+      "quiz": {
+        "alternativas": {
+          "A": "Dados primários, secundários e terciários; os primários exigem apenas tabelas relacionais.",
+          "B": "Dados estruturados (tabelas relacionais), semiestruturados (como XML e JSON, com metadados) e não estruturados (imagens, vídeos e textos livres), sendo os não estruturados os que demandam RNA e modelos de linguagem natural.",
+          "C": "Dados estruturados (XML e JSON), semiestruturados (vídeos e imagens) e não estruturados (bancos de dados relacionais).",
+          "D": "Dados abertos, restritos e criptografados; apenas os dados criptografados utilizam Aprendizado Profundo."
+        },
+        "gabarito": "B",
+        "eliminarNo5050": [
+          "A",
+          "D"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Pense onde se encaixam formatos com metadados (como XML e JSON) versus textos livres, imagens e vídeos.",
+        "pistaArtigo": "Seção 3.1, parágrafo sobre infraestrutura de dados (Taulli, 2020)."
+      },
+      "verso": {
+        "justificativaCorreta": "O texto distingue dados estruturados (tabelas relacionais/bancos tradicionais), semiestruturados (XML e JSON, contendo metadados que facilitam a categorização) e não estruturados (imagens, vídeos e textos livres), destacando que estes últimos demandam técnicas avançadas como RNA e modelos de linguagem natural.",
+        "errosDasDemais": {
+          "A": "Essa classificação de fontes de informação não é a tipologia de dados computacionais apresentada com base em Taulli (2020).",
+          "C": "Inverte as categorias: XML e JSON são semiestruturados, bancos relacionais são estruturados e vídeos/imagens são não estruturados.",
+          "D": "Não corresponde à classificação de dados tratada na Seção 3.1."
+        },
+        "fonteArtigo": {
+          "referencia": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 3.1, p. 10"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "sria-011",
+      "codigo": "SRIA-11",
+      "tema": "Uso geral de IA vs. adoção no Serviço de Referência",
+      "dificuldade": "media",
+      "enunciado": "Os resultados da pesquisa de campo mostram onde a IA aparece com mais frequência nas bibliotecas universitárias pesquisadas em comparação com sua aplicação efetiva no serviço de referência. Qual alternativa reflete corretamente esses dados?",
+      "respostaAberta": "O uso mais frequente nas bibliotecas ocorre em marketing e divulgação (40%), enquanto atividades técnicas somam 10%. Especificamente no serviço de referência, 78% relatam não utilizar IA e apenas 22% a aplicam.",
+      "quiz": {
+        "alternativas": {
+          "A": "O uso mais frequente ocorre na catalogação e indexação (40%), enquanto 78% já aplicam IA no serviço de referência.",
+          "B": "A adoção no serviço de referência já atinge 96%, superando o uso em marketing e divulgação (22%).",
+          "C": "O uso mais frequente nas bibliotecas ocorre em marketing e divulgação (40%), atividades técnicas como catalogação e indexação somam 10%, e no serviço de referência 78% não utilizam IA contra 22% que aplicam.",
+          "D": "Nenhuma biblioteca pesquisada utiliza IA em marketing ou em atividades técnicas, concentrando 100% dos usos na descoberta de redes de citação."
+        },
+        "gabarito": "C",
+        "eliminarNo5050": [
+          "A",
+          "D"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Na discussão, as autoras observam que a IA tem sido mais apropriada em atividades periféricas/operacionais do que no núcleo do serviço de referência.",
+        "pistaArtigo": "Seção 4 (Resultados), terceiro e quarto parágrafos da página 14."
+      },
+      "verso": {
+        "justificativaCorreta": "Os dados mostram que o uso mais frequente de IA nas bibliotecas pesquisadas está em marketing e divulgação (40%), frente a 10% em atividades como resumos, indexação, catalogação, classificação, normalização e desenvolvimento de coleções; no serviço de referência, 78% não aplicam IA e apenas 22% aplicam.",
+        "errosDasDemais": {
+          "A": "Inverte os percentuais: catalogação/indexação e demais tarefas técnicas somam 10%, e 78% é quem NÃO utiliza IA no serviço de referência.",
+          "B": "96% refere-se à concordância com o potencial de benefícios futuros, não à adoção efetiva atual.",
+          "D": "Contraria os percentuais registrados na pesquisa de campo (40% marketing, 10% atividades técnicas, 22% no SR)."
+        },
+        "fonteArtigo": {
+          "referencia": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 4 (Resultados), p. 14; Seção 4.1 (Discussão), p. 16"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "sria-012",
+      "codigo": "SRIA-12",
+      "tema": "Aplicações concretas e benefícios esperados no SR",
+      "dificuldade": "media",
+      "enunciado": "Entre as bibliotecas que já aplicam IA no serviço de referência (22%), quais foram as três aplicações mais comuns relatadas pelos participantes?",
+      "respostaAberta": "Leitura de artigos científicos (21%), apresentação de respostas a questões de referência (21%) e descoberta de redes de citação (11%).",
+      "quiz": {
+        "alternativas": {
+          "A": "Leitura de artigos científicos (21%), apresentação de respostas a questões de referência (21%) e descoberta de redes de citação (11%).",
+          "B": "Reconhecimento facial para empréstimos (40%), robôs-guia presenciais (25%) e digitalização robótica de catálogos (21%).",
+          "C": "Criação de normas ABNT automatizadas (35%), substituição de bibliotecários de referência (30%) e compra automática de livros (15%).",
+          "D": "Apenas marketing de redes sociais (40%) e elaboração de editais administrativos (20%)."
+        },
+        "gabarito": "A",
+        "eliminarNo5050": [
+          "C",
+          "D"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "As três aplicações dialogam diretamente com o apoio à pesquisa acadêmica e mediação informacional (leitura científica, respostas de referência e citações).",
+        "pistaArtigo": "Seção 4 (Resultados), parágrafo sobre aplicação efetiva no serviço de referência."
+      },
+      "verso": {
+        "justificativaCorreta": "Entre os respondentes cujas instituições aplicam IA no serviço de referência, as aplicações mais frequentes foram leitura de artigos científicos (21%), apresentação de respostas a questões de referência (21%) e descoberta de redes de citação (11%).",
+        "errosDasDemais": {
+          "B": "Reconhecimento facial, robôs-guia (Huang, 2022) e robô Xiaotu (Yao et al., 2015) aparecem na revisão de literatura internacional, não como usos predominantes na amostra brasileira.",
+          "C": "Esses usos e percentuais não constam nos resultados do artigo.",
+          "D": "Marketing e divulgação (40%) aparece como uso geral na biblioteca, não entre as aplicações específicas do serviço de referência."
+        },
+        "fonteArtigo": {
+          "referencia": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 4 (Resultados), p. 14; Seção 4.1 (Discussão), p. 16"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "sria-013",
+      "codigo": "SRIA-13",
+      "tema": "Preocupações éticas e percepção sobre substituição profissional",
+      "dificuldade": "dificil",
+      "enunciado": "Ao cruzar os dados sobre preocupações no uso de IA e a expectativa de substituição de bibliotecários de referência, o que a pesquisa empírica revelou?",
+      "respostaAberta": "Privacidade de dados (25%) e enviesamento algorítmico (25%) lideram as preocupações, à frente de desinformação (17%) e substituição profissional (12%); quanto à substituição de bibliotecários pela IA, 47% a consideram improvável, 39% ficam neutros e apenas 13% a julgam provável.",
+      "quiz": {
+        "alternativas": {
+          "A": "A substituição de bibliotecários foi a principal preocupação (52%), e 61% dos respondentes consideram provável serem substituídos pela IA.",
+          "B": "Privacidade de dados (25%) e risco de enviesamento algorítmico (25%) empataram como principais preocupações, seguidos por desinformação (17%) e substituição profissional (12%); além disso, 47% consideram improvável a substituição de bibliotecários, 39% estão neutros e 13% a consideram provável.",
+          "C": "Os bibliotecários não apontaram preocupações com privacidade ou viés algorítmico, temendo apenas o custo das GPUs (47%) e a falta de internet (39%).",
+          "D": "Todos os participantes (100%) afirmaram ser impossível qualquer substituição profissional, rejeitando a necessidade de políticas institucionais."
+        },
+        "gabarito": "B",
+        "eliminarNo5050": [
+          "A",
+          "D"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Compare os riscos ligados a dados e algoritmos com o temor de perda de emprego — note que o segundo é bem menor do que os dois primeiros.",
+        "pistaArtigo": "Seção 4 (Resultados), parágrafo sobre preocupações (p. 14) e último parágrafo da seção (p. 15)."
+      },
+      "verso": {
+        "justificativaCorreta": "O estudo registra como principais preocupações privacidade de dados (25%) e enviesamento algorítmico (25%), seguidas por disseminação de desinformação (17%) e substituição de profissionais (12%). Sobre a substituição de bibliotecários de referência pela IA, 47% a consideram improvável, 39% estão neutros e apenas 13% a consideram provável.",
+        "errosDasDemais": {
+          "A": "52% refere-se aos que consideram 'muito importante' ter políticas institucionais (e também à parcela com mestrado), não ao medo de substituição.",
+          "C": "Privacidade e viés algorítmico são exatamente os dois maiores desafios mencionados na pesquisa de campo.",
+          "D": "13% consideram a substituição provável, 39% são neutros, e 87% (52% muito + 35% extremamente) valorizam fortemente políticas institucionais."
+        },
+        "fonteArtigo": {
+          "referencia": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 4 (Resultados), p. 14-15"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "sria-014",
+      "codigo": "SRIA-14",
+      "tema": "Fenômeno das alucinações e papel do bibliotecário",
+      "dificuldade": "dificil",
+      "enunciado": "Na Discussão dos Resultados, como o artigo analisa o fenômeno das 'alucinações' em ferramentas de IA generativa (Walters e Wilder, 2023) e qual consequência ele traz para o papel do bibliotecário de referência?",
+      "respostaAberta": "As alucinações são a geração de informações incorretas, imprecisas ou inexistentes de modo aparentemente plausível (como livros, artigos, autores ou DOIs fictícios). Isso amplia o papel do bibliotecário de referência como mediador crítico, cabendo-lhe verificar e validar referências em catálogos, bases de dados, repositórios e fontes especializadas.",
+      "quiz": {
+        "alternativas": {
+          "A": "Alucinações são falhas de conexão offline nos servidores; para evitá-las, o artigo recomenda proibir totalmente o uso de IA generativa pelos usuários.",
+          "B": "Alucinações correspondem à repetição de artigos antigos nas bases de dados, reduzindo a necessidade de conferência humana em catálogos.",
+          "C": "Alucinações ocorrem quando sistemas de IA generativa produzem informações incorretas ou inexistentes de forma plausível (incluindo referências e DOIs falsos), o que amplia o papel do bibliotecário de referência na verificação e validação em fontes confiáveis.",
+          "D": "Alucinações afetam apenas sistemas de recomendação baseados em regras dos anos 1980, não ocorrendo em ferramentas generativas atuais."
+        },
+        "gabarito": "C",
+        "eliminarNo5050": [
+          "A",
+          "D"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Pense no que acontece quando um usuário chega ao balcão ou chat de referência pedindo um artigo ou DOI gerado por IA que parece verdadeiro.",
+        "pistaArtigo": "Seção 4.1 (Discussão dos Resultados), parágrafos sobre 'alucinações' (Walters e Wilder, 2023)."
+      },
+      "verso": {
+        "justificativaCorreta": "Citando Walters e Wilder (2023), as autoras explicam que alucinações geram dados bibliográficos plausíveis porém falsos ou incorretos (livros, artigos, autores, periódicos, DOI). Em vez de dispensar o bibliotecário, isso amplia seu papel como mediador que verifica e valida informações em catálogos, bases, repositórios e fontes especializadas.",
+        "errosDasDemais": {
+          "A": "Não se trata de erro de rede nem o artigo defende proibição absoluta, mas avaliação crítica e conferência em fontes confiáveis.",
+          "B": "Pelo contrário: o fenômeno reforça a obrigatoriedade de verificação humana em fontes especializadas.",
+          "D": "O artigo situa as alucinações especificamente no uso de ferramentas de IA generativa."
+        },
+        "fonteArtigo": {
+          "referencia": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 4.1 (Discussão dos Resultados), p. 16-17"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "sria-015",
+      "codigo": "SRIA-15",
+      "tema": "Descompasso entre percepção e prática (IFLA e ACRL)",
+      "dificuldade": "dificil",
+      "enunciado": "Qual leitura analítica as autoras constroem, em diálogo com os relatórios da IFLA e da ACRL, sobre o contraste entre a percepção positiva dos bibliotecários (91% a 96%) e a efetiva aplicação de IA no serviço de referência (22%)?",
+      "respostaAberta": "Apontam um descompasso entre expectativa favorável e adoção incipiente/experimental, muitas vezes restrita a iniciativas pontuais e periféricas (como marketing), concluindo que o avanço depende menos da disponibilidade tecnológica e mais de formação profissional, políticas institucionais claras e mediação crítica, ética e pedagógica.",
+      "quiz": {
+        "alternativas": {
+          "A": "Concluem que o descompasso se explica exclusivamente pela rejeição cultural dos bibliotecários brasileiros à tecnologia, que não querem capacitação.",
+          "B": "Sustentam que a simples compra de infraestrutura computacional resolverá automaticamente os vieses algorítmicos e a falta de governança.",
+          "C": "Afirmam que o Brasil já atingiu maturidade equivalente ao cenário internacional porque 61% dos respondentes já ouviram falar de ChatGPT.",
+          "D": "Interpretam que a adoção brasileira ainda é incipiente e experimental — mais voltada ao apoio operacional/periférico do que ao uso estratégico — e que avançar depende menos da disponibilidade tecnológica e mais de formação profissional, diretrizes institucionais e fortalecimento da mediação crítica, ética e pedagógica."
+        },
+        "gabarito": "D",
+        "eliminarNo5050": [
+          "A",
+          "C"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Observe o argumento de encerramento da Seção 4.1: o gargalo principal não é a existência da tecnologia em si.",
+        "pistaArtigo": "Seção 4.1 (Discussão dos Resultados), primeiro e último parágrafos."
+      },
+      "verso": {
+        "justificativaCorreta": "As autoras caracterizam a adoção brasileira no SR como incipiente e experimental, sem integração estruturada, inicialmente apropriada como apoio operacional (ex.: marketing). Concluem que o avanço dependerá menos da disponibilidade tecnológica e mais de formação profissional, políticas claras e mediação crítica, ética e pedagógica.",
+        "errosDasDemais": {
+          "A": "Os dados mostram exatamente o oposto quanto à disposição: 91% veem impacto positivo, 96% veem benefícios e 100% desejam treinamento.",
+          "B": "As autoras enfatizam que tecnologia sozinha não basta sem competências específicas, políticas institucionais e avaliação crítica.",
+          "C": "O estudo destaca repetidamente que a adoção no Brasil ocorre em escala reduzida em comparação ao cenário internacional."
+        },
+        "fonteArtigo": {
+          "referencia": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 4.1 (Discussão dos Resultados), p. 15-17"
+        },
+        "fontesComplementares": [
+          {
+            "referencia": "IFLA Trend Report (2024-2025) e ACRL 2024 Top Trends in Academic Libraries",
+            "observacao": "Relatórios internacionais utilizados pelas autoras para contextualizar tendências e governança (p. 8, 15-17 e Referências, p. 20-21); não consultados diretamente fora do artigo."
+          }
+        ]
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "sria-016",
+      "codigo": "SRIA-16",
+      "tema": "Experiências internacionais e governança em bibliotecas",
+      "dificuldade": "dificil",
+      "enunciado": "Na Seção 3.2, as autoras revisam casos e alertas internacionais sobre IA em bibliotecas. Qual associação entre autor/estudo e contribuição está fiel ao texto?",
+      "respostaAberta": "Yao et al. (2015) apresentam o robô Xiaotu (digitalização de catálogos e participação de usuários no SR); Leung et al. (2019) alertam para viés algorítmico e proteção de dados; Reinsfelder e O'Hara-Krebs (2023) analisam chatbots na Penn State University; ISO/IEC (2023) aparece vinculada a padrões internacionais para sustentabilidade e governança diante do alto custo.",
+      "quiz": {
+        "alternativas": {
+          "A": "Ali et al. (2024) comprovaram ampla adoção de robótica e chatbots nas bibliotecas universitárias paquistanesas.",
+          "B": "Huang (2022) recomenda adotar IA sem avaliação crítica, pois suas capacidades dispensam análise sobre expectativas irreais.",
+          "C": "Leung et al. (2019) apontam o viés algorítmico e a proteção de dados como desafios centrais, enquanto Reinsfelder e O'Hara-Krebs (2023) destacam chatbots eficientes em perguntas frequentes e consultas acadêmicas na Penn State University.",
+          "D": "Yao et al. (2015) analisaram exclusivamente o uso do ChatGPT na classificação bibliográfica brasileira."
+        },
+        "gabarito": "C",
+        "eliminarNo5050": [
+          "A",
+          "D"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Verifique cuidadosamente qual estudo relatou ausência de robótica/chatbots (Paquistão) e qual tratou de justiça algorítmica e privacidade.",
+        "pistaArtigo": "Seção 3.2 (IA no contexto biblioteconômico), páginas 12 e 13."
+      },
+      "verso": {
+        "justificativaCorreta": "O texto cita Leung et al. (2019) sobre viés algorítmico e proteção de dados de usuários, e Reinsfelder e O'Hara-Krebs (2023) sobre o uso de chatbots na biblioteca da Penn State University (eficientes em perguntas frequentes, formulação de novas perguntas, consultas acadêmicas e redução da carga de trabalho).",
+        "errosDasDemais": {
+          "A": "Ali et al. (2024) destacaram justamente que NÃO identificaram robótica e chatbots nas bibliotecas paquistanesas.",
+          "B": "Huang (2022) enfatiza o oposto: bibliotecários precisam avaliar criticamente as capacidades reais da IA e evitar expectativas irreais.",
+          "D": "Yao et al. (2015) apresentam o robô Xiaotu; quem destaca ChatGPT na classificação bibliográfica são Silva e Sousa (2024)."
+        },
+        "fonteArtigo": {
+          "referencia": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 3.2, p. 11-13"
+        },
+        "fontesComplementares": [
+          {
+            "referencia": "ISO/IEC 42001:2024 — Information Technology: Artificial Intelligence Management System",
+            "observacao": "Norma citada pelas autoras (p. 12 como ISO/IEC, 2023 e nas Referências, p. 21) ao tratar de governança e sustentabilidade de infraestruturas de IA; não consultada diretamente fora do artigo."
+          }
+        ]
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "sria-017",
+      "codigo": "SRIA-17",
+      "tema": "Transformações do SR presencial e inclusão digital",
+      "dificuldade": "dificil",
+      "enunciado": "De acordo com a Seção 3, de que modo o serviço de referência presencial se reconfigura na era digital e qual papel social a IFLA (2024) atribui às bibliotecas diante da distribuição desigual das tecnologias com IA?",
+      "respostaAberta": "O SR presencial concentra-se mais em treinamento de usuários (inclusive com gamificação e tecnologias sensoriais), combate à desinformação, uso ético da informação, direitos autorais e tecnologias emergentes; e, segundo a IFLA (2024), as bibliotecas podem atuar como centros de inclusão digital oferecendo internet gratuita, equipamentos e capacitações a comunidades socialmente vulnerabilizadas.",
+      "quiz": {
+        "alternativas": {
+          "A": "O SR presencial restringe-se agora ao empréstimo físico de livros impressos, transferindo toda a educação de usuários para empresas privadas de tecnologia.",
+          "B": "O SR presencial amplia o foco em treinamento de usuários (incluindo gamificação e tecnologias sensoriais), combate à desinformação, ética e direitos autorais; e a IFLA (2024) destaca bibliotecas como centros de inclusão digital com internet gratuita, equipamentos e capacitações para comunidades vulnerabilizadas.",
+          "C": "A IFLA (2024) recomenda suspender investimentos em acesso gratuito à internet para concentrar recursos apenas em licenças pagas de IA generativa.",
+          "D": "Segundo Farias (2023), a automação por assistentes virtuais deve substituir integralmente a mediação humana nas pesquisas avançadas."
+        },
+        "gabarito": "B"
+      },
+      "ajudas": {
+        "dicaConceitual": "Pense na dimensão pedagógica do serviço presencial (letramento crítico e combate à desinformação) somada à função social frente à desigualdade digital.",
+        "pistaArtigo": "Seção 3, páginas 7 e 8 (referências a IFLA, 2024; Pinto, 2016; Farias, 2023)."
+      },
+      "verso": {
+        "justificativaCorreta": "O artigo explica que o SR presencial se concentra mais em treinamento de usuários (com gamificação e tecnologias sensoriais — IFLA, 2024), combate à desinformação, uso ético, direitos autorais e tecnologias emergentes, além de destacar o papel das bibliotecas como centros de inclusão digital para comunidades socialmente vulnerabilizadas (internet gratuita, equipamentos e capacitações).",
+        "errosDasDemais": {
+          "A": "O texto mostra expansão estratégica e formativa do SR presencial, não redução ao empréstimo físico.",
+          "C": "A orientação da IFLA (2024) citada no artigo afirma exatamente a oferta de acesso gratuito à internet, equipamentos e capacitações.",
+          "D": "Farias (2023) defende equilíbrio para que a automação NÃO substitua a mediação humana em pesquisas avançadas e curadoria de fontes confiáveis."
+        },
+        "fonteArtigo": {
+          "referencia": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 3, p. 7-8"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "sria-018",
+      "codigo": "SRIA-18",
+      "tema": "Considerações finais e agenda futura",
+      "dificuldade": "dificil",
+      "enunciado": "Nas Considerações Finais, quais estratégias e agendas de pesquisa futuras Mattos e Prudencio (2026) apontam como necessárias para consolidar o uso estratégico da IA no serviço de referência das bibliotecas universitárias brasileiras?",
+      "respostaAberta": "Formação continuada (incentivada por escolas de Biblioteconomia e associações profissionais), socialização de práticas e estudos de caso, prática baseada em evidências e pesquisas futuras sobre infraestrutura tecnológica e financeira, viabilidade, iniciativas já realizadas, questões éticas e parcerias com o setor tecnológico.",
+      "quiz": {
+        "alternativas": {
+          "A": "Prática baseada em evidências, formação continuada (com escolas de Biblioteconomia e associações), socialização de experiências e pesquisas futuras sobre infraestrutura tecnológica/financeira, viabilidade, ética e parcerias tecnológicas.",
+          "B": "Manter a discussão restrita ao plano teórico e adiar relatos de experiência até que 100% das bibliotecas adotem robótica física.",
+          "C": "Substituir os cursos de bacharelado em Biblioteconomia por formações curtas em engenharia de software, eliminando a participação de associações profissionais.",
+          "D": "Padronizar uma única ferramenta comercial de IA para todas as universidades federais sem considerar particularidades institucionais."
+        },
+        "gabarito": "A",
+        "eliminarNo5050": [
+          "B",
+          "C"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Note a defesa da passagem da teoria para a prática baseada em evidências, respeitando particularidades institucionais.",
+        "pistaArtigo": "Seção 5 (Considerações Finais), páginas 18 e 19."
+      },
+      "verso": {
+        "justificativaCorreta": "As autoras destacam a necessidade de socializar práticas, investir em formação continuada (com apoio de escolas de Biblioteconomia e associações), consolidar uma prática baseada em evidências e realizar pesquisas futuras sobre infraestrutura tecnológica e financeira, viabilidade, iniciativas existentes, ética e parcerias com o setor tecnológico.",
+        "errosDasDemais": {
+          "B": "O texto defende explicitamente que o interesse não deve se restringir à teoria, mas refletir-se na prática biblioteconômica.",
+          "C": "Ao contrário, escolas de Biblioteconomia e associações profissionais são apontadas como incentivadoras-chave da formação continuada.",
+          "D": "O artigo frisa que a adoção da IA deve respeitar as necessidades informacionais dos usuários e as particularidades institucionais."
+        },
+        "fonteArtigo": {
+          "referencia": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 5 (Considerações Finais), p. 17-19"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    }
+  ]
+}

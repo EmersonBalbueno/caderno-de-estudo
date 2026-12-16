@@ -3,13 +3,33 @@
   "atualizadoEm": "2026-12-16",
   "baralhos": [
     {
+      "id": "mattos-prudencio-2026-sr-ia",
+      "arquivo": "./estudos/baralho-mattos-prudencio-2026-sr-ia.json",
+      "titulo": "Serviço de referência de bibliotecas universitárias e inteligência artificial: usos e perspectivas",
+      "disciplina": "Serviço de Referência (Teste)",
+      "periodo": "2026.2",
+      "prova": "Artigo-Teste",
+      "tags": [
+        "serviço de referência",
+        "inteligência artificial",
+        "biblioteca universitária",
+        "RBBD 2026",
+        "alucinações"
+      ],
+      "totalCartas": 18,
+      "atualizadoEm": "2026-12-16"
+    },
+    {
       "id": "exemplo-modelo-v1",
       "arquivo": "./estudos/exemplo-modelo.json",
       "titulo": "Baralho Modelo — Demonstração da Estrutura JSON",
       "disciplina": "Modelo Estrutural",
       "periodo": "2026.2",
       "prova": "P1",
-      "tags": ["modelo", "teste-pwa"],
+      "tags": [
+        "modelo",
+        "teste-pwa"
+      ],
       "totalCartas": 3,
       "atualizadoEm": "2026-12-16"
     }

@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-skin="editorial">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>Caderno de Estudo — Revisão Offline para Provas</title>
-  <meta name="description" content="Aplicativo PWA offline-first para estudo de artigos acadêmicos em Modo Quiz, Modo Flashcard e fila inteligente de revisão antes da prova.">
-  <meta name="theme-color" content="#1B4965">
+  <title>Caderno de Estudo — Mesa Acadêmica Offline</title>
+  <meta name="description" content="Aplicativo PWA offline-first de estudo universitário com baralhos em Quiz e Flashcards, caderno de apontamentos e fichamento, calendário de provas, área de pesquisa em bases de dados e cronômetro de foco.">
+  <meta name="theme-color" content="#14384E">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Caderno de Estudo">
-  <meta property="og:description" content="PWA independente e offline-first para estudo em Quiz, Flashcards e fila inteligente de revisão.">
+  <meta property="og:title" content="Caderno de Estudo — Mesa Acadêmica Offline">
+  <meta property="og:description" content="Estante de baralhos, apontamentos e fichamento, calendário de provas, pesquisa em bases de dados e foco Pomodoro — 100% offline.">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Caderno de Estudo">
-  <meta name="twitter:description" content="Estudo offline em Quiz, Flashcards e fila de revisão antes da prova.">
+  <meta name="twitter:title" content="Caderno de Estudo — Mesa Acadêmica Offline">
+  <meta name="twitter:description" content="PWA universitário offline-first para estudo ativo, fichamentos, agenda e pesquisa.">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
   <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
@@ -27,54 +27,300 @@
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Web, Android, iOS, Desktop",
     "inLanguage": "pt-BR",
-    "description": "Aplicativo web progressivo offline-first para estudo de provas em Modo Quiz, Modo Flashcard e fila de revisão."
+    "description": "Mesa acadêmica web progressiva offline-first com baralhos em Quiz e Flashcard, caderno de fichamento, agenda de provas e diretório de bases de pesquisa."
   }
   </script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
 
+  <!-- SPRITE VETORIAL EDITORIAL (100% OFFLINE E REATIVO AOS 3 TEMAS) -->
+  <svg class="sr-only" aria-hidden="true" focusable="false">
+    <symbol id="ic-shelf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5h16"/>
+      <path d="M6 19.5V5.5a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1v14"/>
+      <path d="M10.5 19.5V7.5a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1v12"/>
+      <path d="M15 19.5l1.8-13a1 1 0 0 1 1.1-.85l1.6.22a1 1 0 0 1 .85 1.1L18.5 19.5"/>
+    </symbol>
+    <symbol id="ic-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+      <path d="M14 3v6h6"/>
+      <path d="M8 13h8"/>
+      <path d="M8 17h5"/>
+    </symbol>
+    <symbol id="ic-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4.5" width="18" height="16.5" rx="2"/>
+      <path d="M16 2.5v4"/>
+      <path d="M8 2.5v4"/>
+      <path d="M3 10h18"/>
+      <path d="M8 14h2"/>
+      <path d="M14 14h2"/>
+      <path d="M8 17.5h2"/>
+    </symbol>
+    <symbol id="ic-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="12" cy="5.5" rx="8" ry="3"/>
+      <path d="M4 5.5v6.5c0 1.66 3.58 3 8 3s8-1.34 8-3V5.5"/>
+      <path d="M4 12v6.5c0 1.66 3.58 3 8 3s8-1.34 8-3V12"/>
+    </symbol>
+    <symbol id="ic-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="13.5" r="7.5"/>
+      <path d="M12 13.5V9.5"/>
+      <path d="M12 13.5l2.8 1.6"/>
+      <path d="M9.5 3h5"/>
+      <path d="M12 3v3"/>
+    </symbol>
+    <symbol id="ic-backup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12"/>
+      <path d="M7.5 10.5L12 15l4.5-4.5"/>
+      <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+    </symbol>
+    <symbol id="ic-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 15V3"/>
+      <path d="M7.5 7.5L12 3l4.5 4.5"/>
+      <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+    </symbol>
+    <symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="M20 20l-3.8-3.8"/>
+    </symbol>
+    <symbol id="ic-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18h6"/>
+      <path d="M10 21h4"/>
+      <path d="M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.1 1.4 1.3 2.4h5c.2-1 .6-1.8 1.3-2.4A6 6 0 0 0 12 3z"/>
+    </symbol>
+    <symbol id="ic-scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="6" cy="6.5" r="2.5"/>
+      <circle cx="6" cy="17.5" r="2.5"/>
+      <path d="M20 5L8.2 15.8"/>
+      <path d="M14.5 14.5L20 19"/>
+      <path d="M8.2 8.2L12 11.7"/>
+    </symbol>
+    <symbol id="ic-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 3.5h12a1 1 0 0 1 1 1v16.5l-7-4.5-7 4.5V4.5a1 1 0 0 1 1-1z"/>
+    </symbol>
+    <symbol id="ic-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+      <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+      <path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+    </symbol>
+    <symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"/>
+      <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2V5.5z"/>
+    </symbol>
+    <symbol id="ic-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 4h6v6"/>
+      <path d="M10 14L20 4"/>
+      <path d="M19 14v5a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 19V6.5A1.5 1.5 0 0 1 5.5 5H10"/>
+    </symbol>
+    <symbol id="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14"/>
+      <path d="M5 12h14"/>
+    </symbol>
+    <symbol id="ic-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20h9"/>
+      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+    </symbol>
+  </svg>
+
+  <!-- CABEÇALHO EDITORIAL -->
   <header class="app-header">
     <div class="header-inner">
       <div class="brand-group">
-        <button id="btn-voltar-inicio" class="btn-icon" type="button" hidden aria-label="Voltar para a biblioteca de baralhos">
+        <button id="btn-voltar-inicio" class="btn-header btn-back-home" type="button" hidden aria-label="Voltar para a estante de baralhos">
           <span aria-hidden="true">←</span>
-          <span class="btn-label">Biblioteca</span>
+          <span class="btn-label">Estante</span>
         </button>
-        <div class="brand-title-wrap">
-          <h1 class="app-title">Caderno de Estudo</h1>
-          <span id="status-rede" class="badge-rede" aria-live="polite">Online</span>
+
+        <div class="brand-mark-wrap">
+          <img class="brand-logo" src="./assets/icons/icon.svg" alt="" width="42" height="42">
+          <div class="brand-title-wrap">
+            <div class="brand-line">
+              <h1 class="app-title">Caderno de Estudo</h1>
+              <span id="status-rede" class="badge-rede" aria-live="polite">Online</span>
+            </div>
+            <p class="app-tagline">Mesa Acadêmica Offline · Estante, Fichamento, Agenda &amp; Pesquisa</p>
+          </div>
         </div>
       </div>
 
-      <nav class="header-controls" aria-label="Controles de acessibilidade e áudio">
-        <div class="control-group" role="group" aria-label="Tamanho da fonte">
-          <button id="btn-font-down" class="btn-control" type="button" aria-label="Diminuir tamanho da fonte">A−</button>
-          <button id="btn-font-up" class="btn-control" type="button" aria-label="Aumentar tamanho da fonte">A+</button>
+      <nav class="header-controls" aria-label="Estilo visual, acessibilidade e áudio">
+        <div class="skin-switcher" role="group" aria-label="Escolher estilo visual do caderno">
+          <button id="btn-skin-editorial" class="btn-skin" type="button" data-skin-option="editorial" aria-pressed="true" aria-label="Estilo Biblioteca Editorial (Azul Petróleo e Ocre)">
+            <span class="skin-dot skin-dot-editorial" aria-hidden="true"></span>
+            <span>Petróleo</span>
+          </button>
+          <button id="btn-skin-universitario" class="btn-skin" type="button" data-skin-option="universitario" aria-pressed="false" aria-label="Estilo Periódico Universitário Clássico (Bordô e Dourado)">
+            <span class="skin-dot skin-dot-universitario" aria-hidden="true"></span>
+            <span>Clássico</span>
+          </button>
+          <button id="btn-skin-acervo" class="btn-skin" type="button" data-skin-option="acervo" aria-pressed="false" aria-label="Estilo Acervo Botânico (Verde-Biblioteca e Terracota)">
+            <span class="skin-dot skin-dot-acervo" aria-hidden="true"></span>
+            <span>Acervo</span>
+          </button>
         </div>
-        <button id="btn-tema" class="btn-control" type="button" aria-pressed="false" aria-label="Alternar tema claro e noturno">Tema</button>
-        <button id="btn-som" class="btn-control" type="button" aria-pressed="true" aria-label="Ativar ou silenciar feedback sonoro">Som: Ligado</button>
-        <button id="btn-tts-mudo" class="btn-control" type="button" aria-pressed="false" aria-label="Silenciar leitura em voz alta">Voz: Ativa</button>
+
+        <div class="header-divider" aria-hidden="true"></div>
+
+        <div class="control-group" role="group" aria-label="Tamanho da fonte">
+          <button id="btn-font-down" class="btn-header btn-control" type="button" aria-label="Diminuir tamanho da fonte">A−</button>
+          <button id="btn-font-up" class="btn-header btn-control" type="button" aria-label="Aumentar tamanho da fonte">A+</button>
+        </div>
+        <button id="btn-tema" class="btn-header btn-control" type="button" aria-pressed="false" aria-label="Alternar tema claro e noturno">Claro</button>
+        <button id="btn-som" class="btn-header btn-control" type="button" aria-pressed="true" aria-label="Ativar ou silenciar feedback sonoro">Som: On</button>
+        <button id="btn-tts-mudo" class="btn-header btn-control" type="button" aria-pressed="false" aria-label="Silenciar leitura em voz alta">Voz: On</button>
       </nav>
+    </div>
+
+    <!-- BARRA DE NAVEGAÇÃO DA MESA ACADÊMICA -->
+    <div id="barra-mesa" class="workspace-nav-bar">
+      <div class="workspace-nav-inner">
+        <div class="workspace-tabs" role="tablist" aria-label="Seções do Caderno de Estudo">
+          <button id="tab-estante" class="nav-tab" type="button" role="tab" data-tab="estante" aria-selected="true" aria-controls="tela-biblioteca">
+            <svg class="ic" aria-hidden="true"><use href="#ic-shelf"></use></svg>
+            <span>Estante</span>
+          </button>
+          <button id="tab-anotacoes" class="nav-tab" type="button" role="tab" data-tab="anotacoes" aria-selected="false" aria-controls="tela-anotacoes">
+            <svg class="ic" aria-hidden="true"><use href="#ic-note"></use></svg>
+            <span>Apontamentos</span>
+            <span id="badge-count-notas" class="tab-pill">0</span>
+          </button>
+          <button id="tab-agenda" class="nav-tab" type="button" role="tab" data-tab="agenda" aria-selected="false" aria-controls="tela-agenda">
+            <svg class="ic" aria-hidden="true"><use href="#ic-calendar"></use></svg>
+            <span>Agenda</span>
+            <span id="badge-count-agenda" class="tab-pill">0</span>
+          </button>
+          <button id="tab-pesquisa" class="nav-tab" type="button" role="tab" data-tab="pesquisa" aria-selected="false" aria-controls="tela-pesquisa">
+            <svg class="ic" aria-hidden="true"><use href="#ic-database"></use></svg>
+            <span>Pesquisa &amp; Bases</span>
+          </button>
+        </div>
+
+        <div class="workspace-utilities">
+          <button id="btn-toggle-foco" class="btn-utility" type="button" aria-expanded="false" aria-controls="painel-foco">
+            <svg class="ic" aria-hidden="true"><use href="#ic-timer"></use></svg>
+            <span id="foco-mini-tempo">25:00</span>
+          </button>
+          <button id="btn-toggle-backup" class="btn-utility" type="button" aria-expanded="false" aria-controls="painel-backup" aria-label="Abrir backup portátil do caderno">
+            <svg class="ic" aria-hidden="true"><use href="#ic-backup"></use></svg>
+            <span class="utility-label">Backup</span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main id="conteudo-principal" class="app-main" tabindex="-1">
-    <!-- TELA 1: BIBLIOTECA DE BARALHOS -->
-    <section id="tela-biblioteca" class="view-section" aria-labelledby="titulo-biblioteca">
-      <div class="section-header">
-        <div>
-          <h2 id="titulo-biblioteca" class="section-title">Biblioteca de Baralhos</h2>
-          <p class="section-subtitle">Selecione um baralho publicado ou importe um arquivo <code>.json</code> direto do aparelho.</p>
+  <!-- PAINEL EXPANSÍVEL: CRONÔMETRO DE FOCO (POMODORO EDITORIAL) -->
+  <section id="painel-foco" class="utility-drawer" hidden aria-label="Cronômetro de foco de estudo">
+    <div class="utility-drawer-inner focus-drawer-grid">
+      <div class="focus-readout">
+        <p id="foco-fase-label" class="eyebrow">Sessão de Foco · 25 min</p>
+        <div class="focus-clock-row">
+          <span id="foco-relogio" class="focus-clock" aria-live="off">25:00</span>
+          <span id="foco-hoje-badge" class="badge badge-period">0 blocos hoje</span>
         </div>
-        <div class="actions-bar">
-          <label class="btn btn-primary file-trigger" for="input-importar-json">
-            <span aria-hidden="true">↑</span> Importar .json
-          </label>
-          <input id="input-importar-json" class="sr-only" type="file" accept=".json,application/json">
-          <button id="btn-baixar-modelo" class="btn btn-secondary" type="button">
-            <span aria-hidden="true">↓</span> Baixar modelo .json
-          </button>
+      </div>
+      <div class="focus-presets" role="group" aria-label="Duração da sessão">
+        <button id="btn-foco-25" class="btn btn-secondary btn-sm" type="button" data-focus-preset="25" aria-pressed="true">Foco 25 min</button>
+        <button id="btn-foco-50" class="btn btn-secondary btn-sm" type="button" data-focus-preset="50" aria-pressed="false">Foco 50 min</button>
+        <button id="btn-foco-5" class="btn btn-secondary btn-sm" type="button" data-focus-preset="5" aria-pressed="false">Pausa 5 min</button>
+        <button id="btn-foco-15" class="btn btn-secondary btn-sm" type="button" data-focus-preset="15" aria-pressed="false">Pausa 15 min</button>
+      </div>
+      <div class="focus-controls">
+        <button id="btn-foco-iniciar" class="btn btn-primary btn-sm" type="button">Iniciar</button>
+        <button id="btn-foco-resetar" class="btn btn-ghost btn-sm" type="button">Zerar</button>
+        <button id="btn-fechar-foco" class="btn btn-ghost btn-sm" type="button" aria-label="Recolher cronômetro">Recolher</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAINEL EXPANSÍVEL: BACKUP PORTÁTIL -->
+  <section id="painel-backup" class="utility-drawer" hidden aria-label="Backup portátil completo">
+    <div class="utility-drawer-inner backup-drawer-grid">
+      <div>
+        <p class="eyebrow">Portabilidade entre Dispositivos</p>
+        <p class="drawer-desc">Salve em um único arquivo <code>.json</code> todo o seu progresso, baralhos importados, apontamentos, agenda, bases personalizadas e preferências — ideal para alternar entre celular, PC de casa e computadores compartilhados.</p>
+      </div>
+      <div class="backup-actions">
+        <button id="btn-exportar-backup" class="btn btn-primary btn-sm" type="button">
+          <svg class="ic" aria-hidden="true"><use href="#ic-backup"></use></svg> Exportar tudo (.json)
+        </button>
+        <label class="btn btn-secondary btn-sm file-trigger" for="input-importar-backup">
+          <svg class="ic" aria-hidden="true"><use href="#ic-upload"></use></svg> Restaurar backup
+        </label>
+        <input id="input-importar-backup" class="sr-only" type="file" accept=".json,application/json">
+        <button id="btn-fechar-backup" class="btn btn-ghost btn-sm" type="button">Fechar</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="conteudo-principal" class="app-main" tabindex="-1">
+    <!-- ===============================================================
+         ABA 1: ESTANTE (BIBLIOTECA DE BARALHOS)
+         =============================================================== -->
+    <section id="tela-biblioteca" class="view-section" role="tabpanel" aria-labelledby="titulo-biblioteca">
+      <div class="library-hero">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">Estante Universitária &amp; Revisão Ativa</p>
+          <h2 id="titulo-biblioteca" class="section-title">Estante de Baralhos</h2>
+          <p class="section-subtitle">Organize baralhos de qualquer disciplina ou importe arquivos <code>.json</code> direto do aparelho para estudar em Quiz, Flashcards ou fila de revisão.</p>
+          <div class="hero-metrics" aria-label="Resumo geral do acervo">
+            <span class="hero-pill"><strong id="stat-total-baralhos">0</strong> baralhos</span>
+            <span class="hero-pill hero-pill-ok"><strong id="stat-total-dominadas">0</strong> dominadas</span>
+            <span class="hero-pill hero-pill-review"><strong id="stat-total-revisao">0</strong> para revisar</span>
+            <span id="hero-pill-prova" class="hero-pill hero-pill-exam" hidden>
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-calendar"></use></svg>
+              <span id="stat-proxima-prova"></span>
+            </span>
+          </div>
+          <div class="actions-bar hero-actions-row">
+            <label class="btn btn-accent-warm file-trigger" for="input-importar-json">
+              <svg class="ic" aria-hidden="true"><use href="#ic-upload"></use></svg> Importar .json
+            </label>
+            <input id="input-importar-json" class="sr-only" type="file" accept=".json,application/json">
+            <button id="btn-baixar-modelo" class="btn btn-hero-outline" type="button">
+              <svg class="ic" aria-hidden="true"><use href="#ic-backup"></use></svg> Modelo .json
+            </button>
+          </div>
+        </div>
+
+        <!-- ILUSTRAÇÃO EDITORIAL DA ESTANTE DE LIVROS (REATIVA AOS 3 TEMAS) -->
+        <div class="hero-art" aria-hidden="true">
+          <svg class="bookshelf-svg" viewBox="0 0 280 170" xmlns="http://www.w3.org/2000/svg">
+            <!-- Prateleira superior -->
+            <rect x="12" y="138" width="256" height="10" rx="5" class="shelf-wood"/>
+            <rect x="26" y="148" width="12" height="14" rx="3" class="shelf-bracket"/>
+            <rect x="242" y="148" width="12" height="14" rx="3" class="shelf-bracket"/>
+            <!-- Livro 1 (alto, vertical) -->
+            <rect x="28" y="34" width="28" height="104" rx="4" class="bk-a"/>
+            <rect x="33" y="48" width="18" height="4" rx="2" class="bk-gold"/>
+            <rect x="33" y="56" width="18" height="2" rx="1" class="bk-gold"/>
+            <rect x="33" y="118" width="18" height="4" rx="2" class="bk-gold"/>
+            <!-- Livro 2 (médio, creme) -->
+            <rect x="60" y="50" width="24" height="88" rx="4" class="bk-paper"/>
+            <rect x="64" y="62" width="16" height="24" rx="2" class="bk-accent"/>
+            <line x1="65" y1="122" x2="79" y2="122" class="bk-line"/>
+            <!-- Livro 3 (largo, escuro) -->
+            <rect x="88" y="40" width="32" height="98" rx="4" class="bk-b"/>
+            <circle cx="104" cy="70" r="7" class="bk-gold-stroke"/>
+            <line x1="95" y1="92" x2="113" y2="92" class="bk-gold-line"/>
+            <line x1="97" y1="100" x2="111" y2="100" class="bk-gold-line"/>
+            <!-- Livro 4 (inclinado encostado) -->
+            <g transform="rotate(-11 136 138)">
+              <rect x="124" y="52" width="24" height="86" rx="4" class="bk-accent"/>
+              <rect x="128" y="64" width="16" height="5" rx="2" class="bk-paper"/>
+              <rect x="128" y="118" width="16" height="4" rx="2" class="bk-paper"/>
+            </g>
+            <!-- Pilha horizontal de livros + marcador -->
+            <rect x="166" y="116" width="84" height="22" rx="4" class="bk-a"/>
+            <rect x="174" y="124" width="46" height="4" rx="2" class="bk-gold"/>
+            <rect x="172" y="96" width="76" height="20" rx="4" class="bk-paper"/>
+            <rect x="180" y="103" width="38" height="4" rx="2" class="bk-b"/>
+            <rect x="178" y="78" width="66" height="18" rx="4" class="bk-accent"/>
+            <!-- Xícara/selo acadêmico minimalista sobre a pilha -->
+            <path d="M214 48 L228 48 L228 74 L221 68 L214 74 Z" class="bk-gold"/>
+            <circle cx="200" cy="54" r="14" class="bk-medallion"/>
+            <text x="200" y="59" text-anchor="middle" class="bk-medallion-text">§</text>
+          </svg>
         </div>
       </div>
 
@@ -82,7 +328,7 @@
         <div class="filters-grid">
           <div class="field-group">
             <label for="filtro-busca">Buscar por título, disciplina ou tag</label>
-            <input id="filtro-busca" type="search" placeholder="Ex.: disciplina, tema, P1..." autocomplete="off">
+            <input id="filtro-busca" type="search" placeholder="Ex.: serviço de referência, IA, P1..." autocomplete="off">
           </div>
           <div class="field-group">
             <label for="filtro-disciplina">Disciplina</label>
@@ -118,12 +364,289 @@
       </div>
     </section>
 
-    <!-- TELA 2: ESTUDO (QUIZ / FLASHCARD) -->
+    <!-- ===============================================================
+         ABA 2: APONTAMENTOS & FICHAMENTO
+         =============================================================== -->
+    <section id="tela-anotacoes" class="view-section" role="tabpanel" hidden aria-labelledby="titulo-anotacoes">
+      <div class="panel-banner">
+        <div>
+          <p class="eyebrow">Caderno de Pesquisa &amp; Leitura Crítica</p>
+          <h2 id="titulo-anotacoes" class="section-title">Apontamentos &amp; Fichamento</h2>
+          <p class="section-subtitle">Registre apontamentos de aula, citações com página e resumos críticos. Tudo pode ser exportado em Markdown (<code>.md</code>) para seus trabalhos.</p>
+        </div>
+        <div class="actions-bar">
+          <button id="btn-exportar-notas-md" class="btn btn-primary" type="button">
+            <svg class="ic" aria-hidden="true"><use href="#ic-backup"></use></svg> Exportar .md
+          </button>
+        </div>
+      </div>
+
+      <div class="workspace-two-col">
+        <!-- FORMULÁRIO DE NOVA ANOTAÇÃO / FICHAMENTO -->
+        <form id="form-nota" class="editorial-panel">
+          <h3 id="titulo-form-nota" class="panel-heading">Novo apontamento ou ficha</h3>
+          <input id="nota-id-edicao" type="hidden" value="">
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="nota-tipo">Tipo de registro</label>
+              <select id="nota-tipo">
+                <option value="apontamento">Apontamento rápido</option>
+                <option value="fichamento">Fichamento de citação</option>
+                <option value="resumo">Resumo / Síntese</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="nota-disciplina">Disciplina ou tema</label>
+              <input id="nota-disciplina" type="text" placeholder="Ex.: Serviço de Referência, Metodologia..." required>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="nota-titulo">Título do apontamento</label>
+            <input id="nota-titulo" type="text" placeholder="Ex.: Conceito de alucinação em IA generativa" required>
+          </div>
+
+          <div id="grupo-citacao" class="citation-fields" hidden>
+            <div class="field-group">
+              <label for="nota-citacao">Trecho literal ou citação (opcional)</label>
+              <textarea id="nota-citacao" rows="2" placeholder="Transcreva o trecho literal entre aspas..."></textarea>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="nota-referencia">Referência (Autor, ano)</label>
+                <input id="nota-referencia" type="text" placeholder="Ex.: MATTOS; PRUDENCIO (2026)">
+              </div>
+              <div class="field-group">
+                <label for="nota-pagina">Página / Seção</label>
+                <input id="nota-pagina" type="text" placeholder="Ex.: Seção 4.1, p. 16">
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="nota-conteudo">Conteúdo / Comentário crítico</label>
+            <textarea id="nota-conteudo" rows="5" placeholder="Escreva suas ideias, conexões com a prova ou dúvidas para levar à aula..." required></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="nota-tags">Tags (separadas por vírgula)</label>
+            <input id="nota-tags" type="text" placeholder="Ex.: P1, citação, revisão">
+          </div>
+
+          <div class="form-actions">
+            <button id="btn-salvar-nota" class="btn btn-primary" type="submit">Salvar no caderno</button>
+            <button id="btn-cancelar-edicao-nota" class="btn btn-ghost" type="button" hidden>Cancelar edição</button>
+          </div>
+        </form>
+
+        <!-- LISTA E BUSCA DE ANOTAÇÕES -->
+        <div class="notes-column">
+          <div class="filters-panel compact-filters">
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="filtro-notas-busca">Buscar nos apontamentos</label>
+                <input id="filtro-notas-busca" type="search" placeholder="Palavra-chave, autor, carta..." autocomplete="off">
+              </div>
+              <div class="field-group">
+                <label for="filtro-notas-tipo">Filtrar por tipo</label>
+                <select id="filtro-notas-tipo">
+                  <option value="">Todos os tipos</option>
+                  <option value="apontamento">Apontamento rápido</option>
+                  <option value="fichamento">Fichamento de citação</option>
+                  <option value="resumo">Resumo / Síntese</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="lista-notas" class="notes-list" aria-live="polite"></div>
+          <div id="estado-vazio-notas" class="empty-state">
+            <p>Seu caderno de apontamentos está pronto. Crie sua primeira ficha ao lado ou clique em <strong>Anotar</strong> durante o estudo de uma carta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         ABA 3: CALENDÁRIO & AGENDA ACADÊMICA
+         =============================================================== -->
+    <section id="tela-agenda" class="view-section" role="tabpanel" hidden aria-labelledby="titulo-agenda">
+      <div class="panel-banner">
+        <div>
+          <p class="eyebrow">Planejamento de Provas, Leituras &amp; Entregas</p>
+          <h2 id="titulo-agenda" class="section-title">Calendário &amp; Agenda Acadêmica</h2>
+          <p class="section-subtitle">Vincule provas aos seus baralhos para acompanhar a contagem regressiva junto com as cartas pendentes — e exporte em <code>.ics</code> para o calendário do celular.</p>
+        </div>
+        <div class="actions-bar">
+          <button id="btn-exportar-agenda-ics" class="btn btn-secondary" type="button">
+            <svg class="ic" aria-hidden="true"><use href="#ic-calendar"></use></svg> Exportar agenda (.ics)
+          </button>
+        </div>
+      </div>
+
+      <div class="workspace-two-col agenda-layout">
+        <!-- CALENDÁRIO MENSAL INTERATIVO + NOVO COMPROMISSO -->
+        <div class="agenda-left-col">
+          <section class="editorial-panel calendar-box" aria-label="Calendário mensal">
+            <div class="calendar-header">
+              <button id="btn-cal-prev" class="btn btn-ghost btn-sm" type="button" aria-label="Mês anterior">←</button>
+              <h3 id="cal-mes-titulo" class="calendar-month-title">Dezembro 2026</h3>
+              <button id="btn-cal-next" class="btn btn-ghost btn-sm" type="button" aria-label="Próximo mês">→</button>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+            </div>
+            <div id="calendario-grade" class="calendar-grid" role="grid" aria-labelledby="cal-mes-titulo"></div>
+            <div class="calendar-footer">
+              <button id="btn-cal-hoje" class="btn btn-ghost btn-sm" type="button">Ir para hoje</button>
+              <button id="btn-cal-todos" class="btn btn-ghost btn-sm" type="button" hidden>Mostrar todos os dias</button>
+            </div>
+          </section>
+
+          <form id="form-evento" class="editorial-panel">
+            <h3 class="panel-heading">Adicionar compromisso</h3>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="evento-data">Data</label>
+                <input id="evento-data" type="date" required>
+              </div>
+              <div class="field-group">
+                <label for="evento-tipo">Categoria</label>
+                <select id="evento-tipo">
+                  <option value="prova">Prova</option>
+                  <option value="entrega">Entrega / Trabalho</option>
+                  <option value="leitura">Leitura de Artigo</option>
+                  <option value="meta">Meta de Revisão</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="evento-titulo">Descrição do compromisso</label>
+              <input id="evento-titulo" type="text" placeholder="Ex.: Prova P1 — Serviço de Referência" required>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="evento-disciplina">Disciplina</label>
+                <input id="evento-disciplina" type="text" placeholder="Ex.: Serviço de Referência">
+              </div>
+              <div class="field-group">
+                <label for="evento-baralho">Vincular a um baralho (opcional)</label>
+                <select id="evento-baralho">
+                  <option value="">Nenhum baralho vinculado</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Adicionar à agenda</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- PRÓXIMOS COMPROMISSOS -->
+        <div class="agenda-right-col">
+          <div class="agenda-list-header">
+            <h3 id="titulo-lista-eventos" class="panel-heading">Próximos compromissos</h3>
+          </div>
+          <div id="lista-eventos" class="events-list" aria-live="polite"></div>
+          <div id="estado-vazio-eventos" class="empty-state">
+            <p>Nenhum compromisso agendado para este filtro. Marque sua próxima prova ou leitura ao lado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         ABA 4: ÁREA DE PESQUISA & BASES DE DADOS
+         =============================================================== -->
+    <section id="tela-pesquisa" class="view-section" role="tabpanel" hidden aria-labelledby="titulo-pesquisa">
+      <div class="panel-banner">
+        <div>
+          <p class="eyebrow">Recuperação da Informação &amp; Portais Científicos</p>
+          <h2 id="titulo-pesquisa" class="section-title">Área de Pesquisa &amp; Bases de Dados</h2>
+          <p class="section-subtitle">Monte sua expressão de busca uma única vez e dispare direto nos principais portais científicos — ou cadastre as bases da sua própria área e universidade.</p>
+        </div>
+      </div>
+
+      <!-- CONSTRUTOR DE EXPRESSÃO DE BUSCA -->
+      <section class="editorial-panel search-builder-panel" aria-label="Construtor de busca acadêmica">
+        <div class="field-group">
+          <label for="pesquisa-query">Termos ou expressão booleana de pesquisa</label>
+          <div class="search-input-row">
+            <input id="pesquisa-query" type="search" placeholder='Ex.: "serviço de referência" AND "inteligência artificial"' autocomplete="off">
+            <button id="btn-limpar-query" class="btn btn-ghost" type="button">Limpar</button>
+          </div>
+        </div>
+        <div class="boolean-bar" role="group" aria-label="Inserir operadores booleanos">
+          <span class="boolean-label">Operadores:</span>
+          <button class="btn-chip" type="button" data-op=' AND '>AND</button>
+          <button class="btn-chip" type="button" data-op=' OR '>OR</button>
+          <button class="btn-chip" type="button" data-op=' NOT '>NOT</button>
+          <button class="btn-chip" type="button" data-op='""'>"termo exato"</button>
+          <button class="btn-chip" type="button" data-op='()'>(agrupar)</button>
+        </div>
+        <details class="boolean-help">
+          <summary>Guia rápido de estratégia de busca</summary>
+          <p><strong>AND</strong> restringe (exige os dois termos); <strong>OR</strong> amplia (sinônimos ou idiomas, ex.: <code>biblioteca OR library</code>); <strong>NOT</strong> exclui termos indesejados; <strong>"aspas"</strong> busca a expressão exata. Ao clicar em <strong>Pesquisar</strong> em qualquer base abaixo, a busca abre em nova aba.</p>
+        </details>
+      </section>
+
+      <!-- FILTRO DE CATEGORIA + GRADE DE BASES -->
+      <div class="bases-toolbar">
+        <div class="bases-cats" role="group" aria-label="Filtrar bases por categoria">
+          <button class="btn-chip is-active" type="button" data-base-cat="">Todas</button>
+          <button class="btn-chip" type="button" data-base-cat="artigos">Periódicos &amp; Artigos</button>
+          <button class="btn-chip" type="button" data-base-cat="teses">Teses &amp; Repositórios</button>
+          <button class="btn-chip" type="button" data-base-cat="livros">Livros &amp; Acervos</button>
+          <button class="btn-chip" type="button" data-base-cat="especializada">Especializadas &amp; Normas</button>
+        </div>
+        <button id="btn-toggle-add-base" class="btn btn-secondary btn-sm" type="button" aria-expanded="false" aria-controls="form-nova-base">
+          <svg class="ic" aria-hidden="true"><use href="#ic-plus"></use></svg> Adicionar base
+        </button>
+      </div>
+
+      <form id="form-nova-base" class="editorial-panel" hidden>
+        <h3 class="panel-heading">Cadastrar portal ou base da sua área</h3>
+        <div class="form-row-3">
+          <div class="field-group">
+            <label for="base-nome">Nome da base</label>
+            <input id="base-nome" type="text" placeholder="Ex.: PubMed, Jusbrasil, SIGAA, OPAC..." required>
+          </div>
+          <div class="field-group">
+            <label for="base-categoria">Categoria</label>
+            <select id="base-categoria">
+              <option value="artigos">Periódicos &amp; Artigos</option>
+              <option value="teses">Teses &amp; Repositórios</option>
+              <option value="livros">Livros &amp; Acervos</option>
+              <option value="especializada">Especializadas &amp; Normas</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="base-url">URL (use {q} onde entra a busca, opcional)</label>
+            <input id="base-url" type="url" placeholder="https://pubmed.ncbi.nlm.nih.gov/?term={q}" required>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="base-desc">Descrição curta</label>
+          <input id="base-desc" type="text" placeholder="Ex.: Literatura biomédica e ciências da saúde.">
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-sm" type="submit">Salvar base</button>
+          <button id="btn-cancelar-base" class="btn btn-ghost btn-sm" type="button">Cancelar</button>
+        </div>
+      </form>
+
+      <div id="lista-bases" class="bases-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- ===============================================================
+         TELA DE ESTUDO (QUIZ / FLASHCARD)
+         =============================================================== -->
     <section id="tela-estudo" class="view-section" hidden aria-labelledby="estudo-titulo-baralho">
       <div class="study-topbar">
         <div class="study-deck-info">
           <p id="estudo-meta-disciplina" class="eyebrow"></p>
-          <h2 id="estudo-titulo-baralho" class="study-title"></h2>
+          <h2 id="estudo-titulo-baralho" class="study-title" tabindex="-1"></h2>
         </div>
 
         <div class="study-options" role="group" aria-label="Configurações da sessão">
@@ -154,109 +677,131 @@
         <progress id="barra-progresso" class="progress-bar" value="0" max="100" aria-label="Progresso da rodada"></progress>
       </div>
 
-      <!-- CARTA ATIVA -->
-      <article id="container-carta" class="study-card" aria-live="polite">
-        <header class="card-header">
-          <div class="card-badges">
-            <span id="carta-codigo" class="badge badge-code"></span>
-            <span id="carta-tema" class="badge badge-topic"></span>
-            <span id="carta-dificuldade" class="badge badge-diff"></span>
-            <span id="carta-status-revisao" class="badge badge-review" hidden>⚠ Revisar antes da prova</span>
-          </div>
-          <button id="btn-ler-carta" class="btn btn-ghost btn-tts" type="button" aria-label="Ler enunciado em voz alta">
-            <span aria-hidden="true">🔊</span> Ouvir carta
-          </button>
-        </header>
-
-        <div class="card-body">
-          <h3 id="carta-enunciado" class="card-question"></h3>
-
-          <!-- AJUDAS PROGRESSIVAS -->
-          <div id="painel-ajudas" class="hints-bar" role="group" aria-label="Ajudas progressivas">
-            <button id="btn-ajuda-dica" class="btn btn-hint" type="button">
-              <span aria-hidden="true">💡</span> Dica conceitual
-            </button>
-            <button id="btn-ajuda-5050" class="btn btn-hint" type="button">
-              <span aria-hidden="true">✂</span> Ajuda 50/50
-            </button>
-            <button id="btn-ajuda-pista" class="btn btn-hint" type="button">
-              <span aria-hidden="true">§</span> Pista do artigo
-            </button>
-          </div>
-
-          <div id="caixa-dica" class="callout callout-hint" hidden>
-            <p class="callout-title">💡 Dica conceitual</p>
-            <p id="texto-dica" class="callout-text"></p>
-          </div>
-
-          <div id="caixa-pista" class="callout callout-hint" hidden>
-            <p class="callout-title">§ Pista do artigo</p>
-            <p id="texto-pista" class="callout-text"></p>
-          </div>
-
-          <!-- MODO QUIZ -->
-          <div id="area-quiz" class="quiz-options" role="group" aria-label="Alternativas"></div>
-
-          <!-- MODO FLASHCARD -->
-          <div id="area-flashcard" class="flashcard-area" hidden>
-            <button id="btn-virar-flashcard" class="btn btn-primary btn-full" type="button">
-              Revelar resposta e justificativa
-            </button>
-            <div id="flashcard-autoavaliacao" class="self-eval-box" hidden>
-              <p class="self-eval-label">Resposta esperada:</p>
-              <p id="flashcard-resposta-aberta" class="expected-answer"></p>
-              <p class="self-eval-prompt">Como foi sua resposta?</p>
-              <div class="self-eval-actions">
-                <button id="btn-fc-acertei" class="btn btn-correct" type="button">
-                  <span aria-hidden="true">✓</span> Acertei
-                </button>
-                <button id="btn-fc-revisar" class="btn btn-wrong" type="button">
-                  <span aria-hidden="true">✕</span> Preciso revisar
-                </button>
-              </div>
+      <!-- CARTA ATIVA (BARALHO COLECIONÁVEL EDITORIAL) -->
+      <div class="card-stage">
+        <article id="container-carta" class="study-card" aria-live="polite">
+          <header class="card-header">
+            <div class="card-badges">
+              <span id="carta-codigo" class="badge badge-code"></span>
+              <span id="carta-dificuldade" class="badge badge-diff" data-diff="facil"></span>
+              <span id="carta-tema" class="badge badge-topic"></span>
+              <span id="carta-status-revisao" class="badge badge-review-header" hidden>Revisar antes da prova</span>
             </div>
-          </div>
-
-          <!-- VERSO DA CARTA -->
-          <section id="verso-carta" class="card-back" hidden aria-label="Verso da carta e rastreabilidade">
-            <div id="banner-resultado" class="result-banner" role="status"></div>
-
-            <div class="back-block">
-              <h4 class="back-heading">Gabarito e justificativa</h4>
-              <p id="verso-gabarito" class="gabarito-destaque"></p>
-              <p id="verso-justificativa" class="editorial-body"></p>
-            </div>
-
-            <div id="bloco-erros-demais" class="back-block" hidden>
-              <h4 class="back-heading">Por que as demais alternativas estão incorretas</h4>
-              <ul id="lista-erros-demais" class="errors-list"></ul>
-            </div>
-
-            <div class="traceability-grid">
-              <div class="trace-box">
-                <h4 class="back-heading">Fonte no Artigo Estudado</h4>
-                <p id="verso-fonte-artigo" class="trace-text"></p>
-                <p id="verso-fonte-localizacao" class="trace-loc"></p>
-              </div>
-
-              <div class="trace-box">
-                <h4 class="back-heading">Fontes Complementares</h4>
-                <ul id="verso-fontes-complementares" class="trace-list"></ul>
-                <p id="verso-sem-complementares" class="trace-empty" hidden>Nenhuma fonte complementar registrada para esta carta.</p>
-              </div>
-            </div>
-
-            <div class="card-footer-actions">
-              <button id="btn-proxima-carta" class="btn btn-primary btn-full" type="button">
-                Próxima carta →
+            <div class="card-header-actions">
+              <button id="btn-anotar-carta" class="btn btn-card-tts" type="button" aria-expanded="false" aria-controls="bloco-nota-carta">
+                <svg class="ic" aria-hidden="true"><use href="#ic-pen"></use></svg> Anotar
+              </button>
+              <button id="btn-ler-carta" class="btn btn-card-tts" type="button" aria-label="Ler enunciado em voz alta">
+                <svg class="ic" aria-hidden="true"><use href="#ic-volume"></use></svg> Ouvir
               </button>
             </div>
-          </section>
-        </div>
-      </article>
+          </header>
+
+          <!-- APONTAMENTO RÁPIDO VINCULADO À CARTA ATUAL -->
+          <div id="bloco-nota-carta" class="card-note-drawer" hidden>
+            <div class="field-group">
+              <label for="input-nota-carta">Apontamento rápido sobre esta carta (salva em Apontamentos já com a fonte do artigo)</label>
+              <textarea id="input-nota-carta" rows="3" placeholder="Ex.: Lembrar da diferença entre 22% no SR e 40% em marketing..."></textarea>
+            </div>
+            <div class="form-actions">
+              <button id="btn-salvar-nota-carta" class="btn btn-primary btn-sm" type="button">Salvar apontamento</button>
+              <button id="btn-fechar-nota-carta" class="btn btn-ghost btn-sm" type="button">Fechar</button>
+            </div>
+          </div>
+
+          <div class="card-folio">
+            <div class="card-body">
+              <h3 id="carta-enunciado" class="card-question"></h3>
+
+              <!-- AJUDAS PROGRESSIVAS -->
+              <div id="painel-ajudas" class="hints-bar" role="group" aria-label="Ajudas progressivas">
+                <button id="btn-ajuda-dica" class="btn btn-hint" type="button">
+                  <svg class="ic" aria-hidden="true"><use href="#ic-bulb"></use></svg> Dica conceitual
+                </button>
+                <button id="btn-ajuda-5050" class="btn btn-hint" type="button">
+                  <svg class="ic" aria-hidden="true"><use href="#ic-scissors"></use></svg> Ajuda 50/50
+                </button>
+                <button id="btn-ajuda-pista" class="btn btn-hint" type="button">
+                  <svg class="ic" aria-hidden="true"><use href="#ic-bookmark"></use></svg> Pista do artigo
+                </button>
+              </div>
+
+              <div id="caixa-dica" class="callout callout-hint" hidden>
+                <p class="callout-title">Dica conceitual</p>
+                <p id="texto-dica" class="callout-text"></p>
+              </div>
+
+              <div id="caixa-pista" class="callout callout-hint" hidden>
+                <p class="callout-title">Pista do artigo</p>
+                <p id="texto-pista" class="callout-text"></p>
+              </div>
+
+              <!-- MODO QUIZ -->
+              <div id="area-quiz" class="quiz-options" role="group" aria-label="Alternativas"></div>
+
+              <!-- MODO FLASHCARD -->
+              <div id="area-flashcard" class="flashcard-area" hidden>
+                <button id="btn-virar-flashcard" class="btn btn-primary btn-reveal btn-full" type="button">
+                  <span aria-hidden="true">↻</span> Revelar resposta e justificativa
+                </button>
+                <div id="flashcard-autoavaliacao" class="self-eval-box" hidden>
+                  <p class="self-eval-label">Resposta esperada no artigo</p>
+                  <p id="flashcard-resposta-aberta" class="expected-answer"></p>
+                  <p class="self-eval-prompt">Como foi sua resposta?</p>
+                  <div class="self-eval-actions">
+                    <button id="btn-fc-acertei" class="btn btn-correct" type="button">
+                      <span aria-hidden="true">✓</span> Acertei sem hesitar
+                    </button>
+                    <button id="btn-fc-revisar" class="btn btn-wrong" type="button">
+                      <span aria-hidden="true">✕</span> Preciso revisar
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- VERSO DA CARTA (DOSSIÊ DE GABARITO E RASTREABILIDADE) -->
+              <section id="verso-carta" class="card-back" hidden aria-label="Verso da carta e rastreabilidade">
+                <div id="banner-resultado" class="result-banner" role="status"></div>
+
+                <div class="back-block back-gabarito-card">
+                  <h4 class="back-heading">Gabarito e justificativa</h4>
+                  <p id="verso-gabarito" class="gabarito-destaque"></p>
+                  <p id="verso-justificativa" class="editorial-body"></p>
+                </div>
+
+                <div id="bloco-erros-demais" class="back-block back-errors-card" hidden>
+                  <h4 class="back-heading">Por que as demais alternativas estão incorretas</h4>
+                  <ul id="lista-erros-demais" class="errors-list"></ul>
+                </div>
+
+                <div class="traceability-grid">
+                  <div class="trace-box trace-box-primary">
+                    <h4 class="back-heading">§ Fonte no Artigo Estudado</h4>
+                    <p id="verso-fonte-artigo" class="trace-text"></p>
+                    <p id="verso-fonte-localizacao" class="trace-loc"></p>
+                  </div>
+
+                  <div class="trace-box trace-box-secondary">
+                    <h4 class="back-heading">◈ Fontes Complementares</h4>
+                    <ul id="verso-fontes-complementares" class="trace-list"></ul>
+                    <p id="verso-sem-complementares" class="trace-empty" hidden>Nenhuma fonte complementar registrada para esta carta.</p>
+                  </div>
+                </div>
+
+                <div class="card-footer-actions">
+                  <button id="btn-proxima-carta" class="btn btn-primary btn-next btn-full" type="button">
+                    Próxima carta →
+                  </button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </article>
+      </div>
 
       <!-- RESUMO DA RODADA -->
       <section id="resumo-rodada" class="summary-card" hidden aria-labelledby="titulo-resumo">
+        <p class="eyebrow">Fechamento da Sessão</p>
         <h3 id="titulo-resumo" class="section-title">Rodada concluída</h3>
         <p id="texto-resumo-rodada" class="editorial-body"></p>
         <div class="summary-stats" id="metricas-resumo"></div>
@@ -268,7 +813,7 @@
             Refazer baralho completo
           </button>
           <button id="btn-resumo-biblioteca" class="btn btn-ghost" type="button">
-            Voltar à biblioteca
+            Voltar à estante
           </button>
         </div>
       </section>
@@ -278,7 +823,7 @@
   <div id="toast-regiao" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <footer class="app-footer">
-    <p>Caderno de Estudo · PWA Offline-First · Dados salvos localmente no navegador.</p>
+    <p><strong>Caderno de Estudo</strong> · Mesa Acadêmica Offline-First · Estante, Apontamentos, Agenda &amp; Pesquisa salvos localmente.</p>
   </footer>
 
   <script type="module" src="./assets/js/app.js"></script>

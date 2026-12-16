@@ -11,23 +11,40 @@ import {
 } from "./storage.js";
 import { StudyEngine } from "./study-engine.js";
 import { A11yAudioManager } from "./a11y-tts.js";
+import { AcademicWorkspace } from "./workspace.js";
 
 const DIFF_LABELS = {
-  facil: "Fácil",
-  media: "Média",
-  dificil: "Difícil"
+  facil: "★ Fácil",
+  media: "★★ Média",
+  dificil: "★★★ Difícil"
+};
+
+const SKIN_NAMES = {
+  editorial: "Biblioteca Editorial (Petróleo & Ocre)",
+  universitario: "Periódico Clássico (Bordô & Dourado)",
+  acervo: "Acervo Botânico (Verde & Terracota)"
 };
 
 const dom = {
   btnVoltarInicio: document.getElementById("btn-voltar-inicio"),
+  barraMesa: document.getElementById("barra-mesa"),
   statusRede: document.getElementById("status-rede"),
   btnFontDown: document.getElementById("btn-font-down"),
   btnFontUp: document.getElementById("btn-font-up"),
   btnTema: document.getElementById("btn-tema"),
   btnSom: document.getElementById("btn-som"),
   btnTtsMudo: document.getElementById("btn-tts-mudo"),
+  skinButtons: [...document.querySelectorAll("[data-skin-option]")],
+  tabButtons: [...document.querySelectorAll("[data-tab]")],
 
   telaBiblioteca: document.getElementById("tela-biblioteca"),
+  telaAnotacoes: document.getElementById("tela-anotacoes"),
+  telaAgenda: document.getElementById("tela-agenda"),
+  telaPesquisa: document.getElementById("tela-pesquisa"),
+
+  statTotalBaralhos: document.getElementById("stat-total-baralhos"),
+  statTotalDominadas: document.getElementById("stat-total-dominadas"),
+  statTotalRevisao: document.getElementById("stat-total-revisao"),
   inputImportarJson: document.getElementById("input-importar-json"),
   btnBaixarModelo: document.getElementById("btn-baixar-modelo"),
   filtroBusca: document.getElementById("filtro-busca"),
@@ -57,6 +74,11 @@ const dom = {
   cartaTema: document.getElementById("carta-tema"),
   cartaDificuldade: document.getElementById("carta-dificuldade"),
   cartaStatusRevisao: document.getElementById("carta-status-revisao"),
+  btnAnotarCarta: document.getElementById("btn-anotar-carta"),
+  blocoNotaCarta: document.getElementById("bloco-nota-carta"),
+  inputNotaCarta: document.getElementById("input-nota-carta"),
+  btnSalvarNotaCarta: document.getElementById("btn-salvar-nota-carta"),
+  btnFecharNotaCarta: document.getElementById("btn-fechar-nota-carta"),
   btnLerCarta: document.getElementById("btn-ler-carta"),
   cartaEnunciado: document.getElementById("carta-enunciado"),
 
@@ -169,6 +191,7 @@ let prefs = getPrefs();
 const a11y = new A11yAudioManager(prefs);
 
 const state = {
+  abaAtiva: "estante",
   catalogo: [],
   baralhoAtivo: null,
   modo: "quiz",
@@ -190,22 +213,74 @@ const engine = new StudyEngine({
   }
 });
 
+const workspace = new AcademicWorkspace({
+  mostrarToast,
+  a11y,
+  getCatalogo: () => state.catalogo,
+  onAbrirBaralhoPorId: (baralhoId, somenteRevisao) => {
+    const item = state.catalogo.find((c) => c.id === baralhoId);
+    if (item) {
+      abrirBaralho(item, "quiz", somenteRevisao);
+    }
+  },
+  onBackupRestaurado: () => {
+    prefs = getPrefs();
+    a11y.atualizarPrefs(prefs);
+    atualizarBotoesHeader();
+    carregarCatalogo();
+  }
+});
+
+function selecionarAba(nomeAba) {
+  if (state.baralhoAtivo) {
+    limparSessaoAtiva();
+    engine.destruir();
+    state.baralhoAtivo = null;
+  }
+  state.abaAtiva = nomeAba;
+  dom.telaEstudo.hidden = true;
+  dom.btnVoltarInicio.hidden = true;
+  dom.barraMesa.hidden = false;
+
+  dom.telaBiblioteca.hidden = nomeAba !== "estante";
+  dom.telaAnotacoes.hidden = nomeAba !== "anotacoes";
+  dom.telaAgenda.hidden = nomeAba !== "agenda";
+  dom.telaPesquisa.hidden = nomeAba !== "pesquisa";
+
+  for (const btn of dom.tabButtons) {
+    btn.setAttribute("aria-selected", String(btn.getAttribute("data-tab") === nomeAba));
+  }
+
+  if (nomeAba === "estante") {
+    renderBiblioteca();
+  } else if (nomeAba === "agenda") {
+    workspace.renderCalendario();
+    workspace.renderAgenda();
+  }
+}
+
 function atualizarBotoesHeader() {
+  const skinAtual = prefs.skin || "editorial";
+  for (const btn of dom.skinButtons) {
+    const ativo = btn.getAttribute("data-skin-option") === skinAtual;
+    btn.setAttribute("aria-pressed", String(ativo));
+  }
+
   const isDark =
     prefs.theme === "dark" ||
     (prefs.theme === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
   dom.btnTema.setAttribute("aria-pressed", String(isDark));
-  dom.btnTema.textContent = isDark ? "Tema: Noturno" : "Tema: Claro";
+  dom.btnTema.textContent = isDark ? "Noturno" : "Claro";
 
   dom.btnSom.setAttribute("aria-pressed", String(prefs.soundEnabled));
-  dom.btnSom.textContent = prefs.soundEnabled ? "Som: Ligado" : "Som: Mudo";
+  dom.btnSom.textContent = prefs.soundEnabled ? "Som: On" : "Som: Off";
 
   dom.btnTtsMudo.setAttribute("aria-pressed", String(prefs.ttsMuted));
-  dom.btnTtsMudo.textContent = prefs.ttsMuted ? "Voz: Muda" : "Voz: Ativa";
+  dom.btnTtsMudo.textContent = prefs.ttsMuted ? "Voz: Off" : "Voz: On";
 }
 
 function atualizarStatusRede() {
-  dom.statusRede.textContent = navigator.onLine ? "Online" : "Offline (cache local)";
+  dom.statusRede.textContent = navigator.onLine ? "Online" : "Offline";
 }
 
 async function carregarCatalogo() {
@@ -250,6 +325,7 @@ async function carregarCatalogo() {
 
   state.catalogo = itens;
   popularOpcoesFiltros();
+  workspace.atualizarCatalogoVinculado();
   renderBiblioteca();
 }
 
@@ -277,7 +353,22 @@ function calcularResumoProgresso(baralhoId, totalCartas) {
   return { emRevisao, dominadas, totalCartas };
 }
 
+function atualizarMetricasHero() {
+  let totalDominadas = 0;
+  let totalRevisao = 0;
+  for (const item of state.catalogo) {
+    const stats = calcularResumoProgresso(item.id, item.totalCartas);
+    totalDominadas += stats.dominadas;
+    totalRevisao += stats.emRevisao;
+  }
+  dom.statTotalBaralhos.textContent = String(state.catalogo.length);
+  dom.statTotalDominadas.textContent = String(totalDominadas);
+  dom.statTotalRevisao.textContent = String(totalRevisao);
+  workspace.atualizarContadoresEBanner();
+}
+
 function renderBiblioteca() {
+  atualizarMetricasHero();
   const buscaNorm = normalizarTexto(state.filtros.busca);
 
   const filtrados = state.catalogo.filter((item) => {
@@ -302,13 +393,24 @@ function renderBiblioteca() {
 
   for (const item of filtrados) {
     const stats = calcularResumoProgresso(item.id, item.totalCartas);
+    const pctDominio = item.totalCartas > 0 ? Math.round((stats.dominadas / item.totalCartas) * 100) : 0;
+    const proxEvento = workspace.obterProximoEventoPorBaralho(item.id);
 
     const badges = [
-      criarElemento("span", { className: "badge", text: item.disciplina }),
-      criarElemento("span", { className: "badge", text: `${item.periodo} · ${item.prova}` })
+      criarElemento("span", { className: "badge badge-discipline", text: item.disciplina }),
+      criarElemento("span", { className: "badge badge-period", text: `${item.periodo} · ${item.prova}` })
     ];
     if (item.origem === "local") {
-      badges.push(criarElemento("span", { className: "badge badge-local", text: "Importado no aparelho" }));
+      badges.push(criarElemento("span", { className: "badge badge-local", text: "Importado" }));
+    }
+    if (proxEvento) {
+      const partes = proxEvento.data.split("-");
+      badges.push(
+        criarElemento("span", {
+          className: "badge badge-period",
+          text: `Agenda: ${partes[2]}/${partes[1]}`
+        })
+      );
     }
     if (stats.emRevisao > 0) {
       badges.push(
@@ -363,10 +465,20 @@ function renderBiblioteca() {
       criarElemento("div", {}, [
         criarElemento("div", { className: "deck-meta" }, badges),
         criarElemento("h3", { className: "deck-title", text: item.titulo }),
-        criarElemento("p", {
-          className: "deck-stats",
-          text: `${item.totalCartas} cartas · ${stats.dominadas} dominadas · ${stats.emRevisao} em revisão`
-        })
+        criarElemento("div", { className: "deck-progress-wrap" }, [
+          criarElemento("p", {
+            className: "deck-stats",
+            text: `${item.totalCartas} cartas · ${stats.dominadas} dominadas (${pctDominio}%) · ${stats.emRevisao} em revisão`
+          }),
+          criarElemento("progress", {
+            className: "deck-progress",
+            attrs: {
+              value: String(stats.dominadas),
+              max: String(Math.max(1, item.totalCartas)),
+              "aria-label": `Domínio do baralho ${item.titulo}: ${pctDominio}%`
+            }
+          })
+        ])
       ]),
       criarElemento("div", { className: "deck-actions" }, acoes)
     ]);
@@ -403,6 +515,10 @@ async function abrirBaralho(item, modo, somenteRevisao) {
   state.somenteRevisao = Boolean(somenteRevisao);
 
   dom.telaBiblioteca.hidden = true;
+  dom.telaAnotacoes.hidden = true;
+  dom.telaAgenda.hidden = true;
+  dom.telaPesquisa.hidden = true;
+  dom.barraMesa.hidden = true;
   dom.telaEstudo.hidden = false;
   dom.btnVoltarInicio.hidden = false;
 
@@ -414,6 +530,7 @@ async function abrirBaralho(item, modo, somenteRevisao) {
 function iniciarRodadaAtual() {
   if (!state.baralhoAtivo) return;
   a11y.pararLeitura();
+  fecharNotaCarta();
   const progresso = getDeckProgress(state.baralhoAtivo.baralho.id);
   engine.iniciarSessao({
     baralho: state.baralhoAtivo,
@@ -422,6 +539,12 @@ function iniciarRodadaAtual() {
     embaralhar: state.embaralhar,
     progressoBaralho: progresso
   });
+}
+
+function fecharNotaCarta() {
+  dom.blocoNotaCarta.hidden = true;
+  dom.btnAnotarCarta.setAttribute("aria-expanded", "false");
+  dom.inputNotaCarta.value = "";
 }
 
 function vincularListenersSessao() {
@@ -456,6 +579,34 @@ function vincularListenersSessao() {
   dom.btnReiniciarSessao.addEventListener("click", () => {
     iniciarRodadaAtual();
     mostrarToast("Rodada reiniciada.");
+  }, { signal });
+
+  dom.btnAnotarCarta.addEventListener("click", () => {
+    const abrindo = dom.blocoNotaCarta.hidden;
+    dom.blocoNotaCarta.hidden = !abrindo;
+    dom.btnAnotarCarta.setAttribute("aria-expanded", String(abrindo));
+    if (abrindo) dom.inputNotaCarta.focus();
+  }, { signal });
+
+  dom.btnFecharNotaCarta.addEventListener("click", fecharNotaCarta, { signal });
+
+  dom.btnSalvarNotaCarta.addEventListener("click", () => {
+    const snap = engine.getSnapshot();
+    if (!snap.cartaAtual || !snap.baralho) return;
+    const ok = workspace.adicionarNotaRapidaDaCarta({
+      disciplina: snap.baralho.disciplina,
+      codigo: snap.cartaAtual.codigo,
+      tema: snap.cartaAtual.tema,
+      referencia: snap.cartaAtual.verso?.fonteArtigo?.referencia || "",
+      localizacao: snap.cartaAtual.verso?.fonteArtigo?.localizacao || "",
+      texto: dom.inputNotaCarta.value
+    });
+    if (ok) {
+      fecharNotaCarta();
+      mostrarToast("Apontamento salvo na aba Apontamentos com a fonte da carta!");
+    } else {
+      mostrarToast("Digite um texto antes de salvar o apontamento.");
+    }
   }, { signal });
 
   dom.btnAjudaDica.addEventListener("click", () => {
@@ -499,6 +650,7 @@ function vincularListenersSessao() {
 
   dom.btnProximaCarta.addEventListener("click", () => {
     a11y.pararLeitura();
+    fecharNotaCarta();
     engine.proximaCarta();
   }, { signal });
 
@@ -529,7 +681,6 @@ function vincularListenersSessao() {
 
   dom.btnResumoBiblioteca.addEventListener("click", voltarParaBiblioteca, { signal });
 
-  // Atalhos de teclado da sessão (desativados quando foco está em campos de texto)
   document.addEventListener("keydown", (event) => {
     if (dom.telaEstudo.hidden) return;
     const tag = document.activeElement?.tagName;
@@ -574,13 +725,8 @@ function vincularListenersSessao() {
 }
 
 function voltarParaBiblioteca() {
-  limparSessaoAtiva();
-  engine.destruir();
-  state.baralhoAtivo = null;
-  dom.telaEstudo.hidden = true;
-  dom.telaBiblioteca.hidden = false;
-  dom.btnVoltarInicio.hidden = true;
-  renderBiblioteca();
+  fecharNotaCarta();
+  selecionarAba("estante");
 }
 
 function renderEstudo(snap) {
@@ -643,6 +789,7 @@ function renderEstudo(snap) {
   dom.cartaCodigo.textContent = c.codigo;
   dom.cartaTema.textContent = c.tema;
   dom.cartaDificuldade.textContent = DIFF_LABELS[c.dificuldade] || c.dificuldade;
+  dom.cartaDificuldade.setAttribute("data-diff", c.dificuldade || "facil");
   dom.cartaStatusRevisao.hidden = !emRevisao;
   dom.cartaEnunciado.textContent = c.enunciado;
 
@@ -658,7 +805,6 @@ function renderEstudo(snap) {
   dom.caixaPista.hidden = !r.ajudasUsadas.pista;
   dom.textoPista.textContent = c.ajudas.pistaArtigo;
 
-  // Renderização específica de Quiz vs Flashcard
   if (snap.modo === "quiz") {
     dom.areaQuiz.hidden = false;
     dom.areaFlashcard.hidden = true;
@@ -673,7 +819,6 @@ function renderEstudo(snap) {
     dom.btnFcRevisar.disabled = snap.estadoCarta !== "AVALIACAO";
   }
 
-  // Verso da carta (somente quando RESPONDIDA)
   if (snap.estadoCarta === "RESPONDIDA") {
     dom.versoCarta.hidden = false;
     renderVerso(snap);
@@ -769,7 +914,6 @@ function renderVerso(snap) {
 
   dom.versoJustificativa.textContent = c.verso.justificativaCorreta;
 
-  // Campo opcional: verso.errosDasDemais
   const errosObj = c.verso.errosDasDemais;
   const entradasErros =
     errosObj && typeof errosObj === "object"
@@ -792,13 +936,11 @@ function renderVerso(snap) {
     dom.listaErrosDemais.replaceChildren();
   }
 
-  // Bloco 1: Fonte no Artigo Estudado
   dom.versoFonteArtigo.textContent = c.verso.fonteArtigo.referencia;
   dom.versoFonteLocalizacao.textContent = c.verso.fonteArtigo.localizacao
     ? `Localização: ${c.verso.fonteArtigo.localizacao}`
     : "Localização: não informada no texto-base.";
 
-  // Bloco 2: Fontes Complementares
   const compl = Array.isArray(c.verso.fontesComplementares) ? c.verso.fontesComplementares : [];
   dom.versoFontesComplementares.replaceChildren();
   if (compl.length > 0) {
@@ -820,6 +962,24 @@ function renderVerso(snap) {
 
 function inicializarEventosGlobais() {
   dom.btnVoltarInicio.addEventListener("click", voltarParaBiblioteca);
+
+  for (const btn of dom.tabButtons) {
+    btn.addEventListener("click", () => {
+      const tab = btn.getAttribute("data-tab");
+      if (tab) selecionarAba(tab);
+    });
+  }
+
+  for (const btn of dom.skinButtons) {
+    btn.addEventListener("click", () => {
+      const nextSkin = btn.getAttribute("data-skin-option");
+      if (!nextSkin || nextSkin === prefs.skin) return;
+      prefs = savePrefs({ skin: nextSkin });
+      a11y.atualizarPrefs(prefs);
+      atualizarBotoesHeader();
+      mostrarToast(`Estilo visual: ${SKIN_NAMES[nextSkin] || nextSkin}`);
+    });
+  }
 
   dom.btnFontDown.addEventListener("click", () => {
     const next = a11y.alterarFonte(-1);
