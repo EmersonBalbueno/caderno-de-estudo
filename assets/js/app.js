@@ -1,0 +1,947 @@
+import {
+  getPrefs,
+  savePrefs,
+  getDeckProgress,
+  saveCardProgress,
+  getImportedDecksMap,
+  saveImportedDeck,
+  removeImportedDeck,
+  validarBaralhoJSON,
+  criarModeloJSON
+} from "./storage.js";
+import { StudyEngine } from "./study-engine.js";
+import { A11yAudioManager } from "./a11y-tts.js";
+
+const DIFF_LABELS = {
+  facil: "Fácil",
+  media: "Média",
+  dificil: "Difícil"
+};
+
+const dom = {
+  btnVoltarInicio: document.getElementById("btn-voltar-inicio"),
+  statusRede: document.getElementById("status-rede"),
+  btnFontDown: document.getElementById("btn-font-down"),
+  btnFontUp: document.getElementById("btn-font-up"),
+  btnTema: document.getElementById("btn-tema"),
+  btnSom: document.getElementById("btn-som"),
+  btnTtsMudo: document.getElementById("btn-tts-mudo"),
+
+  telaBiblioteca: document.getElementById("tela-biblioteca"),
+  inputImportarJson: document.getElementById("input-importar-json"),
+  btnBaixarModelo: document.getElementById("btn-baixar-modelo"),
+  filtroBusca: document.getElementById("filtro-busca"),
+  filtroDisciplina: document.getElementById("filtro-disciplina"),
+  filtroPeriodo: document.getElementById("filtro-periodo"),
+  filtroProva: document.getElementById("filtro-prova"),
+  filtroApenasRevisao: document.getElementById("filtro-apenas-revisao"),
+  btnLimparFiltros: document.getElementById("btn-limpar-filtros"),
+  listaBaralhos: document.getElementById("lista-baralhos"),
+  estadoVazioBiblioteca: document.getElementById("estado-vazio-biblioteca"),
+
+  telaEstudo: document.getElementById("tela-estudo"),
+  estudoMetaDisciplina: document.getElementById("estudo-meta-disciplina"),
+  estudoTituloBaralho: document.getElementById("estudo-titulo-baralho"),
+  btnModoQuiz: document.getElementById("btn-modo-quiz"),
+  btnModoFlashcard: document.getElementById("btn-modo-flashcard"),
+  btnFiltroFila: document.getElementById("btn-filtro-fila"),
+  contadorFila: document.getElementById("contador-fila"),
+  btnEmbaralhar: document.getElementById("btn-embaralhar"),
+  btnReiniciarSessao: document.getElementById("btn-reiniciar-sessao"),
+  progressoTexto: document.getElementById("progresso-texto"),
+  placarSessao: document.getElementById("placar-sessao"),
+  barraProgresso: document.getElementById("barra-progresso"),
+
+  containerCarta: document.getElementById("container-carta"),
+  cartaCodigo: document.getElementById("carta-codigo"),
+  cartaTema: document.getElementById("carta-tema"),
+  cartaDificuldade: document.getElementById("carta-dificuldade"),
+  cartaStatusRevisao: document.getElementById("carta-status-revisao"),
+  btnLerCarta: document.getElementById("btn-ler-carta"),
+  cartaEnunciado: document.getElementById("carta-enunciado"),
+
+  painelAjudas: document.getElementById("painel-ajudas"),
+  btnAjudaDica: document.getElementById("btn-ajuda-dica"),
+  btnAjuda5050: document.getElementById("btn-ajuda-5050"),
+  btnAjudaPista: document.getElementById("btn-ajuda-pista"),
+  caixaDica: document.getElementById("caixa-dica"),
+  textoDica: document.getElementById("texto-dica"),
+  caixaPista: document.getElementById("caixa-pista"),
+  textoPista: document.getElementById("texto-pista"),
+
+  areaQuiz: document.getElementById("area-quiz"),
+  areaFlashcard: document.getElementById("area-flashcard"),
+  btnVirarFlashcard: document.getElementById("btn-virar-flashcard"),
+  flashcardAutoavaliacao: document.getElementById("flashcard-autoavaliacao"),
+  flashcardRespostaAberta: document.getElementById("flashcard-resposta-aberta"),
+  btnFcAcertei: document.getElementById("btn-fc-acertei"),
+  btnFcRevisar: document.getElementById("btn-fc-revisar"),
+
+  versoCarta: document.getElementById("verso-carta"),
+  bannerResultado: document.getElementById("banner-resultado"),
+  versoGabarito: document.getElementById("verso-gabarito"),
+  versoJustificativa: document.getElementById("verso-justificativa"),
+  blocoErrosDemais: document.getElementById("bloco-erros-demais"),
+  listaErrosDemais: document.getElementById("lista-erros-demais"),
+  versoFonteArtigo: document.getElementById("verso-fonte-artigo"),
+  versoFonteLocalizacao: document.getElementById("verso-fonte-localizacao"),
+  versoFontesComplementares: document.getElementById("verso-fontes-complementares"),
+  versoSemComplementares: document.getElementById("verso-sem-complementares"),
+  btnProximaCarta: document.getElementById("btn-proxima-carta"),
+
+  resumoRodada: document.getElementById("resumo-rodada"),
+  textoResumoRodada: document.getElementById("texto-resumo-rodada"),
+  metricasResumo: document.getElementById("metricas-resumo"),
+  btnRevisarPendentes: document.getElementById("btn-revisar-pendentes"),
+  btnNovaRodada: document.getElementById("btn-nova-rodada"),
+  btnResumoBiblioteca: document.getElementById("btn-resumo-biblioteca"),
+
+  toastRegiao: document.getElementById("toast-regiao")
+};
+
+// Registro central de timers e listeners da sessão (P0: limpeza 100% garantida)
+const activeTimeouts = new Set();
+let sessionAbortController = null;
+let searchDebounceId = null;
+
+function setTrackedTimeout(fn, delay) {
+  const id = window.setTimeout(() => {
+    activeTimeouts.delete(id);
+    fn();
+  }, delay);
+  activeTimeouts.add(id);
+  return id;
+}
+
+function clearAllTrackedTimers() {
+  for (const id of activeTimeouts) {
+    window.clearTimeout(id);
+  }
+  activeTimeouts.clear();
+  if (searchDebounceId !== null) {
+    window.clearTimeout(searchDebounceId);
+    searchDebounceId = null;
+  }
+}
+
+function limparSessaoAtiva() {
+  clearAllTrackedTimers();
+  if (sessionAbortController) {
+    sessionAbortController.abort();
+    sessionAbortController = null;
+  }
+  a11y.pararLeitura();
+}
+
+function normalizarTexto(str) {
+  return String(str || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+function criarElemento(tag, { className, text, attrs } = {}, children = []) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v !== undefined && v !== null) node.setAttribute(k, String(v));
+    }
+  }
+  for (const child of children) {
+    if (child) node.appendChild(child);
+  }
+  return node;
+}
+
+function mostrarToast(mensagem) {
+  dom.toastRegiao.replaceChildren(
+    criarElemento("div", { className: "toast-item", text: mensagem })
+  );
+  setTrackedTimeout(() => {
+    dom.toastRegiao.replaceChildren();
+  }, 3200);
+}
+
+let prefs = getPrefs();
+const a11y = new A11yAudioManager(prefs);
+
+const state = {
+  catalogo: [],
+  baralhoAtivo: null,
+  modo: "quiz",
+  somenteRevisao: false,
+  embaralhar: false,
+  filtros: {
+    busca: "",
+    disciplina: "",
+    periodo: "",
+    prova: "",
+    apenasRevisao: false
+  }
+};
+
+const engine = new StudyEngine({
+  onStateChange: (snapshot) => renderEstudo(snapshot),
+  onPersistCardProgress: (baralhoId, cartaId, cardProgress) => {
+    saveCardProgress(baralhoId, cartaId, cardProgress);
+  }
+});
+
+function atualizarBotoesHeader() {
+  const isDark =
+    prefs.theme === "dark" ||
+    (prefs.theme === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  dom.btnTema.setAttribute("aria-pressed", String(isDark));
+  dom.btnTema.textContent = isDark ? "Tema: Noturno" : "Tema: Claro";
+
+  dom.btnSom.setAttribute("aria-pressed", String(prefs.soundEnabled));
+  dom.btnSom.textContent = prefs.soundEnabled ? "Som: Ligado" : "Som: Mudo";
+
+  dom.btnTtsMudo.setAttribute("aria-pressed", String(prefs.ttsMuted));
+  dom.btnTtsMudo.textContent = prefs.ttsMuted ? "Voz: Muda" : "Voz: Ativa";
+}
+
+function atualizarStatusRede() {
+  dom.statusRede.textContent = navigator.onLine ? "Online" : "Offline (cache local)";
+}
+
+async function carregarCatalogo() {
+  const itens = [];
+
+  try {
+    const resp = await fetch("./estudos/index.json");
+    if (resp.ok) {
+      const manifesto = await resp.json();
+      if (Array.isArray(manifesto.baralhos)) {
+        for (const item of manifesto.baralhos) {
+          itens.push({ ...item, origem: "repositorio" });
+        }
+      }
+    }
+  } catch {
+    // Offline sem cache do manifesto: continua com baralhos importados localmente
+  }
+
+  const importados = getImportedDecksMap();
+  for (const deckData of Object.values(importados)) {
+    const b = deckData.baralho;
+    const idxExistente = itens.findIndex((i) => i.id === b.id);
+    const resumo = {
+      id: b.id,
+      arquivo: null,
+      titulo: b.titulo,
+      disciplina: b.disciplina,
+      periodo: b.periodo,
+      prova: b.prova,
+      tags: Array.isArray(b.tags) ? b.tags : [],
+      totalCartas: deckData.cartas.length,
+      atualizadoEm: b.atualizadoEm || "",
+      origem: "local"
+    };
+    if (idxExistente >= 0) {
+      itens[idxExistente] = resumo;
+    } else {
+      itens.unshift(resumo);
+    }
+  }
+
+  state.catalogo = itens;
+  popularOpcoesFiltros();
+  renderBiblioteca();
+}
+
+function popularOpcoesFiltros() {
+  const preencherSelect = (selectEl, labelTodas, valores) => {
+    const valorAtual = selectEl.value;
+    selectEl.replaceChildren(criarElemento("option", { text: labelTodas, attrs: { value: "" } }));
+    const unicos = [...new Set(valores.filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+    for (const v of unicos) {
+      selectEl.appendChild(criarElemento("option", { text: v, attrs: { value: v } }));
+    }
+    selectEl.value = unicos.includes(valorAtual) ? valorAtual : "";
+  };
+
+  preencherSelect(dom.filtroDisciplina, "Todas as disciplinas", state.catalogo.map((i) => i.disciplina));
+  preencherSelect(dom.filtroPeriodo, "Todos os períodos", state.catalogo.map((i) => i.periodo));
+  preencherSelect(dom.filtroProva, "Todas as provas", state.catalogo.map((i) => i.prova));
+}
+
+function calcularResumoProgresso(baralhoId, totalCartas) {
+  const prog = getDeckProgress(baralhoId);
+  const valores = Object.values(prog);
+  const emRevisao = valores.filter((p) => p.emRevisao).length;
+  const dominadas = valores.filter((p) => p.status === "dominada" && !p.emRevisao).length;
+  return { emRevisao, dominadas, totalCartas };
+}
+
+function renderBiblioteca() {
+  const buscaNorm = normalizarTexto(state.filtros.busca);
+
+  const filtrados = state.catalogo.filter((item) => {
+    if (state.filtros.disciplina && item.disciplina !== state.filtros.disciplina) return false;
+    if (state.filtros.periodo && item.periodo !== state.filtros.periodo) return false;
+    if (state.filtros.prova && item.prova !== state.filtros.prova) return false;
+
+    const stats = calcularResumoProgresso(item.id, item.totalCartas);
+    if (state.filtros.apenasRevisao && stats.emRevisao === 0) return false;
+
+    if (buscaNorm) {
+      const alvo = normalizarTexto(
+        `${item.titulo} ${item.disciplina} ${item.periodo} ${item.prova} ${(item.tags || []).join(" ")}`
+      );
+      if (!alvo.includes(buscaNorm)) return false;
+    }
+    return true;
+  });
+
+  dom.listaBaralhos.replaceChildren();
+  dom.estadoVazioBiblioteca.hidden = filtrados.length > 0;
+
+  for (const item of filtrados) {
+    const stats = calcularResumoProgresso(item.id, item.totalCartas);
+
+    const badges = [
+      criarElemento("span", { className: "badge", text: item.disciplina }),
+      criarElemento("span", { className: "badge", text: `${item.periodo} · ${item.prova}` })
+    ];
+    if (item.origem === "local") {
+      badges.push(criarElemento("span", { className: "badge badge-local", text: "Importado no aparelho" }));
+    }
+    if (stats.emRevisao > 0) {
+      badges.push(
+        criarElemento("span", {
+          className: "badge badge-review",
+          text: `⚠ ${stats.emRevisao} para revisar`
+        })
+      );
+    }
+
+    const btnQuiz = criarElemento("button", {
+      className: "btn btn-primary",
+      text: "Estudar Quiz",
+      attrs: { type: "button" }
+    });
+    btnQuiz.addEventListener("click", () => abrirBaralho(item, "quiz", false));
+
+    const btnFlash = criarElemento("button", {
+      className: "btn btn-secondary",
+      text: "Flashcards",
+      attrs: { type: "button" }
+    });
+    btnFlash.addEventListener("click", () => abrirBaralho(item, "flashcard", false));
+
+    const acoes = [btnQuiz, btnFlash];
+
+    if (stats.emRevisao > 0) {
+      const btnRev = criarElemento("button", {
+        className: "btn btn-wrong",
+        text: `Revisar (${stats.emRevisao})`,
+        attrs: { type: "button" }
+      });
+      btnRev.addEventListener("click", () => abrirBaralho(item, "quiz", true));
+      acoes.push(btnRev);
+    }
+
+    if (item.origem === "local") {
+      const btnRemover = criarElemento("button", {
+        className: "btn btn-ghost",
+        text: "Remover",
+        attrs: { type: "button", "aria-label": `Remover baralho importado ${item.titulo}` }
+      });
+      btnRemover.addEventListener("click", () => {
+        removeImportedDeck(item.id);
+        mostrarToast("Baralho importado removido do aparelho.");
+        carregarCatalogo();
+      });
+      acoes.push(btnRemover);
+    }
+
+    const card = criarElemento("article", { className: "deck-card" }, [
+      criarElemento("div", {}, [
+        criarElemento("div", { className: "deck-meta" }, badges),
+        criarElemento("h3", { className: "deck-title", text: item.titulo }),
+        criarElemento("p", {
+          className: "deck-stats",
+          text: `${item.totalCartas} cartas · ${stats.dominadas} dominadas · ${stats.emRevisao} em revisão`
+        })
+      ]),
+      criarElemento("div", { className: "deck-actions" }, acoes)
+    ]);
+
+    dom.listaBaralhos.appendChild(card);
+  }
+}
+
+async function abrirBaralho(item, modo, somenteRevisao) {
+  limparSessaoAtiva();
+
+  let deckData = null;
+  if (item.origem === "local") {
+    deckData = getImportedDecksMap()[item.id] || null;
+  } else if (item.arquivo) {
+    try {
+      const resp = await fetch(item.arquivo);
+      if (!resp.ok) throw new Error("Falha ao carregar baralho.");
+      deckData = await resp.json();
+    } catch {
+      mostrarToast("Não foi possível carregar este baralho offline.");
+      return;
+    }
+  }
+
+  const validacao = validarBaralhoJSON(deckData);
+  if (!validacao.valido) {
+    mostrarToast(`Baralho inválido: ${validacao.erros[0]}`);
+    return;
+  }
+
+  state.baralhoAtivo = deckData;
+  state.modo = modo;
+  state.somenteRevisao = Boolean(somenteRevisao);
+
+  dom.telaBiblioteca.hidden = true;
+  dom.telaEstudo.hidden = false;
+  dom.btnVoltarInicio.hidden = false;
+
+  vincularListenersSessao();
+  iniciarRodadaAtual();
+  dom.estudoTituloBaralho.focus?.();
+}
+
+function iniciarRodadaAtual() {
+  if (!state.baralhoAtivo) return;
+  a11y.pararLeitura();
+  const progresso = getDeckProgress(state.baralhoAtivo.baralho.id);
+  engine.iniciarSessao({
+    baralho: state.baralhoAtivo,
+    modo: state.modo,
+    somenteRevisao: state.somenteRevisao,
+    embaralhar: state.embaralhar,
+    progressoBaralho: progresso
+  });
+}
+
+function vincularListenersSessao() {
+  if (sessionAbortController) {
+    sessionAbortController.abort();
+  }
+  sessionAbortController = new AbortController();
+  const { signal } = sessionAbortController;
+
+  dom.btnModoQuiz.addEventListener("click", () => {
+    if (state.modo === "quiz") return;
+    state.modo = "quiz";
+    iniciarRodadaAtual();
+  }, { signal });
+
+  dom.btnModoFlashcard.addEventListener("click", () => {
+    if (state.modo === "flashcard") return;
+    state.modo = "flashcard";
+    iniciarRodadaAtual();
+  }, { signal });
+
+  dom.btnFiltroFila.addEventListener("click", () => {
+    state.somenteRevisao = !state.somenteRevisao;
+    iniciarRodadaAtual();
+  }, { signal });
+
+  dom.btnEmbaralhar.addEventListener("click", () => {
+    state.embaralhar = !state.embaralhar;
+    iniciarRodadaAtual();
+  }, { signal });
+
+  dom.btnReiniciarSessao.addEventListener("click", () => {
+    iniciarRodadaAtual();
+    mostrarToast("Rodada reiniciada.");
+  }, { signal });
+
+  dom.btnAjudaDica.addEventListener("click", () => {
+    if (engine.usarAjuda("dica")) {
+      a11y.tocarFeedback("hint");
+      mostrarToast("Dica exibida. Carta marcada em 'Revisar antes da prova'.");
+    }
+  }, { signal });
+
+  dom.btnAjuda5050.addEventListener("click", () => {
+    if (engine.usarAjuda("cinquenta")) {
+      a11y.tocarFeedback("hint");
+      mostrarToast("Ajuda 50/50 aplicada. Carta marcada em 'Revisar antes da prova'.");
+    }
+  }, { signal });
+
+  dom.btnAjudaPista.addEventListener("click", () => {
+    if (engine.usarAjuda("pista")) {
+      a11y.tocarFeedback("hint");
+      mostrarToast("Pista do artigo exibida. Carta marcada em 'Revisar antes da prova'.");
+    }
+  }, { signal });
+
+  dom.btnVirarFlashcard.addEventListener("click", () => {
+    if (engine.virarFlashcard()) {
+      a11y.tocarFeedback("flip");
+    }
+  }, { signal });
+
+  dom.btnFcAcertei.addEventListener("click", () => {
+    if (engine.avaliarFlashcard(true)) {
+      a11y.tocarFeedback("correct");
+    }
+  }, { signal });
+
+  dom.btnFcRevisar.addEventListener("click", () => {
+    if (engine.avaliarFlashcard(false)) {
+      a11y.tocarFeedback("wrong");
+    }
+  }, { signal });
+
+  dom.btnProximaCarta.addEventListener("click", () => {
+    a11y.pararLeitura();
+    engine.proximaCarta();
+  }, { signal });
+
+  dom.btnLerCarta.addEventListener("click", () => {
+    const snap = engine.getSnapshot();
+    if (!snap.cartaAtual) return;
+    const c = snap.cartaAtual;
+    let texto = `Carta ${c.codigo}. ${c.enunciado}.`;
+    if (snap.modo === "quiz" && snap.estadoCarta === "FRENTE") {
+      texto += ` Alternativa A: ${c.quiz.alternativas.A}. Alternativa B: ${c.quiz.alternativas.B}. Alternativa C: ${c.quiz.alternativas.C}. Alternativa D: ${c.quiz.alternativas.D}.`;
+    } else if (snap.rodadaCarta.versoVisivel) {
+      texto += ` Gabarito: ${c.quiz.gabarito}. ${c.verso.justificativaCorreta}`;
+    }
+    if (!a11y.falar(texto)) {
+      mostrarToast("Leitura em voz alta silenciada ou indisponível neste navegador.");
+    }
+  }, { signal });
+
+  dom.btnRevisarPendentes.addEventListener("click", () => {
+    state.somenteRevisao = true;
+    iniciarRodadaAtual();
+  }, { signal });
+
+  dom.btnNovaRodada.addEventListener("click", () => {
+    state.somenteRevisao = false;
+    iniciarRodadaAtual();
+  }, { signal });
+
+  dom.btnResumoBiblioteca.addEventListener("click", voltarParaBiblioteca, { signal });
+
+  // Atalhos de teclado da sessão (desativados quando foco está em campos de texto)
+  document.addEventListener("keydown", (event) => {
+    if (dom.telaEstudo.hidden) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+
+    const snap = engine.getSnapshot();
+    const key = event.key.toLowerCase();
+
+    if (snap.estadoCarta === "FRENTE" && snap.modo === "quiz") {
+      const mapaQuiz = { "1": "A", a: "A", "2": "B", b: "B", "3": "C", c: "C", "4": "D", d: "D" };
+      if (mapaQuiz[key]) {
+        event.preventDefault();
+        if (engine.responderQuiz(mapaQuiz[key])) {
+          const depois = engine.getSnapshot();
+          a11y.tocarFeedback(depois.rodadaCarta.acertouRodada ? "correct" : "wrong");
+        }
+        return;
+      }
+      if (key === "5") {
+        event.preventDefault();
+        dom.btnAjuda5050.click();
+        return;
+      }
+    }
+
+    if (snap.estadoCarta === "FRENTE") {
+      if (key === "h") {
+        event.preventDefault();
+        dom.btnAjudaDica.click();
+      } else if (key === "p") {
+        event.preventDefault();
+        dom.btnAjudaPista.click();
+      } else if (snap.modo === "flashcard" && (key === " " || key === "enter")) {
+        event.preventDefault();
+        dom.btnVirarFlashcard.click();
+      }
+    } else if (snap.estadoCarta === "RESPONDIDA" && (key === "enter" || key === "arrowright")) {
+      event.preventDefault();
+      dom.btnProximaCarta.click();
+    }
+  }, { signal });
+}
+
+function voltarParaBiblioteca() {
+  limparSessaoAtiva();
+  engine.destruir();
+  state.baralhoAtivo = null;
+  dom.telaEstudo.hidden = true;
+  dom.telaBiblioteca.hidden = false;
+  dom.btnVoltarInicio.hidden = true;
+  renderBiblioteca();
+}
+
+function renderEstudo(snap) {
+  if (!snap.baralho) return;
+
+  dom.estudoMetaDisciplina.textContent = `${snap.baralho.disciplina} · ${snap.baralho.periodo} · ${snap.baralho.prova}`;
+  dom.estudoTituloBaralho.textContent = snap.baralho.titulo;
+
+  dom.btnModoQuiz.setAttribute("aria-pressed", String(snap.modo === "quiz"));
+  dom.btnModoFlashcard.setAttribute("aria-pressed", String(snap.modo === "flashcard"));
+  dom.btnFiltroFila.setAttribute("aria-pressed", String(snap.somenteRevisao));
+  dom.contadorFila.textContent = String(snap.totalEmRevisao);
+  dom.btnEmbaralhar.setAttribute("aria-pressed", String(snap.embaralhar));
+  dom.btnEmbaralhar.textContent = snap.embaralhar ? "Ordem: Embaralhada" : "Ordem: Artigo";
+
+  const respondidas =
+    snap.estadoCarta === "CONCLUIDA"
+      ? snap.totalFila
+      : snap.estadoCarta === "RESPONDIDA"
+        ? snap.indiceAtual + 1
+        : snap.indiceAtual;
+
+  const pct = snap.totalFila > 0 ? Math.round((respondidas / snap.totalFila) * 100) : 100;
+  dom.barraProgresso.value = pct;
+  dom.placarSessao.textContent = `Acertos: ${snap.placar.acertos} · Erros: ${snap.placar.erros} · Com ajuda: ${snap.placar.comAjuda}`;
+
+  if (snap.estadoCarta === "CONCLUIDA") {
+    dom.progressoTexto.textContent =
+      snap.totalFila === 0 ? "Nenhuma carta nesta fila" : `Concluído (${snap.totalFila} de ${snap.totalFila})`;
+    dom.containerCarta.hidden = true;
+    dom.resumoRodada.hidden = false;
+
+    if (snap.totalFila === 0 && snap.somenteRevisao) {
+      dom.textoResumoRodada.textContent =
+        "Não há cartas pendentes na fila 'Revisar antes da prova' para este baralho.";
+    } else {
+      dom.textoResumoRodada.textContent =
+        "Você finalizou todas as cartas desta rodada. Cartas erradas ou respondidas com ajuda permanecem na fila de revisão até serem acertadas de primeira sem ajuda.";
+    }
+
+    dom.metricasResumo.replaceChildren(
+      criarStatBox(snap.placar.acertos, "Acertos na rodada"),
+      criarStatBox(snap.placar.erros, "Erros na rodada"),
+      criarStatBox(snap.placar.comAjuda, "Acertos/erros com ajuda"),
+      criarStatBox(snap.totalEmRevisao, "Na fila de revisão")
+    );
+
+    dom.btnRevisarPendentes.hidden = snap.totalEmRevisao === 0;
+    return;
+  }
+
+  dom.containerCarta.hidden = false;
+  dom.resumoRodada.hidden = true;
+  dom.progressoTexto.textContent = `Carta ${snap.indiceAtual + 1} de ${snap.totalFila}`;
+
+  const c = snap.cartaAtual;
+  const r = snap.rodadaCarta;
+  const emRevisao = Boolean(snap.progressoAtual?.emRevisao);
+
+  dom.cartaCodigo.textContent = c.codigo;
+  dom.cartaTema.textContent = c.tema;
+  dom.cartaDificuldade.textContent = DIFF_LABELS[c.dificuldade] || c.dificuldade;
+  dom.cartaStatusRevisao.hidden = !emRevisao;
+  dom.cartaEnunciado.textContent = c.enunciado;
+
+  const bloqueadoParaAjudas = snap.estadoCarta !== "FRENTE";
+  dom.btnAjudaDica.disabled = bloqueadoParaAjudas || r.ajudasUsadas.dica;
+  dom.btnAjuda5050.hidden = snap.modo !== "quiz";
+  dom.btnAjuda5050.disabled = bloqueadoParaAjudas || r.ajudasUsadas.cinquenta;
+  dom.btnAjudaPista.disabled = bloqueadoParaAjudas || r.ajudasUsadas.pista;
+
+  dom.caixaDica.hidden = !r.ajudasUsadas.dica;
+  dom.textoDica.textContent = c.ajudas.dicaConceitual;
+
+  dom.caixaPista.hidden = !r.ajudasUsadas.pista;
+  dom.textoPista.textContent = c.ajudas.pistaArtigo;
+
+  // Renderização específica de Quiz vs Flashcard
+  if (snap.modo === "quiz") {
+    dom.areaQuiz.hidden = false;
+    dom.areaFlashcard.hidden = true;
+    renderAlternativasQuiz(snap);
+  } else {
+    dom.areaQuiz.hidden = true;
+    dom.areaFlashcard.hidden = false;
+    dom.btnVirarFlashcard.hidden = snap.estadoCarta !== "FRENTE";
+    dom.flashcardAutoavaliacao.hidden = snap.estadoCarta !== "AVALIACAO";
+    dom.flashcardRespostaAberta.textContent = c.respostaAberta;
+    dom.btnFcAcertei.disabled = snap.estadoCarta !== "AVALIACAO";
+    dom.btnFcRevisar.disabled = snap.estadoCarta !== "AVALIACAO";
+  }
+
+  // Verso da carta (somente quando RESPONDIDA)
+  if (snap.estadoCarta === "RESPONDIDA") {
+    dom.versoCarta.hidden = false;
+    renderVerso(snap);
+  } else {
+    dom.versoCarta.hidden = true;
+  }
+}
+
+function criarStatBox(valor, label) {
+  return criarElemento("div", { className: "stat-box" }, [
+    criarElemento("span", { className: "stat-value", text: String(valor) }),
+    criarElemento("span", { className: "stat-label", text: label })
+  ]);
+}
+
+function renderAlternativasQuiz(snap) {
+  const c = snap.cartaAtual;
+  const r = snap.rodadaCarta;
+  const respondida = snap.estadoCarta === "RESPONDIDA";
+
+  dom.areaQuiz.replaceChildren();
+
+  for (const letra of ["A", "B", "C", "D"]) {
+    const eliminada = r.alternativasEliminadas.includes(letra);
+    const ehGabarito = letra === c.quiz.gabarito;
+    const foiEscolhida = letra === r.alternativaEscolhida;
+
+    let classes = "quiz-option";
+    let tagTexto = "";
+
+    if (eliminada) {
+      classes += " is-eliminated";
+      tagTexto = "Eliminada";
+    }
+    if (respondida && ehGabarito) {
+      classes += " is-correct";
+      tagTexto = "✓ Correta";
+    } else if (respondida && foiEscolhida && !ehGabarito) {
+      classes += " is-wrong";
+      tagTexto = "✕ Sua escolha";
+    }
+
+    const btn = criarElemento(
+      "button",
+      {
+        className: classes,
+        attrs: {
+          type: "button",
+          disabled: respondida || eliminada ? "" : null
+        }
+      },
+      [
+        criarElemento("span", { className: "quiz-letter", text: letra }),
+        criarElemento("span", { text: c.quiz.alternativas[letra] }),
+        criarElemento("span", { className: "quiz-tag", text: tagTexto })
+      ]
+    );
+
+    if (!respondida && !eliminada) {
+      btn.addEventListener("click", () => {
+        if (engine.responderQuiz(letra)) {
+          const depois = engine.getSnapshot();
+          a11y.tocarFeedback(depois.rodadaCarta.acertouRodada ? "correct" : "wrong");
+        }
+      });
+    }
+
+    dom.areaQuiz.appendChild(btn);
+  }
+}
+
+function renderVerso(snap) {
+  const c = snap.cartaAtual;
+  const r = snap.rodadaCarta;
+  const usouAjuda = r.ajudasUsadas.dica || r.ajudasUsadas.cinquenta || r.ajudasUsadas.pista;
+
+  dom.bannerResultado.className = "result-banner";
+  if (r.acertouRodada && !usouAjuda) {
+    dom.bannerResultado.classList.add("is-correct");
+    dom.bannerResultado.textContent = "✓ Acerto limpo! Carta removida da fila 'Revisar antes da prova'.";
+  } else if (r.acertouRodada && usouAjuda) {
+    dom.bannerResultado.classList.add("is-hint");
+    dom.bannerResultado.textContent = "⚠ Acerto com ajuda. Mantida em 'Revisar antes da prova' até acertar sem ajuda.";
+  } else {
+    dom.bannerResultado.classList.add("is-wrong");
+    dom.bannerResultado.textContent = "✕ Precisa revisar. Adicionada à fila 'Revisar antes da prova'.";
+  }
+
+  dom.versoGabarito.textContent =
+    snap.modo === "quiz"
+      ? `Gabarito: Alternativa ${c.quiz.gabarito} — ${c.quiz.alternativas[c.quiz.gabarito]}`
+      : `Síntese esperada: ${c.respostaAberta}`;
+
+  dom.versoJustificativa.textContent = c.verso.justificativaCorreta;
+
+  // Campo opcional: verso.errosDasDemais
+  const errosObj = c.verso.errosDasDemais;
+  const entradasErros =
+    errosObj && typeof errosObj === "object"
+      ? Object.entries(errosObj).filter(([, texto]) => typeof texto === "string" && texto.trim())
+      : [];
+
+  if (entradasErros.length > 0) {
+    dom.blocoErrosDemais.hidden = false;
+    dom.listaErrosDemais.replaceChildren();
+    for (const [alt, motivo] of entradasErros) {
+      dom.listaErrosDemais.appendChild(
+        criarElemento("li", {}, [
+          criarElemento("strong", { text: `${alt}: ` }),
+          document.createTextNode(motivo)
+        ])
+      );
+    }
+  } else {
+    dom.blocoErrosDemais.hidden = true;
+    dom.listaErrosDemais.replaceChildren();
+  }
+
+  // Bloco 1: Fonte no Artigo Estudado
+  dom.versoFonteArtigo.textContent = c.verso.fonteArtigo.referencia;
+  dom.versoFonteLocalizacao.textContent = c.verso.fonteArtigo.localizacao
+    ? `Localização: ${c.verso.fonteArtigo.localizacao}`
+    : "Localização: não informada no texto-base.";
+
+  // Bloco 2: Fontes Complementares
+  const compl = Array.isArray(c.verso.fontesComplementares) ? c.verso.fontesComplementares : [];
+  dom.versoFontesComplementares.replaceChildren();
+  if (compl.length > 0) {
+    dom.versoSemComplementares.hidden = true;
+    for (const item of compl) {
+      const li = criarElemento("li", {}, [
+        criarElemento("strong", { text: item.referencia || "Referência complementar" }),
+        item.observacao ? document.createTextNode(` — ${item.observacao}`) : null
+      ]);
+      dom.versoFontesComplementares.appendChild(li);
+    }
+  } else {
+    dom.versoSemComplementares.hidden = false;
+  }
+
+  dom.btnProximaCarta.textContent =
+    snap.indiceAtual + 1 < snap.totalFila ? "Próxima carta →" : "Finalizar rodada →";
+}
+
+function inicializarEventosGlobais() {
+  dom.btnVoltarInicio.addEventListener("click", voltarParaBiblioteca);
+
+  dom.btnFontDown.addEventListener("click", () => {
+    const next = a11y.alterarFonte(-1);
+    prefs = savePrefs({ fontScale: next });
+    a11y.atualizarPrefs(prefs);
+  });
+
+  dom.btnFontUp.addEventListener("click", () => {
+    const next = a11y.alterarFonte(1);
+    prefs = savePrefs({ fontScale: next });
+    a11y.atualizarPrefs(prefs);
+  });
+
+  dom.btnTema.addEventListener("click", () => {
+    const next = a11y.alternarTema();
+    prefs = savePrefs({ theme: next });
+    a11y.atualizarPrefs(prefs);
+    atualizarBotoesHeader();
+  });
+
+  dom.btnSom.addEventListener("click", () => {
+    prefs = savePrefs({ soundEnabled: !prefs.soundEnabled });
+    a11y.atualizarPrefs(prefs);
+    atualizarBotoesHeader();
+  });
+
+  dom.btnTtsMudo.addEventListener("click", () => {
+    prefs = savePrefs({ ttsMuted: !prefs.ttsMuted });
+    a11y.atualizarPrefs(prefs);
+    atualizarBotoesHeader();
+  });
+
+  dom.filtroBusca.addEventListener("input", () => {
+    if (searchDebounceId !== null) window.clearTimeout(searchDebounceId);
+    searchDebounceId = window.setTimeout(() => {
+      searchDebounceId = null;
+      state.filtros.busca = dom.filtroBusca.value;
+      renderBiblioteca();
+    }, 200);
+  });
+
+  dom.filtroDisciplina.addEventListener("change", () => {
+    state.filtros.disciplina = dom.filtroDisciplina.value;
+    renderBiblioteca();
+  });
+
+  dom.filtroPeriodo.addEventListener("change", () => {
+    state.filtros.periodo = dom.filtroPeriodo.value;
+    renderBiblioteca();
+  });
+
+  dom.filtroProva.addEventListener("change", () => {
+    state.filtros.prova = dom.filtroProva.value;
+    renderBiblioteca();
+  });
+
+  dom.filtroApenasRevisao.addEventListener("change", () => {
+    state.filtros.apenasRevisao = dom.filtroApenasRevisao.checked;
+    renderBiblioteca();
+  });
+
+  dom.btnLimparFiltros.addEventListener("click", () => {
+    state.filtros = { busca: "", disciplina: "", periodo: "", prova: "", apenasRevisao: false };
+    dom.filtroBusca.value = "";
+    dom.filtroDisciplina.value = "";
+    dom.filtroPeriodo.value = "";
+    dom.filtroProva.value = "";
+    dom.filtroApenasRevisao.checked = false;
+    renderBiblioteca();
+  });
+
+  dom.inputImportarJson.addEventListener("change", async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+
+    try {
+      const texto = await file.text();
+      const parsed = JSON.parse(texto);
+      const validacao = validarBaralhoJSON(parsed);
+      if (!validacao.valido) {
+        mostrarToast(`Erro na importação: ${validacao.erros[0]}`);
+        return;
+      }
+      saveImportedDeck(parsed);
+      mostrarToast(`Baralho "${parsed.baralho.titulo}" importado com sucesso.`);
+      await carregarCatalogo();
+    } catch {
+      mostrarToast("Arquivo inválido. Verifique a sintaxe do JSON.");
+    }
+  });
+
+  dom.btnBaixarModelo.addEventListener("click", () => {
+    const modelo = criarModeloJSON();
+    const blob = new Blob([JSON.stringify(modelo, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "modelo-baralho-caderno-estudo.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTrackedTimeout(() => URL.revokeObjectURL(url), 1000);
+    mostrarToast("Modelo .json baixado.");
+  });
+
+  window.addEventListener("online", atualizarStatusRede);
+  window.addEventListener("offline", atualizarStatusRede);
+}
+
+function registrarServiceWorker() {
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {
+        // Ambiente sem contexto seguro (ex.: file://)
+      });
+    });
+  }
+}
+
+atualizarBotoesHeader();
+atualizarStatusRede();
+inicializarEventosGlobais();
+registrarServiceWorker();
+carregarCatalogo();

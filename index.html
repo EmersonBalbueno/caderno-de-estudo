@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Caderno de Estudo — Revisão Offline para Provas</title>
+  <meta name="description" content="Aplicativo PWA offline-first para estudo de artigos acadêmicos em Modo Quiz, Modo Flashcard e fila inteligente de revisão antes da prova.">
+  <meta name="theme-color" content="#1B4965">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Caderno de Estudo">
+  <meta property="og:description" content="PWA independente e offline-first para estudo em Quiz, Flashcards e fila inteligente de revisão.">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Caderno de Estudo">
+  <meta name="twitter:description" content="Estudo offline em Quiz, Flashcards e fila de revisão antes da prova.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/app.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Caderno de Estudo",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web, Android, iOS, Desktop",
+    "inLanguage": "pt-BR",
+    "description": "Aplicativo web progressivo offline-first para estudo de provas em Modo Quiz, Modo Flashcard e fila de revisão."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <button id="btn-voltar-inicio" class="btn-icon" type="button" hidden aria-label="Voltar para a biblioteca de baralhos">
+          <span aria-hidden="true">←</span>
+          <span class="btn-label">Biblioteca</span>
+        </button>
+        <div class="brand-title-wrap">
+          <h1 class="app-title">Caderno de Estudo</h1>
+          <span id="status-rede" class="badge-rede" aria-live="polite">Online</span>
+        </div>
+      </div>
+
+      <nav class="header-controls" aria-label="Controles de acessibilidade e áudio">
+        <div class="control-group" role="group" aria-label="Tamanho da fonte">
+          <button id="btn-font-down" class="btn-control" type="button" aria-label="Diminuir tamanho da fonte">A−</button>
+          <button id="btn-font-up" class="btn-control" type="button" aria-label="Aumentar tamanho da fonte">A+</button>
+        </div>
+        <button id="btn-tema" class="btn-control" type="button" aria-pressed="false" aria-label="Alternar tema claro e noturno">Tema</button>
+        <button id="btn-som" class="btn-control" type="button" aria-pressed="true" aria-label="Ativar ou silenciar feedback sonoro">Som: Ligado</button>
+        <button id="btn-tts-mudo" class="btn-control" type="button" aria-pressed="false" aria-label="Silenciar leitura em voz alta">Voz: Ativa</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="app-main" tabindex="-1">
+    <!-- TELA 1: BIBLIOTECA DE BARALHOS -->
+    <section id="tela-biblioteca" class="view-section" aria-labelledby="titulo-biblioteca">
+      <div class="section-header">
+        <div>
+          <h2 id="titulo-biblioteca" class="section-title">Biblioteca de Baralhos</h2>
+          <p class="section-subtitle">Selecione um baralho publicado ou importe um arquivo <code>.json</code> direto do aparelho.</p>
+        </div>
+        <div class="actions-bar">
+          <label class="btn btn-primary file-trigger" for="input-importar-json">
+            <span aria-hidden="true">↑</span> Importar .json
+          </label>
+          <input id="input-importar-json" class="sr-only" type="file" accept=".json,application/json">
+          <button id="btn-baixar-modelo" class="btn btn-secondary" type="button">
+            <span aria-hidden="true">↓</span> Baixar modelo .json
+          </button>
+        </div>
+      </div>
+
+      <section class="filters-panel" aria-label="Filtros de baralhos">
+        <div class="filters-grid">
+          <div class="field-group">
+            <label for="filtro-busca">Buscar por título, disciplina ou tag</label>
+            <input id="filtro-busca" type="search" placeholder="Ex.: disciplina, tema, P1..." autocomplete="off">
+          </div>
+          <div class="field-group">
+            <label for="filtro-disciplina">Disciplina</label>
+            <select id="filtro-disciplina">
+              <option value="">Todas as disciplinas</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="filtro-periodo">Período</label>
+            <select id="filtro-periodo">
+              <option value="">Todos os períodos</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="filtro-prova">Prova</label>
+            <select id="filtro-prova">
+              <option value="">Todas as provas</option>
+            </select>
+          </div>
+        </div>
+        <div class="filters-footer">
+          <label class="checkbox-label" for="filtro-apenas-revisao">
+            <input id="filtro-apenas-revisao" type="checkbox">
+            <span>Mostrar apenas baralhos com cartas em "Revisar antes da prova"</span>
+          </label>
+          <button id="btn-limpar-filtros" class="btn btn-ghost" type="button">Limpar filtros</button>
+        </div>
+      </section>
+
+      <div id="lista-baralhos" class="decks-grid" aria-live="polite"></div>
+      <div id="estado-vazio-biblioteca" class="empty-state" hidden>
+        <p>Nenhum baralho corresponde aos filtros selecionados.</p>
+      </div>
+    </section>
+
+    <!-- TELA 2: ESTUDO (QUIZ / FLASHCARD) -->
+    <section id="tela-estudo" class="view-section" hidden aria-labelledby="estudo-titulo-baralho">
+      <div class="study-topbar">
+        <div class="study-deck-info">
+          <p id="estudo-meta-disciplina" class="eyebrow"></p>
+          <h2 id="estudo-titulo-baralho" class="study-title"></h2>
+        </div>
+
+        <div class="study-options" role="group" aria-label="Configurações da sessão">
+          <div class="segmented-control" role="group" aria-label="Modo de estudo">
+            <button id="btn-modo-quiz" class="seg-btn" type="button" aria-pressed="true">Modo Quiz</button>
+            <button id="btn-modo-flashcard" class="seg-btn" type="button" aria-pressed="false">Modo Flashcard</button>
+          </div>
+
+          <button id="btn-filtro-fila" class="btn btn-secondary" type="button" aria-pressed="false">
+            Revisar antes da prova (<span id="contador-fila">0</span>)
+          </button>
+
+          <button id="btn-embaralhar" class="btn btn-secondary" type="button" aria-pressed="false">
+            Ordem: Artigo
+          </button>
+
+          <button id="btn-reiniciar-sessao" class="btn btn-ghost" type="button">
+            Reiniciar rodada
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-labels">
+          <span id="progresso-texto">Carta 0 de 0</span>
+          <span id="placar-sessao">Acertos: 0 · Erros: 0 · Com ajuda: 0</span>
+        </div>
+        <progress id="barra-progresso" class="progress-bar" value="0" max="100" aria-label="Progresso da rodada"></progress>
+      </div>
+
+      <!-- CARTA ATIVA -->
+      <article id="container-carta" class="study-card" aria-live="polite">
+        <header class="card-header">
+          <div class="card-badges">
+            <span id="carta-codigo" class="badge badge-code"></span>
+            <span id="carta-tema" class="badge badge-topic"></span>
+            <span id="carta-dificuldade" class="badge badge-diff"></span>
+            <span id="carta-status-revisao" class="badge badge-review" hidden>⚠ Revisar antes da prova</span>
+          </div>
+          <button id="btn-ler-carta" class="btn btn-ghost btn-tts" type="button" aria-label="Ler enunciado em voz alta">
+            <span aria-hidden="true">🔊</span> Ouvir carta
+          </button>
+        </header>
+
+        <div class="card-body">
+          <h3 id="carta-enunciado" class="card-question"></h3>
+
+          <!-- AJUDAS PROGRESSIVAS -->
+          <div id="painel-ajudas" class="hints-bar" role="group" aria-label="Ajudas progressivas">
+            <button id="btn-ajuda-dica" class="btn btn-hint" type="button">
+              <span aria-hidden="true">💡</span> Dica conceitual
+            </button>
+            <button id="btn-ajuda-5050" class="btn btn-hint" type="button">
+              <span aria-hidden="true">✂</span> Ajuda 50/50
+            </button>
+            <button id="btn-ajuda-pista" class="btn btn-hint" type="button">
+              <span aria-hidden="true">§</span> Pista do artigo
+            </button>
+          </div>
+
+          <div id="caixa-dica" class="callout callout-hint" hidden>
+            <p class="callout-title">💡 Dica conceitual</p>
+            <p id="texto-dica" class="callout-text"></p>
+          </div>
+
+          <div id="caixa-pista" class="callout callout-hint" hidden>
+            <p class="callout-title">§ Pista do artigo</p>
+            <p id="texto-pista" class="callout-text"></p>
+          </div>
+
+          <!-- MODO QUIZ -->
+          <div id="area-quiz" class="quiz-options" role="group" aria-label="Alternativas"></div>
+
+          <!-- MODO FLASHCARD -->
+          <div id="area-flashcard" class="flashcard-area" hidden>
+            <button id="btn-virar-flashcard" class="btn btn-primary btn-full" type="button">
+              Revelar resposta e justificativa
+            </button>
+            <div id="flashcard-autoavaliacao" class="self-eval-box" hidden>
+              <p class="self-eval-label">Resposta esperada:</p>
+              <p id="flashcard-resposta-aberta" class="expected-answer"></p>
+              <p class="self-eval-prompt">Como foi sua resposta?</p>
+              <div class="self-eval-actions">
+                <button id="btn-fc-acertei" class="btn btn-correct" type="button">
+                  <span aria-hidden="true">✓</span> Acertei
+                </button>
+                <button id="btn-fc-revisar" class="btn btn-wrong" type="button">
+                  <span aria-hidden="true">✕</span> Preciso revisar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- VERSO DA CARTA -->
+          <section id="verso-carta" class="card-back" hidden aria-label="Verso da carta e rastreabilidade">
+            <div id="banner-resultado" class="result-banner" role="status"></div>
+
+            <div class="back-block">
+              <h4 class="back-heading">Gabarito e justificativa</h4>
+              <p id="verso-gabarito" class="gabarito-destaque"></p>
+              <p id="verso-justificativa" class="editorial-body"></p>
+            </div>
+
+            <div id="bloco-erros-demais" class="back-block" hidden>
+              <h4 class="back-heading">Por que as demais alternativas estão incorretas</h4>
+              <ul id="lista-erros-demais" class="errors-list"></ul>
+            </div>
+
+            <div class="traceability-grid">
+              <div class="trace-box">
+                <h4 class="back-heading">Fonte no Artigo Estudado</h4>
+                <p id="verso-fonte-artigo" class="trace-text"></p>
+                <p id="verso-fonte-localizacao" class="trace-loc"></p>
+              </div>
+
+              <div class="trace-box">
+                <h4 class="back-heading">Fontes Complementares</h4>
+                <ul id="verso-fontes-complementares" class="trace-list"></ul>
+                <p id="verso-sem-complementares" class="trace-empty" hidden>Nenhuma fonte complementar registrada para esta carta.</p>
+              </div>
+            </div>
+
+            <div class="card-footer-actions">
+              <button id="btn-proxima-carta" class="btn btn-primary btn-full" type="button">
+                Próxima carta →
+              </button>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <!-- RESUMO DA RODADA -->
+      <section id="resumo-rodada" class="summary-card" hidden aria-labelledby="titulo-resumo">
+        <h3 id="titulo-resumo" class="section-title">Rodada concluída</h3>
+        <p id="texto-resumo-rodada" class="editorial-body"></p>
+        <div class="summary-stats" id="metricas-resumo"></div>
+        <div class="summary-actions">
+          <button id="btn-revisar-pendentes" class="btn btn-primary" type="button" hidden>
+            Estudar fila "Revisar antes da prova"
+          </button>
+          <button id="btn-nova-rodada" class="btn btn-secondary" type="button">
+            Refazer baralho completo
+          </button>
+          <button id="btn-resumo-biblioteca" class="btn btn-ghost" type="button">
+            Voltar à biblioteca
+          </button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast-regiao" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="app-footer">
+    <p>Caderno de Estudo · PWA Offline-First · Dados salvos localmente no navegador.</p>
+  </footer>
+
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>

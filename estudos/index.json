@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0.0",
+  "atualizadoEm": "2026-12-16",
+  "baralhos": [
+    {
+      "id": "exemplo-modelo-v1",
+      "arquivo": "./estudos/exemplo-modelo.json",
+      "titulo": "Baralho Modelo — Demonstração da Estrutura JSON",
+      "disciplina": "Modelo Estrutural",
+      "periodo": "2026.2",
+      "prova": "P1",
+      "tags": ["modelo", "teste-pwa"],
+      "totalCartas": 3,
+      "atualizadoEm": "2026-12-16"
+    }
+  ]
+}

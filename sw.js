@@ -1,0 +1,87 @@
+const CACHE_SHELL = "caderno-estudo-shell-v1";
+const CACHE_DATA = "caderno-estudo-data-v1";
+
+const SHELL_ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./assets/css/tokens.css",
+  "./assets/css/app.css",
+  "./assets/js/storage.js",
+  "./assets/js/study-engine.js",
+  "./assets/js/a11y-tts.js",
+  "./assets/js/app.js",
+  "./assets/icons/icon.svg",
+  "./assets/icons/icon-192.png",
+  "./assets/icons/icon-512.png",
+  "./estudos/index.json",
+  "./estudos/exemplo-modelo.json"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_SHELL).then((cache) => cache.addAll(SHELL_ASSETS))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  const allowed = new Set([CACHE_SHELL, CACHE_DATA]);
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((key) => !allowed.has(key))
+          .map((key) => caches.delete(key))
+      )
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Stale-While-Revalidate para o catálogo e baralhos JSON
+  if (url.pathname.includes("/estudos/") && url.pathname.endsWith(".json")) {
+    event.respondWith(
+      caches.open(CACHE_DATA).then(async (cache) => {
+        const cached = await cache.match(request);
+        const networkPromise = fetch(request)
+          .then((response) => {
+            if (response && response.ok) {
+              cache.put(request, response.clone());
+            }
+            return response;
+          })
+          .catch(() => null);
+
+        if (cached) {
+          event.waitUntil(networkPromise);
+          return cached;
+        }
+        const fresh = await networkPromise;
+        return fresh || caches.match(request);
+      })
+    );
+    return;
+  }
+
+  // Cache-First para App Shell
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      if (cached) return cached;
+      return fetch(request).then((response) => {
+        if (response && response.ok && response.type === "basic") {
+          const clone = response.clone();
+          caches.open(CACHE_SHELL).then((cache) => cache.put(request, clone));
+        }
+        return response;
+      });
+    })
+  );
+});
