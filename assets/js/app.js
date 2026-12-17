@@ -14,15 +14,16 @@ import { A11yAudioManager } from "./a11y-tts.js";
 import { AcademicWorkspace } from "./workspace.js";
 
 const DIFF_LABELS = {
-  facil: "★ Fácil",
-  media: "★★ Média",
-  dificil: "★★★ Difícil"
+  facil: "FÁCIL",
+  media: "MÉDIA",
+  dificil: "DIFÍCIL",
+  branca: "CURIOSIDADE"
 };
 
 const SKIN_NAMES = {
-  editorial: "Biblioteca Editorial (Petróleo & Ocre)",
-  universitario: "Periódico Clássico (Bordô & Dourado)",
-  acervo: "Acervo Botânico (Verde & Terracota)"
+  editorial: "Petróleo, Prata & Ouro",
+  universitario: "Rubi Clássico, Prata & Ouro",
+  acervo: "Esmeralda Acervo, Prata & Ouro"
 };
 
 const dom = {
@@ -117,6 +118,19 @@ const dom = {
   btnRevisarPendentes: document.getElementById("btn-revisar-pendentes"),
   btnNovaRodada: document.getElementById("btn-nova-rodada"),
   btnResumoBiblioteca: document.getElementById("btn-resumo-biblioteca"),
+
+  btnSortearCartaBranca: document.getElementById("btn-sortear-carta-branca"),
+  modalCartaBranca: document.getElementById("modal-carta-branca"),
+  cbSelo: document.getElementById("cb-selo"),
+  cbCodigo: document.getElementById("cb-codigo"),
+  cbCategoria: document.getElementById("cb-categoria"),
+  cbTitulo: document.getElementById("cb-titulo"),
+  cbConteudo: document.getElementById("cb-conteudo"),
+  cbDica: document.getElementById("cb-dica"),
+  cbFonte: document.getElementById("cb-fonte"),
+  btnFecharCb: document.getElementById("btn-fechar-cb"),
+  btnCbSortear: document.getElementById("btn-cb-sortear"),
+  btnCbAnotar: document.getElementById("btn-cb-anotar"),
 
   toastRegiao: document.getElementById("toast-regiao")
 };
@@ -461,7 +475,8 @@ function renderBiblioteca() {
       acoes.push(btnRemover);
     }
 
-    const card = criarElemento("article", { className: "deck-card" }, [
+    const isWhiteDeck = item.id === "cartas-brancas-biblio-memoria-v1" || (item.tags || []).includes("cartas-brancas");
+    const card = criarElemento("article", { className: isWhiteDeck ? "deck-card is-white-deck" : "deck-card" }, [
       criarElemento("div", {}, [
         criarElemento("div", { className: "deck-meta" }, badges),
         criarElemento("h3", { className: "deck-title", text: item.titulo }),
@@ -789,7 +804,9 @@ function renderEstudo(snap) {
   dom.cartaCodigo.textContent = c.codigo;
   dom.cartaTema.textContent = c.tema;
   dom.cartaDificuldade.textContent = DIFF_LABELS[c.dificuldade] || c.dificuldade;
-  dom.cartaDificuldade.setAttribute("data-diff", c.dificuldade || "facil");
+  const diffNorm = c.dificuldade || "facil";
+  dom.cartaDificuldade.setAttribute("data-diff", diffNorm);
+  dom.containerCarta.setAttribute("data-diff", diffNorm);
   dom.cartaStatusRevisao.hidden = !emRevisao;
   dom.cartaEnunciado.textContent = c.enunciado;
 
@@ -960,6 +977,68 @@ function renderVerso(snap) {
     snap.indiceAtual + 1 < snap.totalFila ? "Próxima carta →" : "Finalizar rodada →";
 }
 
+
+let cartasBrancasCache = null;
+let cartaBrancaAtual = null;
+
+async function carregarCartasBrancas() {
+  if (Array.isArray(cartasBrancasCache) && cartasBrancasCache.length > 0) {
+    return cartasBrancasCache;
+  }
+  try {
+    const resp = await fetch("./estudos/baralho-cartas-brancas-biblio-memoria.json");
+    if (resp.ok) {
+      const data = await resp.json();
+      if (Array.isArray(data.cartas) && data.cartas.length > 0) {
+        cartasBrancasCache = data.cartas;
+        return cartasBrancasCache;
+      }
+    }
+  } catch {
+    // Fallback embutido se offline sem cache prévio
+  }
+  cartasBrancasCache = [
+    {
+      codigo: "CB-01",
+      tema: "Curiosidade · As Cinco Leis de Ranganathan",
+      enunciado: "As Cinco Leis da Biblioteconomia (1931): 1. Os livros são para uso; 2. A cada leitor seu livro; 3. A cada livro seu leitor; 4. Poupe o tempo do leitor; 5. A biblioteca é um organismo em crescimento.",
+      respostaAberta: "Mnemônica rápida de prova: L-L-L-T-C (Livros para uso, Leitor, Livro, Tempo do leitor, Crescimento).",
+      verso: {
+        justificativaCorreta: "Ranganathan (1931) colocou o uso e o leitor no centro de toda a prática biblioteconômica.",
+        fonteArtigo: { referencia: "RANGANATHAN (1931)", localizacao: "Curiosidade Histórica" }
+      }
+    }
+  ];
+  return cartasBrancasCache;
+}
+
+async function abrirCartaBrancaAleatoria() {
+  const lista = await carregarCartasBrancas();
+  if (!lista.length) return;
+  let candidata = lista[Math.floor(Math.random() * lista.length)];
+  if (lista.length > 1 && cartaBrancaAtual && candidata.codigo === cartaBrancaAtual.codigo) {
+    const idx = lista.findIndex((x) => x.codigo === cartaBrancaAtual.codigo);
+    candidata = lista[(idx + 1) % lista.length];
+  }
+  cartaBrancaAtual = candidata;
+  const ehMemoria = normalizarTexto(candidata.tema).includes("memorizacao");
+  dom.cbSelo.textContent = ehMemoria ? "MEMORIZAÇÃO" : "CURIOSIDADE";
+  dom.cbCodigo.textContent = candidata.codigo || "CB";
+  dom.cbCategoria.textContent = candidata.tema || "Carta Branca";
+  dom.cbTitulo.textContent = candidata.tema.replace(/^[^·]+·\s*/, "") || candidata.tema;
+  dom.cbConteudo.textContent = candidata.respostaAberta || candidata.enunciado;
+  dom.cbDica.textContent = candidata.verso?.justificativaCorreta || "";
+  const ref = candidata.verso?.fonteArtigo?.referencia || "";
+  const loc = candidata.verso?.fonteArtigo?.localizacao || "";
+  dom.cbFonte.textContent = [ref, loc].filter(Boolean).join(" · ");
+  dom.modalCartaBranca.hidden = false;
+  a11y.tocarFeedback("flip");
+}
+
+function fecharCartaBranca() {
+  dom.modalCartaBranca.hidden = true;
+}
+
 function inicializarEventosGlobais() {
   dom.btnVoltarInicio.addEventListener("click", voltarParaBiblioteca);
 
@@ -1084,6 +1163,33 @@ function inicializarEventosGlobais() {
     a.remove();
     setTrackedTimeout(() => URL.revokeObjectURL(url), 1000);
     mostrarToast("Modelo .json baixado.");
+  });
+
+
+  dom.btnSortearCartaBranca.addEventListener("click", abrirCartaBrancaAleatoria);
+  dom.btnCbSortear.addEventListener("click", abrirCartaBrancaAleatoria);
+  dom.btnFecharCb.addEventListener("click", fecharCartaBranca);
+  dom.modalCartaBranca.addEventListener("click", (e) => {
+    if (e.target === dom.modalCartaBranca) fecharCartaBranca();
+  });
+  dom.btnCbAnotar.addEventListener("click", () => {
+    if (!cartaBrancaAtual) return;
+    const ok = workspace.adicionarNotaRapidaDaCarta({
+      disciplina: "Curiosidades & Memorização",
+      codigo: cartaBrancaAtual.codigo,
+      tema: cartaBrancaAtual.tema,
+      referencia: cartaBrancaAtual.verso?.fonteArtigo?.referencia || "",
+      localizacao: cartaBrancaAtual.verso?.fonteArtigo?.localizacao || "",
+      texto: `${cartaBrancaAtual.respostaAberta}\n\n${cartaBrancaAtual.verso?.justificativaCorreta || ""}`
+    });
+    if (ok) {
+      mostrarToast("Carta Branca salva na aba Apontamentos!");
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !dom.modalCartaBranca.hidden) {
+      fecharCartaBranca();
+    }
   });
 
   window.addEventListener("online", atualizarStatusRede);

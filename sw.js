@@ -1,5 +1,5 @@
-const CACHE_SHELL = "caderno-estudo-shell-v3";
-const CACHE_DATA = "caderno-estudo-data-v3";
+const CACHE_SHELL = "caderno-estudo-shell-v4";
+const CACHE_DATA = "caderno-estudo-data-v4";
 
 const SHELL_ASSETS = [
   "./",
@@ -15,9 +15,18 @@ const SHELL_ASSETS = [
   "./assets/icons/icon.svg",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
+  "./assets/img/ranhuras-prata.svg",
+  "./assets/img/ranhuras-prata-dark.svg",
+  "./assets/img/cantoneira-ouro.svg",
+  "./assets/img/tira-facil.svg",
+  "./assets/img/tira-media.svg",
+  "./assets/img/tira-dificil.svg",
+  "./assets/img/tira-branca.svg",
+  "./assets/img/estante-real.svg",
   "./estudos/index.json",
   "./estudos/exemplo-modelo.json",
-  "./estudos/baralho-mattos-prudencio-2026-sr-ia.json"
+  "./estudos/baralho-mattos-prudencio-2026-sr-ia.json",
+  "./estudos/baralho-cartas-brancas-biblio-memoria.json"
 ];
 
 self.addEventListener("install", (event) => {
@@ -48,7 +57,6 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Stale-While-Revalidate para o catálogo e baralhos JSON
   if (url.pathname.includes("/estudos/") && url.pathname.endsWith(".json")) {
     event.respondWith(
       caches.open(CACHE_DATA).then(async (cache) => {
@@ -73,7 +81,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Cache-First para App Shell
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;

@@ -2,73 +2,87 @@
   color-scheme: light dark;
 
   /* =====================================================================
-     ESTILO 1 (PADRÃO): BIBLIOTECA EDITORIAL — Azul Petróleo + Ocre + Esmeralda
+     BASE UNIVERSAL — BRANCO GELO COM RANHURAS PRATEADAS & OURO METÁLICO
      ===================================================================== */
-  --header-bg: #14384E;
-  --header-bg-end: #1C4E6B;
-  --header-text: #FAF8F5;
-  --header-muted: #CBE0EE;
-  --header-accent: #D68A32;
-  --header-btn-bg: rgba(255, 255, 255, 0.11);
-  --header-btn-hover: rgba(255, 255, 255, 0.2);
-  --header-btn-border: rgba(255, 255, 255, 0.26);
-  --header-btn-active-bg: #F6E6CE;
-  --header-btn-active-text: #14384E;
+  --bg-page: #EBF1F6;
+  --bg-page-alt: #E2EBF2;
+  --bg-surface: #F3F7FA;
+  --bg-surface-alt: #E6EEF4;
+  --bg-parchment: #EEF4F8;
+  --bg-input: #F8FBFD;
+  --silver-texture: url("../img/ranhuras-prata.svg");
 
-  --hero-bg: #17415A;
-  --hero-bg-end: #225B7A;
-  --hero-text: #FAF8F5;
-  --hero-muted: #D5E7F2;
+  --gold-light: #F7E19E;
+  --gold-mid: #C99632;
+  --gold-dark: #8C6316;
+  --gold-gradient: linear-gradient(135deg, #F6DD92 0%, #D4A13B 50%, #A9771E 100%);
+  --gold-border: rgba(196, 148, 52, 0.58);
+  --gold-border-soft: rgba(196, 148, 52, 0.34);
+  --silver-border: #C4D1DE;
 
-  --bg-page: #F5F1E8;
-  --bg-page-dot: rgba(24, 78, 110, 0.065);
-  --bg-surface: #FFFDF9;
-  --bg-surface-alt: #EFE9DC;
-  --bg-parchment: #FBF6EA;
-  --border-subtle: #DCD4C4;
-  --border-strong: #6A655D;
-  --text-primary: #1B1E23;
-  --text-secondary: #4B5058;
+  --border-subtle: #C9D5E1;
+  --border-strong: #68798B;
+  --text-primary: #18222D;
+  --text-secondary: #425161;
 
-  --accent-primary: #184E6E;
-  --accent-primary-hover: #113A53;
+  /* ESTILO 1 (PADRÃO): PETRÓLEO & OURO */
+  --accent-primary: #174B6E;
+  --accent-primary-end: #226B96;
+  --accent-primary-hover: #103854;
   --accent-on-primary: #FFFFFF;
-  --accent-surface: #E3F0F7;
-  --accent-warm: #9A5410;
-  --accent-warm-solid: #C87923;
-  --accent-warm-on: #FFFFFF;
-  --accent-warm-bg: #FDF3E4;
+  --accent-surface: #DFEEF7;
+  --accent-warm: #85560F;
+  --accent-warm-solid: #C48B28;
+  --accent-warm-on: #1F1504;
+  --accent-warm-bg: #FAF2DC;
 
-  --card-spine: #14384E;
-  --card-spine-trim: #D68A32;
-  --card-ribbon: #C87923;
-  --card-header-bg: #153D55;
-  --card-header-end: #205776;
-  --card-header-text: #FAF8F5;
-  --card-frame-border: rgba(200, 121, 35, 0.35);
-  --card-stack-1: #EAE2D2;
-  --card-stack-2: #DFD5C0;
+  --card-spine: linear-gradient(180deg, #16496B 0%, #246D99 55%, #113954 100%);
+  --card-spine-trim: #D4A13B;
+  --card-ribbon: linear-gradient(180deg, #E8BE5E 0%, #B8821E 100%);
+  --card-stack-1: #E3ECF3;
+  --card-stack-2: #D5E2EC;
 
-  --diff-easy-bg: #E3F5EC;
-  --diff-easy-text: #135837;
-  --diff-med-bg: #FEF3D6;
-  --diff-med-text: #7F4707;
-  --diff-hard-bg: #FCE5E5;
-  --diff-hard-text: #921B1B;
+  /* 4 PALETAS SUAVES DAS CARTAS (FUNDO TÊNUE NA COR DA CARTA + COR DE DESTAQUE) */
+  --tier-facil-bg: linear-gradient(180deg, #EDF7F2 0%, #E1F2EA 100%);
+  --tier-facil-accent: #136B4E;
+  --tier-facil-accent-end: #1E8C68;
+  --tier-facil-pill-bg: #D5EFE3;
+  --tier-facil-pill-text: #0E4F39;
+  --tier-facil-border: rgba(25, 118, 86, 0.35);
 
-  --status-correct: #155E3B;
-  --status-correct-bg: #E6F5EC;
-  --status-wrong: #9B1C1C;
-  --status-wrong-bg: #FCEAEA;
-  --status-hint: #7C450A;
-  --status-hint-bg: #FEF6DF;
+  --tier-media-bg: linear-gradient(180deg, #EDF3FB 0%, #DFEAF7 100%);
+  --tier-media-accent: #184C8C;
+  --tier-media-accent-end: #256BB8;
+  --tier-media-pill-bg: #D6E6FA;
+  --tier-media-pill-text: #113869;
+  --tier-media-border: rgba(28, 84, 152, 0.35);
 
-  --shadow-sm: 0 2px 8px rgba(20, 35, 50, 0.07);
-  --shadow-md: 0 8px 22px rgba(20, 35, 50, 0.11);
-  --shadow-card: 0 14px 34px rgba(17, 37, 54, 0.14);
-  --shadow-hover: 0 12px 28px rgba(17, 37, 54, 0.16);
+  --tier-dificil-bg: linear-gradient(180deg, #FAF0F3 0%, #F4E1E7 100%);
+  --tier-dificil-accent: #8A1E3B;
+  --tier-dificil-accent-end: #B12B50;
+  --tier-dificil-pill-bg: #F6D8E0;
+  --tier-dificil-pill-text: #6D142C;
+  --tier-dificil-border: rgba(146, 32, 64, 0.35);
 
-  /* Escala modular 4px/8px */
+  --tier-branca-bg: linear-gradient(180deg, #F5F9FC 0%, #EAF2F7 100%);
+  --tier-branca-accent: #22757C;
+  --tier-branca-accent-end: #349AA2;
+  --tier-branca-pill-bg: #DCF0F2;
+  --tier-branca-pill-text: #145359;
+  --tier-branca-border: rgba(196, 148, 52, 0.45);
+
+  --status-correct: #135B3A;
+  --status-correct-bg: #E1F4EA;
+  --status-wrong: #981B2C;
+  --status-wrong-bg: #FCE8EB;
+  --status-hint: #7A4B0A;
+  --status-hint-bg: #FDF4DB;
+
+  --shadow-sm: 0 3px 10px rgba(24, 42, 62, 0.07);
+  --shadow-md: 0 8px 24px rgba(24, 42, 62, 0.11);
+  --shadow-card: 0 16px 36px rgba(20, 38, 58, 0.15);
+  --shadow-hover: 0 14px 30px rgba(20, 38, 58, 0.18);
+
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -76,467 +90,220 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
 
-  /* Tipografia Acadêmica Editorial (100% offline / zero fontes externas) */
   --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
   --font-serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
   --font-scale: 1;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 18px;
-  --focus-ring: 3px solid var(--accent-warm-solid);
+  --focus-ring: 3px solid var(--gold-mid);
   --transition-fast: 170ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 /* =====================================================================
-   ESTILO 2: PERIÓDICO UNIVERSITÁRIO CLÁSSICO — Bordô + Marinho + Dourado
+   ESTILO 2: RUBI CLÁSSICO & OURO (Branco Gelo Rosado Sutil + Rubi Vivo)
    ===================================================================== */
 :root[data-skin="universitario"] {
-  --header-bg: #5D1727;
-  --header-bg-end: #7A2135;
-  --header-text: #FCF8F2;
-  --header-muted: #F0D2D8;
-  --header-accent: #D1A03E;
-  --header-btn-active-bg: #F9EACC;
-  --header-btn-active-text: #5D1727;
-
-  --hero-bg: #5E1828;
-  --hero-bg-end: #243652;
-  --hero-text: #FCF8F2;
-  --hero-muted: #EFE1D6;
-
-  --bg-page: #F7F2EA;
-  --bg-page-dot: rgba(115, 29, 49, 0.06);
-  --bg-surface: #FFFEFA;
-  --bg-surface-alt: #F1E9DC;
-  --bg-parchment: #FCF6E8;
-  --border-subtle: #DFD5C5;
-  --border-strong: #6E5F64;
-  --text-primary: #22181B;
-  --text-secondary: #55454A;
-
-  --accent-primary: #731D31;
-  --accent-primary-hover: #561323;
-  --accent-on-primary: #FFFFFF;
-  --accent-surface: #F8E8EC;
-  --accent-warm: #8A5E0A;
-  --accent-warm-solid: #BC8822;
-  --accent-warm-on: #FFFFFF;
-  --accent-warm-bg: #FBF3DF;
-
-  --card-spine: #5D1727;
-  --card-spine-trim: #D1A03E;
-  --card-ribbon: #BC8822;
-  --card-header-bg: #5D1727;
-  --card-header-end: #243652;
-  --card-header-text: #FCF8F2;
-  --card-frame-border: rgba(188, 136, 34, 0.42);
-  --card-stack-1: #ECE2D1;
-  --card-stack-2: #E2D5BE;
-
-  --status-correct: #165C39;
-  --status-correct-bg: #E6F4EC;
-  --status-wrong: #991B1B;
-  --status-wrong-bg: #FCEAEA;
-  --status-hint: #7A4908;
-  --status-hint-bg: #FDF5DE;
+  --bg-page: #F2EFF3;
+  --bg-surface: #F7F5F8;
+  --bg-surface-alt: #ECE7EE;
+  --accent-primary: #821D37;
+  --accent-primary-end: #AD2B4D;
+  --accent-primary-hover: #631328;
+  --accent-surface: #F6E2E8;
+  --card-spine: linear-gradient(180deg, #7B1A33 0%, #AA2B4B 55%, #5C1125 100%);
+  --card-spine-trim: #D9A73E;
 }
 
 /* =====================================================================
-   ESTILO 3: ACERVO BOTÂNICO — Verde-Biblioteca + Terracota + Creme Quente
+   ESTILO 3: ESMERALDA ACERVO & OURO (Branco Gelo Menta Sutil + Esmeralda)
    ===================================================================== */
 :root[data-skin="acervo"] {
-  --header-bg: #183B2C;
-  --header-bg-end: #24543F;
-  --header-text: #F8F6F0;
-  --header-muted: #CBE3D7;
-  --header-accent: #CC633B;
-  --header-btn-active-bg: #F9E6DC;
-  --header-btn-active-text: #183B2C;
-
-  --hero-bg: #1A4030;
-  --hero-bg-end: #2B5E47;
-  --hero-text: #F8F6F0;
-  --hero-muted: #D5E9DF;
-
-  --bg-page: #F3F1E8;
-  --bg-page-dot: rgba(31, 81, 59, 0.065);
-  --bg-surface: #FFFDF8;
-  --bg-surface-alt: #EAE7DA;
-  --bg-parchment: #FAF5EA;
-  --border-subtle: #D5D2C3;
-  --border-strong: #5E6B62;
-  --text-primary: #1A221D;
-  --text-secondary: #46544B;
-
-  --accent-primary: #1F513B;
-  --accent-primary-hover: #153B2A;
-  --accent-on-primary: #FFFFFF;
-  --accent-surface: #E3F2EA;
-  --accent-warm: #9E3E1C;
-  --accent-warm-solid: #BD522B;
-  --accent-warm-on: #FFFFFF;
-  --accent-warm-bg: #FBECE5;
-
-  --card-spine: #183B2C;
-  --card-spine-trim: #CC633B;
-  --card-ribbon: #BD522B;
-  --card-header-bg: #183B2C;
-  --card-header-end: #295E47;
-  --card-header-text: #F8F6F0;
-  --card-frame-border: rgba(189, 82, 43, 0.36);
-  --card-stack-1: #E6E3D5;
-  --card-stack-2: #DAD6C4;
-
-  --status-correct: #155E3B;
-  --status-correct-bg: #E5F5EC;
-  --status-wrong: #9B1C1C;
-  --status-wrong-bg: #FCEAEA;
-  --status-hint: #7C450A;
-  --status-hint-bg: #FEF6DF;
+  --bg-page: #ECF3F1;
+  --bg-surface: #F4F9F7;
+  --bg-surface-alt: #E4EFEA;
+  --accent-primary: #146249;
+  --accent-primary-end: #1F8766;
+  --accent-primary-hover: #0E4A37;
+  --accent-surface: #DCF2E9;
+  --card-spine: linear-gradient(180deg, #135C44 0%, #208866 55%, #0D4231 100%);
+  --card-spine-trim: #D49C38;
 }
 
 /* =====================================================================
-   MODO NOTURNO — PRESERVA A IDENTIDADE DE CADA UM DOS 3 ESTILOS
+   MODO NOTURNO — ARDÓSIA GELO + RANHURAS PRATEADAS + OURO LUMINOSO
    ===================================================================== */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --header-bg: #0F2433;
-    --header-bg-end: #163448;
-    --header-text: #F2F5F8;
-    --header-muted: #A9C6D9;
-    --header-accent: #E6A14A;
-    --header-btn-bg: rgba(255, 255, 255, 0.08);
-    --header-btn-hover: rgba(255, 255, 255, 0.16);
-    --header-btn-border: rgba(255, 255, 255, 0.2);
-    --header-btn-active-bg: #74C0E8;
-    --header-btn-active-text: #0A1924;
+    --bg-page: #0F151E;
+    --bg-page-alt: #141C27;
+    --bg-surface: #161F2C;
+    --bg-surface-alt: #1E2A3A;
+    --bg-parchment: #1A2432;
+    --bg-input: #111822;
+    --silver-texture: url("../img/ranhuras-prata-dark.svg");
 
-    --hero-bg: #11293B;
-    --hero-bg-end: #1A3C54;
-    --hero-text: #F2F5F8;
-    --hero-muted: #BBD3E2;
+    --gold-border: rgba(232, 190, 94, 0.52);
+    --gold-border-soft: rgba(232, 190, 94, 0.28);
+    --silver-border: #324357;
+    --border-subtle: #2C3C4F;
+    --border-strong: #8CA0B6;
+    --text-primary: #ECF1F6;
+    --text-secondary: #B4C3D4;
 
-    --bg-page: #10141A;
-    --bg-page-dot: rgba(116, 192, 232, 0.06);
-    --bg-surface: #171D26;
-    --bg-surface-alt: #202834;
-    --bg-parchment: #1E242E;
-    --border-subtle: #2D3746;
-    --border-strong: #8592A6;
-    --text-primary: #EAECEF;
-    --text-secondary: #B4BCC8;
+    --accent-primary: #66BBE8;
+    --accent-primary-end: #4AA0D1;
+    --accent-primary-hover: #8AD0F2;
+    --accent-on-primary: #0B1926;
+    --accent-surface: #1A3144;
+    --accent-warm: #F2C970;
+    --accent-warm-bg: #2C2311;
 
-    --accent-primary: #74C0E8;
-    --accent-primary-hover: #93D1F0;
-    --accent-on-primary: #0A1924;
-    --accent-surface: #192E3E;
-    --accent-warm: #F0B35A;
-    --accent-warm-solid: #E6A14A;
-    --accent-warm-on: #1B1206;
-    --accent-warm-bg: #2B2111;
+    --card-stack-1: #1C2736;
+    --card-stack-2: #243244;
 
-    --card-spine: #235373;
-    --card-spine-trim: #E6A14A;
-    --card-ribbon: #E6A14A;
-    --card-header-bg: #112A3C;
-    --card-header-end: #1C425C;
-    --card-header-text: #F2F5F8;
-    --card-frame-border: rgba(230, 161, 74, 0.34);
-    --card-stack-1: #1E2632;
-    --card-stack-2: #263040;
+    --tier-facil-bg: linear-gradient(180deg, #11241C 0%, #0D1C16 100%);
+    --tier-facil-accent: #52D6A2;
+    --tier-facil-accent-end: #34B584;
+    --tier-facil-pill-bg: #15382A;
+    --tier-facil-pill-text: #84F0C4;
+    --tier-facil-border: rgba(82, 214, 162, 0.36);
 
-    --diff-easy-bg: #123124;
-    --diff-easy-text: #7BEAB9;
-    --diff-med-bg: #32260F;
-    --diff-med-text: #FCD34D;
-    --diff-hard-bg: #3B171A;
-    --diff-hard-text: #FCA5A5;
+    --tier-media-bg: linear-gradient(180deg, #111D30 0%, #0D1726 100%);
+    --tier-media-accent: #6EBDF8;
+    --tier-media-accent-end: #4AA1E6;
+    --tier-media-pill-bg: #173052;
+    --tier-media-pill-text: #9ED4FC;
+    --tier-media-border: rgba(110, 189, 248, 0.36);
+
+    --tier-dificil-bg: linear-gradient(180deg, #29121A 0%, #200D14 100%);
+    --tier-dificil-accent: #F27B9B;
+    --tier-dificil-accent-end: #D9577B;
+    --tier-dificil-pill-bg: #451927;
+    --tier-dificil-pill-text: #FCAAC0;
+    --tier-dificil-border: rgba(242, 123, 155, 0.36);
+
+    --tier-branca-bg: linear-gradient(180deg, #17222B 0%, #121B23 100%);
+    --tier-branca-accent: #6CD0D6;
+    --tier-branca-accent-end: #4AB4BC;
+    --tier-branca-pill-bg: #19363B;
+    --tier-branca-pill-text: #9CE6EB;
+    --tier-branca-border: rgba(232, 190, 94, 0.45);
 
     --status-correct: #6EE7B7;
-    --status-correct-bg: #112B20;
+    --status-correct-bg: #102B20;
     --status-wrong: #FCA5A5;
-    --status-wrong-bg: #361618;
+    --status-wrong-bg: #38151B;
     --status-hint: #FCD34D;
-    --status-hint-bg: #2D230E;
+    --status-hint-bg: #2E230E;
 
-    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
-    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
-    --shadow-card: 0 16px 38px rgba(0, 0, 0, 0.5);
-    --shadow-hover: 0 14px 30px rgba(0, 0, 0, 0.55);
+    --shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.45);
+    --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.55);
   }
 
   :root[data-skin="universitario"]:not([data-theme="light"]) {
-    --header-bg: #360E18;
-    --header-bg-end: #4E1624;
-    --header-text: #FBF4F0;
-    --header-muted: #E3BAC4;
-    --header-accent: #E2B454;
-    --header-btn-active-bg: #EE8CA0;
-    --header-btn-active-text: #280910;
-
-    --hero-bg: #3B101B;
-    --hero-bg-end: #1C293E;
-    --hero-text: #FBF4F0;
-    --hero-muted: #E2CED3;
-
-    --bg-page: #141013;
-    --bg-page-dot: rgba(238, 140, 160, 0.055);
-    --bg-surface: #1F181D;
-    --bg-surface-alt: #2A2127;
-    --bg-parchment: #251E22;
-    --border-subtle: #3D2F38;
-    --border-strong: #9C8690;
-    --text-primary: #EFE8E6;
-    --text-secondary: #C2B4B8;
-
-    --accent-primary: #EE8CA0;
-    --accent-primary-hover: #F5A7B7;
-    --accent-on-primary: #280910;
-    --accent-surface: #361B23;
-    --accent-warm: #E8BF6A;
-    --accent-warm-solid: #DFB254;
-    --accent-warm-on: #211504;
-    --accent-warm-bg: #2C2210;
-
-    --card-spine: #7A2338;
-    --card-spine-trim: #E2B454;
-    --card-ribbon: #DFB254;
-    --card-header-bg: #3F121E;
-    --card-header-end: #202E46;
-    --card-header-text: #FBF4F0;
-    --card-frame-border: rgba(226, 180, 84, 0.35);
-    --card-stack-1: #281F25;
-    --card-stack-2: #33272F;
+    --accent-primary: #F28BA5;
+    --accent-primary-end: #D66482;
+    --accent-primary-hover: #F7AABF;
+    --accent-on-primary: #2B0A13;
+    --accent-surface: #3A1A25;
   }
 
   :root[data-skin="acervo"]:not([data-theme="light"]) {
-    --header-bg: #0F241B;
-    --header-bg-end: #193A2B;
-    --header-text: #EFF5F1;
-    --header-muted: #B4D1C1;
-    --header-accent: #E2805A;
-    --header-btn-active-bg: #7CD4A8;
-    --header-btn-active-text: #0A1E15;
-
-    --hero-bg: #112A1F;
-    --hero-bg-end: #1E4433;
-    --hero-text: #EFF5F1;
-    --hero-muted: #C2DACE;
-
-    --bg-page: #101613;
-    --bg-page-dot: rgba(124, 212, 168, 0.055);
-    --bg-surface: #17201C;
-    --bg-surface-alt: #202D27;
-    --bg-parchment: #1D2823;
-    --border-subtle: #2D3E36;
-    --border-strong: #859E90;
-    --text-primary: #E7EFEA;
-    --text-secondary: #B2C2B8;
-
-    --accent-primary: #7CD4A8;
-    --accent-primary-hover: #98E0BC;
-    --accent-on-primary: #0A1E15;
-    --accent-surface: #183326;
-    --accent-warm: #F09B78;
-    --accent-warm-solid: #E2805A;
-    --accent-warm-on: #230E06;
-    --accent-warm-bg: #2F1A12;
-
-    --card-spine: #235940;
-    --card-spine-trim: #E2805A;
-    --card-ribbon: #E2805A;
-    --card-header-bg: #122C21;
-    --card-header-end: #1F4736;
-    --card-header-text: #EFF5F1;
-    --card-frame-border: rgba(226, 128, 90, 0.35);
-    --card-stack-1: #1E2A24;
-    --card-stack-2: #27362E;
+    --accent-primary: #66D9AE;
+    --accent-primary-end: #43B88C;
+    --accent-primary-hover: #8AE6C4;
+    --accent-on-primary: #092117;
+    --accent-surface: #153629;
   }
 }
 
 :root[data-theme="dark"] {
-  --header-bg: #0F2433;
-  --header-bg-end: #163448;
-  --header-text: #F2F5F8;
-  --header-muted: #A9C6D9;
-  --header-accent: #E6A14A;
-  --header-btn-bg: rgba(255, 255, 255, 0.08);
-  --header-btn-hover: rgba(255, 255, 255, 0.16);
-  --header-btn-border: rgba(255, 255, 255, 0.2);
-  --header-btn-active-bg: #74C0E8;
-  --header-btn-active-text: #0A1924;
+  --bg-page: #0F151E;
+  --bg-page-alt: #141C27;
+  --bg-surface: #161F2C;
+  --bg-surface-alt: #1E2A3A;
+  --bg-parchment: #1A2432;
+  --bg-input: #111822;
+  --silver-texture: url("../img/ranhuras-prata-dark.svg");
 
-  --hero-bg: #11293B;
-  --hero-bg-end: #1A3C54;
-  --hero-text: #F2F5F8;
-  --hero-muted: #BBD3E2;
+  --gold-border: rgba(232, 190, 94, 0.52);
+  --gold-border-soft: rgba(232, 190, 94, 0.28);
+  --silver-border: #324357;
+  --border-subtle: #2C3C4F;
+  --border-strong: #8CA0B6;
+  --text-primary: #ECF1F6;
+  --text-secondary: #B4C3D4;
 
-  --bg-page: #10141A;
-  --bg-page-dot: rgba(116, 192, 232, 0.06);
-  --bg-surface: #171D26;
-  --bg-surface-alt: #202834;
-  --bg-parchment: #1E242E;
-  --border-subtle: #2D3746;
-  --border-strong: #8592A6;
-  --text-primary: #EAECEF;
-  --text-secondary: #B4BCC8;
+  --accent-primary: #66BBE8;
+  --accent-primary-end: #4AA0D1;
+  --accent-primary-hover: #8AD0F2;
+  --accent-on-primary: #0B1926;
+  --accent-surface: #1A3144;
+  --accent-warm: #F2C970;
+  --accent-warm-bg: #2C2311;
 
-  --accent-primary: #74C0E8;
-  --accent-primary-hover: #93D1F0;
-  --accent-on-primary: #0A1924;
-  --accent-surface: #192E3E;
-  --accent-warm: #F0B35A;
-  --accent-warm-solid: #E6A14A;
-  --accent-warm-on: #1B1206;
-  --accent-warm-bg: #2B2111;
+  --card-stack-1: #1C2736;
+  --card-stack-2: #243244;
 
-  --card-spine: #235373;
-  --card-spine-trim: #E6A14A;
-  --card-ribbon: #E6A14A;
-  --card-header-bg: #112A3C;
-  --card-header-end: #1C425C;
-  --card-header-text: #F2F5F8;
-  --card-frame-border: rgba(230, 161, 74, 0.34);
-  --card-stack-1: #1E2632;
-  --card-stack-2: #263040;
+  --tier-facil-bg: linear-gradient(180deg, #11241C 0%, #0D1C16 100%);
+  --tier-facil-accent: #52D6A2;
+  --tier-facil-accent-end: #34B584;
+  --tier-facil-pill-bg: #15382A;
+  --tier-facil-pill-text: #84F0C4;
+  --tier-facil-border: rgba(82, 214, 162, 0.36);
 
-  --diff-easy-bg: #123124;
-  --diff-easy-text: #7BEAB9;
-  --diff-med-bg: #32260F;
-  --diff-med-text: #FCD34D;
-  --diff-hard-bg: #3B171A;
-  --diff-hard-text: #FCA5A5;
+  --tier-media-bg: linear-gradient(180deg, #111D30 0%, #0D1726 100%);
+  --tier-media-accent: #6EBDF8;
+  --tier-media-accent-end: #4AA1E6;
+  --tier-media-pill-bg: #173052;
+  --tier-media-pill-text: #9ED4FC;
+  --tier-media-border: rgba(110, 189, 248, 0.36);
+
+  --tier-dificil-bg: linear-gradient(180deg, #29121A 0%, #200D14 100%);
+  --tier-dificil-accent: #F27B9B;
+  --tier-dificil-accent-end: #D9577B;
+  --tier-dificil-pill-bg: #451927;
+  --tier-dificil-pill-text: #FCAAC0;
+  --tier-dificil-border: rgba(242, 123, 155, 0.36);
+
+  --tier-branca-bg: linear-gradient(180deg, #17222B 0%, #121B23 100%);
+  --tier-branca-accent: #6CD0D6;
+  --tier-branca-accent-end: #4AB4BC;
+  --tier-branca-pill-bg: #19363B;
+  --tier-branca-pill-text: #9CE6EB;
+  --tier-branca-border: rgba(232, 190, 94, 0.45);
 
   --status-correct: #6EE7B7;
-  --status-correct-bg: #112B20;
+  --status-correct-bg: #102B20;
   --status-wrong: #FCA5A5;
-  --status-wrong-bg: #361618;
+  --status-wrong-bg: #38151B;
   --status-hint: #FCD34D;
-  --status-hint-bg: #2D230E;
+  --status-hint-bg: #2E230E;
 
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
-  --shadow-card: 0 16px 38px rgba(0, 0, 0, 0.5);
-  --shadow-hover: 0 14px 30px rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.55);
 }
 
 :root[data-theme="dark"][data-skin="universitario"] {
-  --header-bg: #360E18;
-  --header-bg-end: #4E1624;
-  --header-text: #FBF4F0;
-  --header-muted: #E3BAC4;
-  --header-accent: #E2B454;
-  --header-btn-active-bg: #EE8CA0;
-  --header-btn-active-text: #280910;
-
-  --hero-bg: #3B101B;
-  --hero-bg-end: #1C293E;
-  --hero-text: #FBF4F0;
-  --hero-muted: #E2CED3;
-
-  --bg-page: #141013;
-  --bg-page-dot: rgba(238, 140, 160, 0.055);
-  --bg-surface: #1F181D;
-  --bg-surface-alt: #2A2127;
-  --bg-parchment: #251E22;
-  --border-subtle: #3D2F38;
-  --border-strong: #9C8690;
-  --text-primary: #EFE8E6;
-  --text-secondary: #C2B4B8;
-
-  --accent-primary: #EE8CA0;
-  --accent-primary-hover: #F5A7B7;
-  --accent-on-primary: #280910;
-  --accent-surface: #361B23;
-  --accent-warm: #E8BF6A;
-  --accent-warm-solid: #DFB254;
-  --accent-warm-on: #211504;
-  --accent-warm-bg: #2C2210;
-
-  --card-spine: #7A2338;
-  --card-spine-trim: #E2B454;
-  --card-ribbon: #DFB254;
-  --card-header-bg: #3F121E;
-  --card-header-end: #202E46;
-  --card-header-text: #FBF4F0;
-  --card-frame-border: rgba(226, 180, 84, 0.35);
-  --card-stack-1: #281F25;
-  --card-stack-2: #33272F;
+  --accent-primary: #F28BA5;
+  --accent-primary-end: #D66482;
+  --accent-primary-hover: #F7AABF;
+  --accent-on-primary: #2B0A13;
+  --accent-surface: #3A1A25;
 }
 
 :root[data-theme="dark"][data-skin="acervo"] {
-  --header-bg: #0F241B;
-  --header-bg-end: #193A2B;
-  --header-text: #EFF5F1;
-  --header-muted: #B4D1C1;
-  --header-accent: #E2805A;
-  --header-btn-active-bg: #7CD4A8;
-  --header-btn-active-text: #0A1E15;
-
-  --hero-bg: #112A1F;
-  --hero-bg-end: #1E4433;
-  --hero-text: #EFF5F1;
-  --hero-muted: #C2DACE;
-
-  --bg-page: #101613;
-  --bg-page-dot: rgba(124, 212, 168, 0.055);
-  --bg-surface: #17201C;
-  --bg-surface-alt: #202D27;
-  --bg-parchment: #1D2823;
-  --border-subtle: #2D3E36;
-  --border-strong: #859E90;
-  --text-primary: #E7EFEA;
-  --text-secondary: #B2C2B8;
-
-  --accent-primary: #7CD4A8;
-  --accent-primary-hover: #98E0BC;
-  --accent-on-primary: #0A1E15;
-  --accent-surface: #183326;
-  --accent-warm: #F09B78;
-  --accent-warm-solid: #E2805A;
-  --accent-warm-on: #230E06;
-  --accent-warm-bg: #2F1A12;
-
-  --card-spine: #235940;
-  --card-spine-trim: #E2805A;
-  --card-ribbon: #E2805A;
-  --card-header-bg: #122C21;
-  --card-header-end: #1F4736;
-  --card-header-text: #EFF5F1;
-  --card-frame-border: rgba(226, 128, 90, 0.35);
-  --card-stack-1: #1E2A24;
-  --card-stack-2: #27362E;
+  --accent-primary: #66D9AE;
+  --accent-primary-end: #43B88C;
+  --accent-primary-hover: #8AE6C4;
+  --accent-on-primary: #092117;
+  --accent-surface: #153629;
 }
 
 :root[data-font-scale="sm"] { --font-scale: 0.92; }
 :root[data-font-scale="md"] { --font-scale: 1; }
 :root[data-font-scale="lg"] { --font-scale: 1.12; }
 :root[data-font-scale="xl"] { --font-scale: 1.25; }
-
-/* Tokens de ilustração da estante e barra de navegação (adaptativos aos 3 temas) */
-:root {
-  --nav-bar-bg: rgba(10, 28, 40, 0.34);
-  --shelf-wood: #D68A32;
-  --shelf-book-a: #0E2A3C;
-  --shelf-book-b: #2A6C91;
-  --shelf-book-accent: #C87923;
-  --shelf-book-paper: #FAF6EC;
-}
-
-:root[data-skin="universitario"] {
-  --nav-bar-bg: rgba(45, 10, 18, 0.38);
-  --shelf-wood: #D1A03E;
-  --shelf-book-a: #3D0E19;
-  --shelf-book-b: #243652;
-  --shelf-book-accent: #C9942A;
-  --shelf-book-paper: #FCF8F0;
-}
-
-:root[data-skin="acervo"] {
-  --nav-bar-bg: rgba(10, 28, 20, 0.38);
-  --shelf-wood: #CC633B;
-  --shelf-book-a: #102B1F;
-  --shelf-book-b: #2E6B4F;
-  --shelf-book-accent: #CC633B;
-  --shelf-book-paper: #F9F5EB;
-}

@@ -1,21 +1,12 @@
-# Checklist de Testes Manuais — Caderno de Estudo (v2.0.0)
+# Checklist de Testes Manuais — Caderno de Estudo (v3.0.0 — Edição Ouro & Prata)
 
-> **Nota Técnica:** Validar em navegador real (desktop e mobile), leitor de tela (NVDA/VoiceOver/TalkBack) e Lighthouse após publicar em HTTPS (GitHub Pages) ou `localhost`.
+> **Nota Técnica:** Validar em navegador real (desktop e mobile), leitor de tela e Lighthouse após publicar em HTTPS (GitHub Pages).
 
-## 1. Motor de Estudo & Integridade (P0 / P1)
-- [ ] **Trava de clique duplo (P0):** abra `MOD-01` ou `SRIA-01` no Modo Quiz, clique duas vezes rapidamente na mesma alternativa e verifique no `localStorage` (`caderno_estudo_progresso_v1`) que `tentativas` incrementou exatamente `1` vez.
-- [ ] **Recarregamento após ajuda 50/50 (P1):** acione **Ajuda 50/50** sem responder e pressione `F5`. Confirme que a carta já entrou em `Revisar antes da prova`.
-- [ ] **Ciclo completo de `emRevisao` (P1):** erre uma carta → acerte com ajuda (continua na fila) → acerte de primeira sem ajuda (sai da fila).
-- [ ] **Limpeza de sessão (P0):** alterne entre Quiz, Flashcard, Embaralhar e voltar à Estante; confirme que atalhos de teclado não disparam ações duplicadas.
-
-## 2. Visual, 3 Estilos & Acessibilidade
-- [ ] **Troca dos 3 estilos:** alterne entre **Petróleo**, **Clássico** e **Acervo** tanto no modo **Claro** quanto no **Noturno**; confirme que o cabeçalho, a ilustração da estante de livros, os baralhos e as cartas mudam de cor harmonicamente e preservam contraste legível.
-- [ ] **Sem rolagem horizontal:** teste em viewport `320px` (celular estreito) nas 4 abas e dentro da carta.
-
-## 3. Mesa Acadêmica (v2.0)
-- [ ] **Anotação integrada na carta:** durante uma carta, clique em **Anotar**, digite uma observação e salve. Volte à aba **Apontamentos** e confirme que a ficha aparece com disciplina, código e fonte do artigo preenchidos; teste **Exportar .md**.
-- [ ] **Calendário & Agenda:** clique em um dia futuro no calendário, cadastre uma **Prova** vinculada ao baralho de Mattos & Prudencio (2026) e confirme: (a) o ponto aparece no dia do calendário; (b) a contagem regressiva aparece no topo da Estante; (c) o botão **.ics** baixa um arquivo de calendário válido.
-- [ ] **Área de Pesquisa & Bases:** digite uma expressão com os chips `AND` e `"termo exato"` e clique em **Pesquisar** em uma base; teste cadastrar uma base própria (ex.: `https://pubmed.ncbi.nlm.nih.gov/?term={q}`).
-- [ ] **Cronômetro de Foco (Pomodoro):** inicie, pause e zere o cronômetro (`25:00` / `50:00`) sem travar a navegação entre abas.
-- [ ] **Backup Portátil:** exporte o backup completo (`.json`) e teste restaurá-lo em uma janela anônima/privativa para confirmar a portabilidade integral.
-- [ ] **Offline-first (PWA):** ative **Offline** no DevTools (*Network*), recarregue a página (`F5`) e confirme que Estante, Baralhos, Apontamentos, Agenda e Pomodoro continuam funcionando normalmente.
+- [ ] **Layout Branco Gelo + Ranhuras Prateadas + Molduras Tênues Douradas:** confirme no topo, no banner da Estante (com a estante de livros realista) e nas abas Apontamentos, Agenda e Pesquisa que as faixas sólidas deram lugar às molduras douradas com cantoneiras sobre fundo branco gelo texturizado.
+- [ ] **4 Cores de Cartas com Tira Discreta:**
+  - **Fácil (Esmeralda):** abra `SRIA-01` → tira superior esmeralda/ouro + fundo esmeralda suave com ranhuras prateadas + cantoneiras douradas.
+  - **Média (Safira):** avance até `SRIA-07` → tira superior azul-safira/ouro + fundo safira suave com ranhuras prateadas.
+  - **Difícil (Rubi):** avance até `SRIA-13` → tira superior rubi/ouro + fundo rubi suave com ranhuras prateadas.
+  - **Carta Branca (Branco Gelo):** clique em **✦ Carta Branca** na Estante (ou abra o baralho *Cartas Brancas*) → tira pérola/água-marinha + fundo branco gelo prateado + botão **Salvar nos Apontamentos**.
+- [ ] **3 Estilos + Modo Noturno:** alterne entre **Petróleo**, **Clássico** e **Acervo** e teste o modo **Noturno**.
+- [ ] **Integridade funcional (P0/P1):** teste trava de clique duplo, 50/50 + `F5`, ciclo `emRevisao`, Apontamentos (campos sem corte de texto), Agenda (`.ics`), Pesquisa & Bases, Pomodoro, Backup portátil e modo Offline (`sw.js` v4).

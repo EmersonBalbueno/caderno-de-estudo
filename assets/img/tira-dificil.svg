@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 86" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5B1124"/>
+      <stop offset="50%" stop-color="#8A1E3B"/>
+      <stop offset="100%" stop-color="#4A0D25"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="44%">
+      <stop offset="0%" stop-color="#F27DA2" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#5B1124" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE9AB"/>
+      <stop offset="50%" stop-color="#DDA642"/>
+      <stop offset="100%" stop-color="#A6721D"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="86" fill="url(#bg)"/>
+  <rect width="640" height="86" fill="url(#glow)"/>
+  <rect x="8" y="8" width="624" height="70" rx="8" fill="none" stroke="url(#gold)" stroke-width="1.6" stroke-opacity="0.9"/>
+  <!-- Arabescos e volutas renascentistas douradas -->
+  <g stroke="url(#gold)" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <path d="M40 58 C68 22, 118 22, 138 43 C156 62, 198 62, 224 38 C242 22, 266 24, 282 43"/>
+    <path d="M600 58 C572 22, 522 22, 502 43 C484 62, 442 62, 416 38 C398 22, 374 24, 358 43"/>
+    <path d="M72 56 C96 64, 116 54, 120 43" stroke-opacity="0.65"/>
+    <path d="M568 56 C544 64, 524 54, 520 43" stroke-opacity="0.65"/>
+    <path d="M168 30 C184 20, 206 24, 214 38" stroke-opacity="0.65"/>
+    <path d="M472 30 C456 20, 434 24, 426 38" stroke-opacity="0.65"/>
+  </g>
+  <g fill="#FDE9AB">
+    <polygon points="88,43 93,38 98,43 93,48"/>
+    <polygon points="542,43 547,38 552,43 547,48"/>
+    <circle cx="176" cy="43" r="2.8"/>
+    <circle cx="464" cy="43" r="2.8"/>
+  </g>
+  <!-- Medalhão central de coruja acadêmica / prisma dourado -->
+  <circle cx="320" cy="43" r="30" fill="#460D1D" stroke="url(#gold)" stroke-width="2.4"/>
+  <path d="M308 32 L314 36 L326 36 L332 32 L331 52 C331 58 326 62 320 62 C314 62 309 58 309 52 Z" fill="url(#gold)" fill-opacity="0.22" stroke="url(#gold)" stroke-width="1.8"/>
+  <circle cx="315" cy="42" r="3.6" fill="#460D1D" stroke="#FDE9AB" stroke-width="1.6"/>
+  <circle cx="325" cy="42" r="3.6" fill="#460D1D" stroke="#FDE9AB" stroke-width="1.6"/>
+  <polygon points="320,45 323,49 320,52 317,49" fill="#FDE9AB"/>
+  <path d="M303 44 C303 36 307 32 309 32 M337 44 C337 36 333 32 331 32" stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

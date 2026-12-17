@@ -301,7 +301,7 @@ export function validarBaralhoJSON(data) {
   if (!Array.isArray(data.cartas) || data.cartas.length === 0) {
     erros.push("O baralho deve conter um array 'cartas' com pelo menos 1 carta.");
   } else {
-    const validDiff = new Set(["facil", "media", "dificil"]);
+    const validDiff = new Set(["facil", "media", "dificil", "branca"]);
     const validKeys = new Set(["A", "B", "C", "D"]);
     const seenIds = new Set();
 
@@ -324,7 +324,7 @@ export function validarBaralhoJSON(data) {
         }
       }
       if (!validDiff.has(c.dificuldade)) {
-        erros.push(`${prefix}: 'dificuldade' deve ser 'facil', 'media' ou 'dificil'.`);
+        erros.push(`${prefix}: 'dificuldade' deve ser 'facil', 'media', 'dificil' ou 'branca'.`);
       }
       if (!c.quiz || !c.quiz.alternativas || typeof c.quiz.alternativas !== "object") {
         erros.push(`${prefix}: 'quiz.alternativas' obrigatório.`);

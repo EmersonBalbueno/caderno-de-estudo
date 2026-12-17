@@ -20,6 +20,22 @@
       "atualizadoEm": "2026-12-16"
     },
     {
+      "id": "cartas-brancas-biblio-memoria-v1",
+      "arquivo": "./estudos/baralho-cartas-brancas-biblio-memoria.json",
+      "titulo": "Cartas Brancas — Curiosidades da Biblioteconomia & Técnicas de Memorização",
+      "disciplina": "Curiosidades & Memorização",
+      "periodo": "Livre",
+      "prova": "Apoio ao Estudo",
+      "tags": [
+        "cartas-brancas",
+        "curiosidades",
+        "memorizacao",
+        "biblioteconomia"
+      ],
+      "totalCartas": 16,
+      "atualizadoEm": "2026-12-16"
+    },
+    {
       "id": "exemplo-modelo-v1",
       "arquivo": "./estudos/exemplo-modelo.json",
       "titulo": "Baralho Modelo — Demonstração da Estrutura JSON",

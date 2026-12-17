@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Caderno de Estudo — Mesa Acadêmica Offline</title>
-  <meta name="description" content="Aplicativo PWA offline-first de estudo universitário com baralhos em Quiz e Flashcards, caderno de apontamentos e fichamento, calendário de provas, área de pesquisa em bases de dados e cronômetro de foco.">
-  <meta name="theme-color" content="#14384E">
+  <meta name="description" content="Aplicativo PWA offline-first de estudo universitário com baralhos em Quiz e Flashcards, Cartas Brancas de Biblioteconomia e Memorização, apontamentos, calendário de provas, área de pesquisa e cronômetro de foco.">
+  <meta name="theme-color" content="#EFF4F8">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Caderno de Estudo — Mesa Acadêmica Offline">
-  <meta property="og:description" content="Estante de baralhos, apontamentos e fichamento, calendário de provas, pesquisa em bases de dados e foco Pomodoro — 100% offline.">
+  <meta property="og:description" content="Estante de baralhos, Cartas Brancas, apontamentos, agenda de provas, pesquisa em bases de dados e foco Pomodoro — 100% offline.">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Caderno de Estudo — Mesa Acadêmica Offline">
@@ -27,14 +27,14 @@
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Web, Android, iOS, Desktop",
     "inLanguage": "pt-BR",
-    "description": "Mesa acadêmica web progressiva offline-first com baralhos em Quiz e Flashcard, caderno de fichamento, agenda de provas e diretório de bases de pesquisa."
+    "description": "Mesa acadêmica web progressiva offline-first com baralhos em Quiz e Flashcard, Cartas Brancas, caderno de fichamento, agenda de provas e diretório de bases de pesquisa."
   }
   </script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
 
-  <!-- SPRITE VETORIAL EDITORIAL (100% OFFLINE E REATIVO AOS 3 TEMAS) -->
+  <!-- SPRITE VETORIAL EDITORIAL (100% OFFLINE) -->
   <svg class="sr-only" aria-hidden="true" focusable="false">
     <symbol id="ic-shelf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4 19.5h16"/>
@@ -120,96 +120,107 @@
       <path d="M12 20h9"/>
       <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
     </symbol>
+    <symbol id="ic-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3-6.3-2.2 6.3-2.2L12 2.5z"/>
+      <path d="M19 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/>
+    </symbol>
   </svg>
 
-  <!-- CABEÇALHO EDITORIAL -->
+  <!-- CABEÇALHO EM MOLDURA TÊNUE DOURADA (BRANCO GELO + RANHURAS PRATEADAS) -->
   <header class="app-header">
-    <div class="header-inner">
-      <div class="brand-group">
-        <button id="btn-voltar-inicio" class="btn-header btn-back-home" type="button" hidden aria-label="Voltar para a estante de baralhos">
-          <span aria-hidden="true">←</span>
-          <span class="btn-label">Estante</span>
-        </button>
+    <div class="header-frame ornate-box">
+      <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+      <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+      <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+      <span class="corner-ornament corner-br" aria-hidden="true"></span>
 
-        <div class="brand-mark-wrap">
-          <img class="brand-logo" src="./assets/icons/icon.svg" alt="" width="42" height="42">
-          <div class="brand-title-wrap">
-            <div class="brand-line">
-              <h1 class="app-title">Caderno de Estudo</h1>
-              <span id="status-rede" class="badge-rede" aria-live="polite">Online</span>
+      <div class="header-inner">
+        <div class="brand-group">
+          <button id="btn-voltar-inicio" class="btn-header btn-back-home" type="button" hidden aria-label="Voltar para a estante de baralhos">
+            <span aria-hidden="true">←</span>
+            <span class="btn-label">Estante</span>
+          </button>
+
+          <div class="brand-mark-wrap">
+            <img class="brand-logo" src="./assets/icons/icon.svg" alt="" width="44" height="44">
+            <div class="brand-title-wrap">
+              <div class="brand-line">
+                <h1 class="app-title">Caderno de Estudo</h1>
+                <span id="status-rede" class="badge-rede" aria-live="polite">Online</span>
+              </div>
+              <p class="app-tagline">Mesa Acadêmica Offline · Estante, Apontamentos, Agenda &amp; Pesquisa</p>
             </div>
-            <p class="app-tagline">Mesa Acadêmica Offline · Estante, Fichamento, Agenda &amp; Pesquisa</p>
           </div>
         </div>
+
+        <nav class="header-controls" aria-label="Estilo visual, acessibilidade e áudio">
+          <div class="skin-switcher" role="group" aria-label="Escolher estilo visual do caderno">
+            <button id="btn-skin-editorial" class="btn-skin" type="button" data-skin-option="editorial" aria-pressed="true" aria-label="Estilo Safira &amp; Ouro">
+              <span class="skin-dot skin-dot-editorial" aria-hidden="true"></span>
+              <span>Petróleo</span>
+            </button>
+            <button id="btn-skin-universitario" class="btn-skin" type="button" data-skin-option="universitario" aria-pressed="false" aria-label="Estilo Rubi Clássico &amp; Ouro">
+              <span class="skin-dot skin-dot-universitario" aria-hidden="true"></span>
+              <span>Clássico</span>
+            </button>
+            <button id="btn-skin-acervo" class="btn-skin" type="button" data-skin-option="acervo" aria-pressed="false" aria-label="Estilo Esmeralda Acervo &amp; Ouro">
+              <span class="skin-dot skin-dot-acervo" aria-hidden="true"></span>
+              <span>Acervo</span>
+            </button>
+          </div>
+
+          <div class="header-divider" aria-hidden="true"></div>
+
+          <div class="control-group" role="group" aria-label="Tamanho da fonte">
+            <button id="btn-font-down" class="btn-header btn-control" type="button" aria-label="Diminuir tamanho da fonte">A−</button>
+            <button id="btn-font-up" class="btn-header btn-control" type="button" aria-label="Aumentar tamanho da fonte">A+</button>
+          </div>
+          <button id="btn-tema" class="btn-header btn-control" type="button" aria-pressed="false" aria-label="Alternar tema claro e noturno">Claro</button>
+          <button id="btn-som" class="btn-header btn-control" type="button" aria-pressed="true" aria-label="Ativar ou silenciar feedback sonoro">Som: On</button>
+          <button id="btn-tts-mudo" class="btn-header btn-control" type="button" aria-pressed="false" aria-label="Silenciar leitura em voz alta">Voz: On</button>
+        </nav>
       </div>
 
-      <nav class="header-controls" aria-label="Estilo visual, acessibilidade e áudio">
-        <div class="skin-switcher" role="group" aria-label="Escolher estilo visual do caderno">
-          <button id="btn-skin-editorial" class="btn-skin" type="button" data-skin-option="editorial" aria-pressed="true" aria-label="Estilo Biblioteca Editorial (Azul Petróleo e Ocre)">
-            <span class="skin-dot skin-dot-editorial" aria-hidden="true"></span>
-            <span>Petróleo</span>
-          </button>
-          <button id="btn-skin-universitario" class="btn-skin" type="button" data-skin-option="universitario" aria-pressed="false" aria-label="Estilo Periódico Universitário Clássico (Bordô e Dourado)">
-            <span class="skin-dot skin-dot-universitario" aria-hidden="true"></span>
-            <span>Clássico</span>
-          </button>
-          <button id="btn-skin-acervo" class="btn-skin" type="button" data-skin-option="acervo" aria-pressed="false" aria-label="Estilo Acervo Botânico (Verde-Biblioteca e Terracota)">
-            <span class="skin-dot skin-dot-acervo" aria-hidden="true"></span>
-            <span>Acervo</span>
-          </button>
-        </div>
+      <!-- BARRA DE NAVEGAÇÃO DA MESA ACADÊMICA -->
+      <div id="barra-mesa" class="workspace-nav-bar">
+        <div class="workspace-nav-inner">
+          <div class="workspace-tabs" role="tablist" aria-label="Seções do Caderno de Estudo">
+            <button id="tab-estante" class="nav-tab" type="button" role="tab" data-tab="estante" aria-selected="true" aria-controls="tela-biblioteca">
+              <svg class="ic" aria-hidden="true"><use href="#ic-shelf"></use></svg>
+              <span>Estante</span>
+            </button>
+            <button id="tab-anotacoes" class="nav-tab" type="button" role="tab" data-tab="anotacoes" aria-selected="false" aria-controls="tela-anotacoes">
+              <svg class="ic" aria-hidden="true"><use href="#ic-note"></use></svg>
+              <span>Apontamentos</span>
+              <span id="badge-count-notas" class="tab-pill">0</span>
+            </button>
+            <button id="tab-agenda" class="nav-tab" type="button" role="tab" data-tab="agenda" aria-selected="false" aria-controls="tela-agenda">
+              <svg class="ic" aria-hidden="true"><use href="#ic-calendar"></use></svg>
+              <span>Agenda</span>
+              <span id="badge-count-agenda" class="tab-pill">0</span>
+            </button>
+            <button id="tab-pesquisa" class="nav-tab" type="button" role="tab" data-tab="pesquisa" aria-selected="false" aria-controls="tela-pesquisa">
+              <svg class="ic" aria-hidden="true"><use href="#ic-database"></use></svg>
+              <span>Pesquisa &amp; Bases</span>
+            </button>
+          </div>
 
-        <div class="header-divider" aria-hidden="true"></div>
-
-        <div class="control-group" role="group" aria-label="Tamanho da fonte">
-          <button id="btn-font-down" class="btn-header btn-control" type="button" aria-label="Diminuir tamanho da fonte">A−</button>
-          <button id="btn-font-up" class="btn-header btn-control" type="button" aria-label="Aumentar tamanho da fonte">A+</button>
-        </div>
-        <button id="btn-tema" class="btn-header btn-control" type="button" aria-pressed="false" aria-label="Alternar tema claro e noturno">Claro</button>
-        <button id="btn-som" class="btn-header btn-control" type="button" aria-pressed="true" aria-label="Ativar ou silenciar feedback sonoro">Som: On</button>
-        <button id="btn-tts-mudo" class="btn-header btn-control" type="button" aria-pressed="false" aria-label="Silenciar leitura em voz alta">Voz: On</button>
-      </nav>
-    </div>
-
-    <!-- BARRA DE NAVEGAÇÃO DA MESA ACADÊMICA -->
-    <div id="barra-mesa" class="workspace-nav-bar">
-      <div class="workspace-nav-inner">
-        <div class="workspace-tabs" role="tablist" aria-label="Seções do Caderno de Estudo">
-          <button id="tab-estante" class="nav-tab" type="button" role="tab" data-tab="estante" aria-selected="true" aria-controls="tela-biblioteca">
-            <svg class="ic" aria-hidden="true"><use href="#ic-shelf"></use></svg>
-            <span>Estante</span>
-          </button>
-          <button id="tab-anotacoes" class="nav-tab" type="button" role="tab" data-tab="anotacoes" aria-selected="false" aria-controls="tela-anotacoes">
-            <svg class="ic" aria-hidden="true"><use href="#ic-note"></use></svg>
-            <span>Apontamentos</span>
-            <span id="badge-count-notas" class="tab-pill">0</span>
-          </button>
-          <button id="tab-agenda" class="nav-tab" type="button" role="tab" data-tab="agenda" aria-selected="false" aria-controls="tela-agenda">
-            <svg class="ic" aria-hidden="true"><use href="#ic-calendar"></use></svg>
-            <span>Agenda</span>
-            <span id="badge-count-agenda" class="tab-pill">0</span>
-          </button>
-          <button id="tab-pesquisa" class="nav-tab" type="button" role="tab" data-tab="pesquisa" aria-selected="false" aria-controls="tela-pesquisa">
-            <svg class="ic" aria-hidden="true"><use href="#ic-database"></use></svg>
-            <span>Pesquisa &amp; Bases</span>
-          </button>
-        </div>
-
-        <div class="workspace-utilities">
-          <button id="btn-toggle-foco" class="btn-utility" type="button" aria-expanded="false" aria-controls="painel-foco">
-            <svg class="ic" aria-hidden="true"><use href="#ic-timer"></use></svg>
-            <span id="foco-mini-tempo">25:00</span>
-          </button>
-          <button id="btn-toggle-backup" class="btn-utility" type="button" aria-expanded="false" aria-controls="painel-backup" aria-label="Abrir backup portátil do caderno">
-            <svg class="ic" aria-hidden="true"><use href="#ic-backup"></use></svg>
-            <span class="utility-label">Backup</span>
-          </button>
+          <div class="workspace-utilities">
+            <button id="btn-toggle-foco" class="btn-utility" type="button" aria-expanded="false" aria-controls="painel-foco">
+              <svg class="ic" aria-hidden="true"><use href="#ic-timer"></use></svg>
+              <span id="foco-mini-tempo">25:00</span>
+            </button>
+            <button id="btn-toggle-backup" class="btn-utility" type="button" aria-expanded="false" aria-controls="painel-backup" aria-label="Abrir backup portátil do caderno">
+              <svg class="ic" aria-hidden="true"><use href="#ic-backup"></use></svg>
+              <span class="utility-label">Backup</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- PAINEL EXPANSÍVEL: CRONÔMETRO DE FOCO (POMODORO EDITORIAL) -->
+  <!-- PAINEL EXPANSÍVEL: CRONÔMETRO DE FOCO (POMODORO) -->
   <section id="painel-foco" class="utility-drawer" hidden aria-label="Cronômetro de foco de estudo">
     <div class="utility-drawer-inner focus-drawer-grid">
       <div class="focus-readout">
@@ -238,7 +249,7 @@
     <div class="utility-drawer-inner backup-drawer-grid">
       <div>
         <p class="eyebrow">Portabilidade entre Dispositivos</p>
-        <p class="drawer-desc">Salve em um único arquivo <code>.json</code> todo o seu progresso, baralhos importados, apontamentos, agenda, bases personalizadas e preferências — ideal para alternar entre celular, PC de casa e computadores compartilhados.</p>
+        <p class="drawer-desc">Salve em um único arquivo <code>.json</code> todo o seu progresso, baralhos importados, apontamentos, agenda, bases personalizadas e preferências.</p>
       </div>
       <div class="backup-actions">
         <button id="btn-exportar-backup" class="btn btn-primary btn-sm" type="button">
@@ -258,11 +269,16 @@
          ABA 1: ESTANTE (BIBLIOTECA DE BARALHOS)
          =============================================================== -->
     <section id="tela-biblioteca" class="view-section" role="tabpanel" aria-labelledby="titulo-biblioteca">
-      <div class="library-hero">
+      <div class="library-hero ornate-box">
+        <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+        <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-br" aria-hidden="true"></span>
+
         <div class="hero-copy">
           <p class="hero-eyebrow">Estante Universitária &amp; Revisão Ativa</p>
           <h2 id="titulo-biblioteca" class="section-title">Estante de Baralhos</h2>
-          <p class="section-subtitle">Organize baralhos de qualquer disciplina ou importe arquivos <code>.json</code> direto do aparelho para estudar em Quiz, Flashcards ou fila de revisão.</p>
+          <p class="section-subtitle">Organize baralhos de qualquer disciplina ou importe arquivos <code>.json</code> do aparelho para estudar em Quiz, Flashcards, fila de revisão ou Cartas Brancas de memorização.</p>
           <div class="hero-metrics" aria-label="Resumo geral do acervo">
             <span class="hero-pill"><strong id="stat-total-baralhos">0</strong> baralhos</span>
             <span class="hero-pill hero-pill-ok"><strong id="stat-total-dominadas">0</strong> dominadas</span>
@@ -273,62 +289,29 @@
             </span>
           </div>
           <div class="actions-bar hero-actions-row">
-            <label class="btn btn-accent-warm file-trigger" for="input-importar-json">
+            <label class="btn btn-gold-metal file-trigger" for="input-importar-json">
               <svg class="ic" aria-hidden="true"><use href="#ic-upload"></use></svg> Importar .json
             </label>
             <input id="input-importar-json" class="sr-only" type="file" accept=".json,application/json">
-            <button id="btn-baixar-modelo" class="btn btn-hero-outline" type="button">
+            <button id="btn-sortear-carta-branca" class="btn btn-pearl-metal" type="button">
+              <svg class="ic" aria-hidden="true"><use href="#ic-spark"></use></svg> Carta Branca
+            </button>
+            <button id="btn-baixar-modelo" class="btn btn-secondary" type="button">
               <svg class="ic" aria-hidden="true"><use href="#ic-backup"></use></svg> Modelo .json
             </button>
           </div>
         </div>
 
-        <!-- ILUSTRAÇÃO EDITORIAL DA ESTANTE DE LIVROS (REATIVA AOS 3 TEMAS) -->
         <div class="hero-art" aria-hidden="true">
-          <svg class="bookshelf-svg" viewBox="0 0 280 170" xmlns="http://www.w3.org/2000/svg">
-            <!-- Prateleira superior -->
-            <rect x="12" y="138" width="256" height="10" rx="5" class="shelf-wood"/>
-            <rect x="26" y="148" width="12" height="14" rx="3" class="shelf-bracket"/>
-            <rect x="242" y="148" width="12" height="14" rx="3" class="shelf-bracket"/>
-            <!-- Livro 1 (alto, vertical) -->
-            <rect x="28" y="34" width="28" height="104" rx="4" class="bk-a"/>
-            <rect x="33" y="48" width="18" height="4" rx="2" class="bk-gold"/>
-            <rect x="33" y="56" width="18" height="2" rx="1" class="bk-gold"/>
-            <rect x="33" y="118" width="18" height="4" rx="2" class="bk-gold"/>
-            <!-- Livro 2 (médio, creme) -->
-            <rect x="60" y="50" width="24" height="88" rx="4" class="bk-paper"/>
-            <rect x="64" y="62" width="16" height="24" rx="2" class="bk-accent"/>
-            <line x1="65" y1="122" x2="79" y2="122" class="bk-line"/>
-            <!-- Livro 3 (largo, escuro) -->
-            <rect x="88" y="40" width="32" height="98" rx="4" class="bk-b"/>
-            <circle cx="104" cy="70" r="7" class="bk-gold-stroke"/>
-            <line x1="95" y1="92" x2="113" y2="92" class="bk-gold-line"/>
-            <line x1="97" y1="100" x2="111" y2="100" class="bk-gold-line"/>
-            <!-- Livro 4 (inclinado encostado) -->
-            <g transform="rotate(-11 136 138)">
-              <rect x="124" y="52" width="24" height="86" rx="4" class="bk-accent"/>
-              <rect x="128" y="64" width="16" height="5" rx="2" class="bk-paper"/>
-              <rect x="128" y="118" width="16" height="4" rx="2" class="bk-paper"/>
-            </g>
-            <!-- Pilha horizontal de livros + marcador -->
-            <rect x="166" y="116" width="84" height="22" rx="4" class="bk-a"/>
-            <rect x="174" y="124" width="46" height="4" rx="2" class="bk-gold"/>
-            <rect x="172" y="96" width="76" height="20" rx="4" class="bk-paper"/>
-            <rect x="180" y="103" width="38" height="4" rx="2" class="bk-b"/>
-            <rect x="178" y="78" width="66" height="18" rx="4" class="bk-accent"/>
-            <!-- Xícara/selo acadêmico minimalista sobre a pilha -->
-            <path d="M214 48 L228 48 L228 74 L221 68 L214 74 Z" class="bk-gold"/>
-            <circle cx="200" cy="54" r="14" class="bk-medallion"/>
-            <text x="200" y="59" text-anchor="middle" class="bk-medallion-text">§</text>
-          </svg>
+          <img class="bookshelf-img" src="./assets/img/estante-real.svg" alt="" width="340" height="195">
         </div>
       </div>
 
-      <section class="filters-panel" aria-label="Filtros de baralhos">
+      <section class="filters-panel ornate-panel" aria-label="Filtros de baralhos">
         <div class="filters-grid">
           <div class="field-group">
             <label for="filtro-busca">Buscar por título, disciplina ou tag</label>
-            <input id="filtro-busca" type="search" placeholder="Ex.: serviço de referência, IA, P1..." autocomplete="off">
+            <input id="filtro-busca" type="search" placeholder="Ex.: serviço de referência, IA, memorização..." autocomplete="off">
           </div>
           <div class="field-group">
             <label for="filtro-disciplina">Disciplina</label>
@@ -368,7 +351,11 @@
          ABA 2: APONTAMENTOS & FICHAMENTO
          =============================================================== -->
     <section id="tela-anotacoes" class="view-section" role="tabpanel" hidden aria-labelledby="titulo-anotacoes">
-      <div class="panel-banner">
+      <div class="panel-banner ornate-box">
+        <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+        <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-br" aria-hidden="true"></span>
         <div>
           <p class="eyebrow">Caderno de Pesquisa &amp; Leitura Crítica</p>
           <h2 id="titulo-anotacoes" class="section-title">Apontamentos &amp; Fichamento</h2>
@@ -382,24 +369,22 @@
       </div>
 
       <div class="workspace-two-col">
-        <!-- FORMULÁRIO DE NOVA ANOTAÇÃO / FICHAMENTO -->
-        <form id="form-nota" class="editorial-panel">
+        <form id="form-nota" class="editorial-panel ornate-panel">
           <h3 id="titulo-form-nota" class="panel-heading">Novo apontamento ou ficha</h3>
           <input id="nota-id-edicao" type="hidden" value="">
 
-          <div class="form-row-2">
-            <div class="field-group">
-              <label for="nota-tipo">Tipo de registro</label>
-              <select id="nota-tipo">
-                <option value="apontamento">Apontamento rápido</option>
-                <option value="fichamento">Fichamento de citação</option>
-                <option value="resumo">Resumo / Síntese</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label for="nota-disciplina">Disciplina ou tema</label>
-              <input id="nota-disciplina" type="text" placeholder="Ex.: Serviço de Referência, Metodologia..." required>
-            </div>
+          <div class="field-group">
+            <label for="nota-tipo">Tipo de registro</label>
+            <select id="nota-tipo">
+              <option value="apontamento">Apontamento rápido</option>
+              <option value="fichamento">Fichamento de citação</option>
+              <option value="resumo">Resumo / Síntese</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="nota-disciplina">Disciplina ou tema</label>
+            <input id="nota-disciplina" type="text" placeholder="Ex.: Serviço de Referência, Metodologia..." required>
           </div>
 
           <div class="field-group">
@@ -440,9 +425,8 @@
           </div>
         </form>
 
-        <!-- LISTA E BUSCA DE ANOTAÇÕES -->
         <div class="notes-column">
-          <div class="filters-panel compact-filters">
+          <div class="filters-panel compact-filters ornate-panel">
             <div class="form-row-2">
               <div class="field-group">
                 <label for="filtro-notas-busca">Buscar nos apontamentos</label>
@@ -472,7 +456,11 @@
          ABA 3: CALENDÁRIO & AGENDA ACADÊMICA
          =============================================================== -->
     <section id="tela-agenda" class="view-section" role="tabpanel" hidden aria-labelledby="titulo-agenda">
-      <div class="panel-banner">
+      <div class="panel-banner ornate-box">
+        <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+        <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-br" aria-hidden="true"></span>
         <div>
           <p class="eyebrow">Planejamento de Provas, Leituras &amp; Entregas</p>
           <h2 id="titulo-agenda" class="section-title">Calendário &amp; Agenda Acadêmica</h2>
@@ -486,9 +474,8 @@
       </div>
 
       <div class="workspace-two-col agenda-layout">
-        <!-- CALENDÁRIO MENSAL INTERATIVO + NOVO COMPROMISSO -->
         <div class="agenda-left-col">
-          <section class="editorial-panel calendar-box" aria-label="Calendário mensal">
+          <section class="editorial-panel ornate-panel calendar-box" aria-label="Calendário mensal">
             <div class="calendar-header">
               <button id="btn-cal-prev" class="btn btn-ghost btn-sm" type="button" aria-label="Mês anterior">←</button>
               <h3 id="cal-mes-titulo" class="calendar-month-title">Dezembro 2026</h3>
@@ -504,7 +491,7 @@
             </div>
           </section>
 
-          <form id="form-evento" class="editorial-panel">
+          <form id="form-evento" class="editorial-panel ornate-panel">
             <h3 class="panel-heading">Adicionar compromisso</h3>
             <div class="form-row-2">
               <div class="field-group">
@@ -525,17 +512,15 @@
               <label for="evento-titulo">Descrição do compromisso</label>
               <input id="evento-titulo" type="text" placeholder="Ex.: Prova P1 — Serviço de Referência" required>
             </div>
-            <div class="form-row-2">
-              <div class="field-group">
-                <label for="evento-disciplina">Disciplina</label>
-                <input id="evento-disciplina" type="text" placeholder="Ex.: Serviço de Referência">
-              </div>
-              <div class="field-group">
-                <label for="evento-baralho">Vincular a um baralho (opcional)</label>
-                <select id="evento-baralho">
-                  <option value="">Nenhum baralho vinculado</option>
-                </select>
-              </div>
+            <div class="field-group">
+              <label for="evento-disciplina">Disciplina</label>
+              <input id="evento-disciplina" type="text" placeholder="Ex.: Serviço de Referência">
+            </div>
+            <div class="field-group">
+              <label for="evento-baralho">Vincular a um baralho (opcional)</label>
+              <select id="evento-baralho">
+                <option value="">Nenhum baralho vinculado</option>
+              </select>
             </div>
             <div class="form-actions">
               <button class="btn btn-primary" type="submit">Adicionar à agenda</button>
@@ -543,7 +528,6 @@
           </form>
         </div>
 
-        <!-- PRÓXIMOS COMPROMISSOS -->
         <div class="agenda-right-col">
           <div class="agenda-list-header">
             <h3 id="titulo-lista-eventos" class="panel-heading">Próximos compromissos</h3>
@@ -560,7 +544,11 @@
          ABA 4: ÁREA DE PESQUISA & BASES DE DADOS
          =============================================================== -->
     <section id="tela-pesquisa" class="view-section" role="tabpanel" hidden aria-labelledby="titulo-pesquisa">
-      <div class="panel-banner">
+      <div class="panel-banner ornate-box">
+        <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+        <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-br" aria-hidden="true"></span>
         <div>
           <p class="eyebrow">Recuperação da Informação &amp; Portais Científicos</p>
           <h2 id="titulo-pesquisa" class="section-title">Área de Pesquisa &amp; Bases de Dados</h2>
@@ -568,8 +556,7 @@
         </div>
       </div>
 
-      <!-- CONSTRUTOR DE EXPRESSÃO DE BUSCA -->
-      <section class="editorial-panel search-builder-panel" aria-label="Construtor de busca acadêmica">
+      <section class="editorial-panel ornate-panel search-builder-panel" aria-label="Construtor de busca acadêmica">
         <div class="field-group">
           <label for="pesquisa-query">Termos ou expressão booleana de pesquisa</label>
           <div class="search-input-row">
@@ -591,7 +578,6 @@
         </details>
       </section>
 
-      <!-- FILTRO DE CATEGORIA + GRADE DE BASES -->
       <div class="bases-toolbar">
         <div class="bases-cats" role="group" aria-label="Filtrar bases por categoria">
           <button class="btn-chip is-active" type="button" data-base-cat="">Todas</button>
@@ -605,7 +591,7 @@
         </button>
       </div>
 
-      <form id="form-nova-base" class="editorial-panel" hidden>
+      <form id="form-nova-base" class="editorial-panel ornate-panel" hidden>
         <h3 class="panel-heading">Cadastrar portal ou base da sua área</h3>
         <div class="form-row-3">
           <div class="field-group">
@@ -640,10 +626,10 @@
     </section>
 
     <!-- ===============================================================
-         TELA DE ESTUDO (QUIZ / FLASHCARD)
+         TELA DE ESTUDO (QUIZ / FLASHCARD) — CARTA COM TIRA DISCRETA, FUNDO TÊNUE, RANHURAS PRATEADAS E MOLDURA DOURADA
          =============================================================== -->
     <section id="tela-estudo" class="view-section" hidden aria-labelledby="estudo-titulo-baralho">
-      <div class="study-topbar">
+      <div class="study-topbar ornate-panel">
         <div class="study-deck-info">
           <p id="estudo-meta-disciplina" class="eyebrow"></p>
           <h2 id="estudo-titulo-baralho" class="study-title" tabindex="-1"></h2>
@@ -677,23 +663,35 @@
         <progress id="barra-progresso" class="progress-bar" value="0" max="100" aria-label="Progresso da rodada"></progress>
       </div>
 
-      <!-- CARTA ATIVA (BARALHO COLECIONÁVEL EDITORIAL) -->
+      <!-- CARTA ATIVA -->
       <div class="card-stage">
-        <article id="container-carta" class="study-card" aria-live="polite">
+        <article id="container-carta" class="study-card" data-diff="facil" aria-live="polite">
+          <!-- TIRA DISCRETA DECORATIVA NO TOPO -->
+          <div class="card-strip" aria-hidden="true"></div>
+
+          <!-- SELO DOURADO METÁLICO CENTRAL + AÇÕES RÁPIDAS -->
           <header class="card-header">
-            <div class="card-badges">
-              <span id="carta-codigo" class="badge badge-code"></span>
-              <span id="carta-dificuldade" class="badge badge-diff" data-diff="facil"></span>
-              <span id="carta-tema" class="badge badge-topic"></span>
-              <span id="carta-status-revisao" class="badge badge-review-header" hidden>Revisar antes da prova</span>
+            <div class="card-medal-row">
+              <span class="card-gold-seal">
+                <span id="carta-dificuldade" class="seal-diff" data-diff="facil">FÁCIL</span>
+                <span class="seal-sep" aria-hidden="true">·</span>
+                <span id="carta-codigo" class="seal-code"></span>
+              </span>
             </div>
-            <div class="card-header-actions">
-              <button id="btn-anotar-carta" class="btn btn-card-tts" type="button" aria-expanded="false" aria-controls="bloco-nota-carta">
-                <svg class="ic" aria-hidden="true"><use href="#ic-pen"></use></svg> Anotar
-              </button>
-              <button id="btn-ler-carta" class="btn btn-card-tts" type="button" aria-label="Ler enunciado em voz alta">
-                <svg class="ic" aria-hidden="true"><use href="#ic-volume"></use></svg> Ouvir
-              </button>
+
+            <div class="card-subbar">
+              <div class="card-badges">
+                <span id="carta-tema" class="badge badge-topic"></span>
+                <span id="carta-status-revisao" class="badge badge-review" hidden>Revisar antes da prova</span>
+              </div>
+              <div class="card-header-actions">
+                <button id="btn-anotar-carta" class="btn btn-card-action btn-sm" type="button" aria-expanded="false" aria-controls="bloco-nota-carta">
+                  <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-pen"></use></svg> Anotar
+                </button>
+                <button id="btn-ler-carta" class="btn btn-card-action btn-sm" type="button" aria-label="Ler enunciado em voz alta">
+                  <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-volume"></use></svg> Ouvir
+                </button>
+              </div>
             </div>
           </header>
 
@@ -709,20 +707,27 @@
             </div>
           </div>
 
+          <!-- CORPO DA CARTA: FUNDO SUAVE DA COR DA CARTA + RANHURAS PRATEADAS + MOLDURA TÊNUE DOURADA -->
           <div class="card-folio">
-            <div class="card-body">
+            <div class="card-body ornate-box">
+              <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+              <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+              <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+              <span class="corner-ornament corner-br" aria-hidden="true"></span>
+
+              <p class="card-prompt-kicker">Pergunta do Desafio</p>
               <h3 id="carta-enunciado" class="card-question"></h3>
 
               <!-- AJUDAS PROGRESSIVAS -->
               <div id="painel-ajudas" class="hints-bar" role="group" aria-label="Ajudas progressivas">
-                <button id="btn-ajuda-dica" class="btn btn-hint" type="button">
-                  <svg class="ic" aria-hidden="true"><use href="#ic-bulb"></use></svg> Dica conceitual
+                <button id="btn-ajuda-dica" class="btn btn-hint btn-sm" type="button">
+                  <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-bulb"></use></svg> Dica conceitual
                 </button>
-                <button id="btn-ajuda-5050" class="btn btn-hint" type="button">
-                  <svg class="ic" aria-hidden="true"><use href="#ic-scissors"></use></svg> Ajuda 50/50
+                <button id="btn-ajuda-5050" class="btn btn-hint btn-sm" type="button">
+                  <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-scissors"></use></svg> Ajuda 50/50
                 </button>
-                <button id="btn-ajuda-pista" class="btn btn-hint" type="button">
-                  <svg class="ic" aria-hidden="true"><use href="#ic-bookmark"></use></svg> Pista do artigo
+                <button id="btn-ajuda-pista" class="btn btn-hint btn-sm" type="button">
+                  <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-bookmark"></use></svg> Pista do artigo
                 </button>
               </div>
 
@@ -800,7 +805,11 @@
       </div>
 
       <!-- RESUMO DA RODADA -->
-      <section id="resumo-rodada" class="summary-card" hidden aria-labelledby="titulo-resumo">
+      <section id="resumo-rodada" class="summary-card ornate-box" hidden aria-labelledby="titulo-resumo">
+        <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+        <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-br" aria-hidden="true"></span>
         <p class="eyebrow">Fechamento da Sessão</p>
         <h3 id="titulo-resumo" class="section-title">Rodada concluída</h3>
         <p id="texto-resumo-rodada" class="editorial-body"></p>
@@ -820,10 +829,54 @@
     </section>
   </main>
 
+  <!-- MODAL DE CARTA BRANCA (CURIOSIDADES DA BIBLIOTECONOMIA & MEMORIZAÇÃO) -->
+  <div id="modal-carta-branca" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cb-titulo">
+    <div class="modal-card study-card" data-diff="branca">
+      <div class="card-strip" aria-hidden="true"></div>
+      <div class="card-header">
+        <div class="card-medal-row">
+          <span class="card-gold-seal">
+            <span id="cb-selo" class="seal-diff">CARTA BRANCA</span>
+            <span class="seal-sep" aria-hidden="true">·</span>
+            <span id="cb-codigo" class="seal-code">CB-01</span>
+          </span>
+        </div>
+      </div>
+      <div class="card-folio">
+        <div class="card-body ornate-box">
+          <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+          <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+          <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+          <span class="corner-ornament corner-br" aria-hidden="true"></span>
+
+          <div class="cb-top-row">
+            <span id="cb-categoria" class="badge badge-topic">Curiosidade</span>
+            <button id="btn-fechar-cb" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar Carta Branca">✕ Fechar</button>
+          </div>
+          <h3 id="cb-titulo" class="card-question"></h3>
+          <p id="cb-conteudo" class="editorial-body"></p>
+          <div class="cb-tip-box">
+            <p class="cb-tip-label">Dica prática &amp; Fonte</p>
+            <p id="cb-dica" class="cb-tip-text"></p>
+            <p id="cb-fonte" class="trace-loc"></p>
+          </div>
+          <div class="cb-actions">
+            <button id="btn-cb-sortear" class="btn btn-gold-metal btn-sm" type="button">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-spark"></use></svg> Sortear outra
+            </button>
+            <button id="btn-cb-anotar" class="btn btn-primary btn-sm" type="button">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-pen"></use></svg> Salvar nos Apontamentos
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast-regiao" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <footer class="app-footer">
-    <p><strong>Caderno de Estudo</strong> · Mesa Acadêmica Offline-First · Estante, Apontamentos, Agenda &amp; Pesquisa salvos localmente.</p>
+    <p><strong>Caderno de Estudo</strong> · Mesa Acadêmica Offline-First · Edição Ouro &amp; Prata.</p>
   </footer>
 
   <script type="module" src="./assets/js/app.js"></script>
