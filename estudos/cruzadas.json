@@ -1,0 +1,288 @@
+{
+  "schemaVersion": "1.0.0",
+  "atualizadoEm": "2026-12-16",
+  "cruzadas": [
+    {
+      "id": "cw-mattos-prudencio-2026",
+      "titulo": "Serviço de Referência & Inteligência Artificial",
+      "disciplina": "Serviço de Referência (Mattos & Prudencio, 2026)",
+      "nivel": "Artigo Científico · 13 termos",
+      "baralhoId": "mattos-prudencio-2026-sr-ia",
+      "descricao": "Palavras cruzadas ancoradas integralmente no artigo de Mattos e Prudencio (2026, RBBD v. 22), com conferência por seção e página.",
+      "termos": [
+        {
+          "palavra": "PRIVACIDADE",
+          "exibicao": "PRIVACIDADE",
+          "dica": "Uma das duas maiores preocupações (25%) dos bibliotecários entrevistados quanto ao uso de IA no serviço de referência.",
+          "fonte": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 4, p. 14"
+        },
+        {
+          "palavra": "REFERENCIA",
+          "exibicao": "REFERÊNCIA",
+          "dica": "Serviço de mediação informacional voltado a orientar a busca, estratégias de pesquisa e o uso eficaz dos recursos.",
+          "fonte": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 3, p. 6"
+        },
+        {
+          "palavra": "ALUCINACAO",
+          "exibicao": "ALUCINAÇÃO",
+          "dica": "Fenômeno em IA generativa que produz livros, autores ou DOIs falsos com aparência plausível (Walters e Wilder, 2023).",
+          "fonte": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 4.1, p. 16"
+        },
+        {
+          "palavra": "METADADOS",
+          "exibicao": "METADADOS",
+          "dica": "Elementos presentes em dados semiestruturados (como XML e JSON) que facilitam a categorização.",
+          "fonte": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 3.1, p. 10"
+        },
+        {
+          "palavra": "DARTMOUTH",
+          "exibicao": "DARTMOUTH",
+          "dica": "Conferência de 1956 onde John McCarthy formalizou a disciplina com o termo 'Inteligência Artificial'.",
+          "fonte": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 3.1, p. 9"
+        },
+        {
+          "palavra": "MARKETING",
+          "exibicao": "MARKETING",
+          "dica": "Atividade operacional/periférica que lidera o uso atual de IA nas bibliotecas universitárias pesquisadas (40%).",
+          "fonte": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 4, p. 14"
+        },
+        {
+          "palavra": "CHATBOT",
+          "exibicao": "CHATBOT",
+          "dica": "Ferramenta conversacional avaliada na Penn State University para perguntas frequentes e consultas acadêmicas.",
+          "fonte": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 3.2, p. 13"
+        },
+        {
+          "palavra": "TURING",
+          "exibicao": "TURING",
+          "dica": "Matemático que propôs, em 1950, o teste clássico para avaliar comportamento inteligente em máquinas.",
+          "fonte": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 3.1, p. 9"
+        },
+        {
+          "palavra": "BRAPCI",
+          "exibicao": "BRAPCI",
+          "dica": "Base nacional em Ciência da Informação consultada no recorte temporal de 1972 a 2023.",
+          "fonte": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 2, p. 4"
+        },
+        {
+          "palavra": "SCOPUS",
+          "exibicao": "SCOPUS",
+          "dica": "Base internacional (junto à Web of Science) consultada no recorte temporal de 2013 a 2023.",
+          "fonte": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 2, p. 4"
+        },
+        {
+          "palavra": "IFLA",
+          "exibicao": "IFLA",
+          "dica": "Federação internacional de bibliotecas cujo Trend Report (2024) destaca ética, políticas e inclusão digital.",
+          "fonte": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 3, p. 8"
+        },
+        {
+          "palavra": "VUCA",
+          "exibicao": "VUCA",
+          "dica": "Acrônimo de origem militar (volátil, incerto, complexo e ambíguo) que contextualiza o cenário contemporâneo.",
+          "fonte": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 1, p. 2"
+        },
+        {
+          "palavra": "VIES",
+          "exibicao": "VIÉS",
+          "dica": "Distorção algorítmica citada por 25% dos participantes como risco central à equidade informacional.",
+          "fonte": "MATTOS; PRUDENCIO (2026)",
+          "localizacao": "Seção 3.2, p. 12; Seção 4, p. 14"
+        }
+      ]
+    },
+    {
+      "id": "cw-fundamentos-biblioteconomia",
+      "titulo": "Fundamentos da Biblioteconomia & Organização do Conhecimento",
+      "disciplina": "Biblioteconomia Clássica & Contemporânea",
+      "nivel": "Fundamentos · 12 termos",
+      "baralhoId": "cartas-brancas-biblio-memoria-v1",
+      "descricao": "Dos Pinakes de Alexandria ao IFLA LRM: conceitos essenciais de catalogação, classificação e linguagens documentárias.",
+      "termos": [
+        {
+          "palavra": "RANGANATHAN",
+          "exibicao": "RANGANATHAN",
+          "dica": "Bibliotecário indiano formulador das Cinco Leis da Biblioteconomia (1931).",
+          "fonte": "RANGANATHAN (1931)",
+          "localizacao": "Curiosidade Histórica"
+        },
+        {
+          "palavra": "INDEXACAO",
+          "exibicao": "INDEXAÇÃO",
+          "dica": "Análise documental e tradução de conceitos de um documento para termos de uma linguagem documentária.",
+          "fonte": "Organização do Conhecimento",
+          "localizacao": "Representação Temática"
+        },
+        {
+          "palavra": "CATALOGO",
+          "exibicao": "CATÁLOGO",
+          "dica": "Instrumento que registra, descreve e permite localizar os documentos pertencentes a um acervo.",
+          "fonte": "IFLA LRM (2017)",
+          "localizacao": "Representação Descritiva"
+        },
+        {
+          "palavra": "TESAURO",
+          "exibicao": "TESAURO",
+          "dica": "Vocabulário controlado estruturado por relações de equivalência (USE/UP), hierarquia (TG/TE) e associação (TR).",
+          "fonte": "ISO 25964",
+          "localizacao": "Linguagens Documentárias"
+        },
+        {
+          "palavra": "PINAKES",
+          "exibicao": "PINAKES",
+          "dica": "Monumental catálogo sistemático elaborado por Calímaco na Biblioteca de Alexandria (séc. III a.C.).",
+          "fonte": "História da Biblioteconomia",
+          "localizacao": "Antiguidade"
+        },
+        {
+          "palavra": "LOMBADA",
+          "exibicao": "LOMBADA",
+          "dica": "Parte do livro voltada para fora na estante onde se aplica a etiqueta com o número de chamada.",
+          "fonte": "Processamento Técnico",
+          "localizacao": "Preparação Física"
+        },
+        {
+          "palavra": "ACERVO",
+          "exibicao": "ACERVO",
+          "dica": "Conjunto organizado de documentos físicos e digitais mantido e preservado por uma biblioteca.",
+          "fonte": "Desenvolvimento de Coleções",
+          "localizacao": "Conceito Base"
+        },
+        {
+          "palavra": "DEWEY",
+          "exibicao": "DEWEY",
+          "dica": "Autor da Classificação Decimal (1876) que revolucionou a ordenação com a localização relativa por assunto.",
+          "fonte": "DEWEY (1876)",
+          "localizacao": "Classificação Decimal"
+        },
+        {
+          "palavra": "OTLET",
+          "exibicao": "OTLET",
+          "dica": "Documentalista belga cocriador do Mundaneum e da CDU, autor do Traité de Documentation (1934).",
+          "fonte": "OTLET (1934)",
+          "localizacao": "Documentação"
+        },
+        {
+          "palavra": "MARC",
+          "exibicao": "MARC",
+          "dica": "Padrão internacional de registro bibliográfico legível por máquina surgido na década de 1960.",
+          "fonte": "Library of Congress",
+          "localizacao": "Catalogação Automatizada"
+        },
+        {
+          "palavra": "ISBN",
+          "exibicao": "ISBN",
+          "dica": "Identificador internacional de livros em 13 dígitos cujo último algarismo funciona como verificador matemático.",
+          "fonte": "ISO 2108",
+          "localizacao": "Controle Bibliográfico"
+        },
+        {
+          "palavra": "OBRA",
+          "exibicao": "OBRA",
+          "dica": "Primeiro nível da cadeia conceitual OEMI (Obra, Expressão, Manifestação, Item) no IFLA LRM.",
+          "fonte": "IFLA LRM (2017)",
+          "localizacao": "Modelagem Bibliográfica"
+        }
+      ]
+    },
+    {
+      "id": "cw-ciencia-memorizacao",
+      "titulo": "Ciência da Memorização & Estudo Ativo",
+      "disciplina": "Estratégias Cognitivas para Provas",
+      "nivel": "Estudo Ativo · 11 termos",
+      "baralhoId": "cartas-brancas-biblio-memoria-v1",
+      "descricao": "Revise os princípios científicos que sustentam o Caderno de Estudo: recordação ativa, espaçamento, foco e consolidação.",
+      "termos": [
+        {
+          "palavra": "FICHAMENTO",
+          "exibicao": "FICHAMENTO",
+          "dica": "Registro estruturado de citações literais, referências e comentários críticos na pesquisa universitária.",
+          "fonte": "Metodologia Científica",
+          "localizacao": "Aba Apontamentos"
+        },
+        {
+          "palavra": "HIPOCAMPO",
+          "exibicao": "HIPOCAMPO",
+          "dica": "Estrutura cerebral essencial à memória espacial e à consolidação inicial das lembranças declarativas.",
+          "fonte": "Neurociência da Memória",
+          "localizacao": "Palácio da Memória"
+        },
+        {
+          "palavra": "ESPACADA",
+          "exibicao": "ESPAÇADA",
+          "dica": "Repetição distribuída em intervalos crescentes que combate a curva do esquecimento de Ebbinghaus.",
+          "fonte": "EBBINGHAUS / DUNLOSKY et al.",
+          "localizacao": "Repetição Espaçada"
+        },
+        {
+          "palavra": "POMODORO",
+          "exibicao": "POMODORO",
+          "dica": "Técnica de foco em blocos cronometrados (25 ou 50 min) alternados com pausas breves sem celular.",
+          "fonte": "CIRILLO",
+          "localizacao": "Cronômetro do Caderno"
+        },
+        {
+          "palavra": "RECORDA",
+          "exibicao": "RECORDA",
+          "dica": "Ação central do Active Recall: buscar a resposta na memória antes de consultar o gabarito.",
+          "fonte": "ROEDIGER; KARPICKE (2006)",
+          "localizacao": "Efeito de Testagem"
+        },
+        {
+          "palavra": "FEYNMAN",
+          "exibicao": "FEYNMAN",
+          "dica": "Técnica que propõe explicar o assunto com palavras simples para identificar lacunas reais de domínio.",
+          "fonte": "Autoexplicação",
+          "localizacao": "Aprendizagem Ativa"
+        },
+        {
+          "palavra": "PALACIO",
+          "exibicao": "PALÁCIO",
+          "dica": "Metáfora espacial do Método de Loci: associar conceitos a cômodos ou percursos bem conhecidos.",
+          "fonte": "Mnemônica Clássica",
+          "localizacao": "Método de Loci"
+        },
+        {
+          "palavra": "REVISAO",
+          "exibicao": "REVISÃO",
+          "dica": "Etapa final do SQ3R e fila automática do app para cartas erradas ou respondidas com ajuda.",
+          "fonte": "ROBINSON (1946)",
+          "localizacao": "Fila antes da prova"
+        },
+        {
+          "palavra": "MEMORIA",
+          "exibicao": "MEMÓRIA",
+          "dica": "Capacidade cognitiva reforçada pelo esforço ativo de evocação e estabilizada durante o sono.",
+          "fonte": "Psicologia Cognitiva",
+          "localizacao": "Consolidação"
+        },
+        {
+          "palavra": "RESUMO",
+          "exibicao": "RESUMO",
+          "dica": "Síntese autoral e concisa das ideias principais de um artigo sem cópia mecânica.",
+          "fonte": "Leitura Acadêmica",
+          "localizacao": "Aba Apontamentos"
+        },
+        {
+          "palavra": "SONO",
+          "exibicao": "SONO",
+          "dica": "Processo biológico indispensável na véspera da prova para consolidar memórias de longo prazo.",
+          "fonte": "DIEKELMANN; BORN (2010)",
+          "localizacao": "Véspera da Prova"
+        }
+      ]
+    }
+  ]
+}

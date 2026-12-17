@@ -1,12 +1,12 @@
-# Checklist de Testes Manuais — Caderno de Estudo (v3.0.0 — Edição Ouro & Prata)
+# Checklist de Testes Manuais — Caderno de Estudo (v4.0.0 — Edição Futurista Metálica)
 
 > **Nota Técnica:** Validar em navegador real (desktop e mobile), leitor de tela e Lighthouse após publicar em HTTPS (GitHub Pages).
 
-- [ ] **Layout Branco Gelo + Ranhuras Prateadas + Molduras Tênues Douradas:** confirme no topo, no banner da Estante (com a estante de livros realista) e nas abas Apontamentos, Agenda e Pesquisa que as faixas sólidas deram lugar às molduras douradas com cantoneiras sobre fundo branco gelo texturizado.
-- [ ] **4 Cores de Cartas com Tira Discreta:**
-  - **Fácil (Esmeralda):** abra `SRIA-01` → tira superior esmeralda/ouro + fundo esmeralda suave com ranhuras prateadas + cantoneiras douradas.
-  - **Média (Safira):** avance até `SRIA-07` → tira superior azul-safira/ouro + fundo safira suave com ranhuras prateadas.
-  - **Difícil (Rubi):** avance até `SRIA-13` → tira superior rubi/ouro + fundo rubi suave com ranhuras prateadas.
-  - **Carta Branca (Branco Gelo):** clique em **✦ Carta Branca** na Estante (ou abra o baralho *Cartas Brancas*) → tira pérola/água-marinha + fundo branco gelo prateado + botão **Salvar nos Apontamentos**.
-- [ ] **3 Estilos + Modo Noturno:** alterne entre **Petróleo**, **Clássico** e **Acervo** e teste o modo **Noturno**.
-- [ ] **Integridade funcional (P0/P1):** teste trava de clique duplo, 50/50 + `F5`, ciclo `emRevisao`, Apontamentos (campos sem corte de texto), Agenda (`.ics`), Pesquisa & Bases, Pomodoro, Backup portátil e modo Offline (`sw.js` v4).
+- [ ] **Coerência de fundo nas 3 paletas em TODAS as abas:** alterne entre **Petróleo**, **Clássico** e **Acervo** e navegue pelas 5 abas (`Estante`, `Cruzadas`, `Apontamentos`, `Agenda`, `Pesquisa & Bases`) e pela tela de `Estudo`; confirme que o fundo suave acompanha integralmente a paleta escolhida em todos os modos (Claro e Noturno).
+- [ ] **Acabamento metálico futurista:** verifique a visibilidade equilibrada das ranhuras de **terracota metálica**, **grafite preto metálico** e **prateado metálico**, as cantoneiras chanfradas (`cantoneira-futurista.svg`), a estante futurista na capa e os **ícones dourados metálicos** bem destacados.
+- [ ] **Palavras Cruzadas (curadas + gerador de baralhos):**
+  - Abra a aba **Cruzadas** e jogue a grade de **Serviço de Referência & IA (Mattos & Prudencio, 2026)**; teste digitar letras com/sem acento, alternar direção com `Espaço` ou segundo clique, navegar com setas, **Verificar grade**, **Revelar letra**, **Revelar palavra** e **Fichar termo**.
+  - Recarregue a página (`F5`) e confirme que as letras digitadas persistiram no `localStorage`.
+  - Selecione qualquer baralho no seletor **Ou gerar automaticamente de um baralho**, clique em **Gerar grade** e confirme a montagem de uma grade 2D válida.
+- [ ] **Moldura futurista das cartas + Vide Verso:** abra `SRIA-01` (Fácil), `SRIA-07` (Média), `SRIA-13` (Difícil) e uma **Carta Branca**; confirme o selo hexagonal chanfrado, a tira futurista de 84px, o fundo suave da paleta da carta e o bloco **Vide Verso** com **Copiar trecho** e **Fichar nos Apontamentos**.
+- [ ] **Integridade técnica (P0/P1) e Offline (`sw.js` v6):** teste trava de clique duplo, 50/50 + `F5`, Backup portátil (incluindo estado das Cruzadas) e modo Offline no DevTools.

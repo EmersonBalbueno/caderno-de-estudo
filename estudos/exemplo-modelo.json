@@ -10,7 +10,10 @@
       "referencia": "EXEMPLO, Autor. Texto-base demonstrativo do formato de baralho. 2026.",
       "observacao": "Baralho de validação técnica do aplicativo; substitua pelos baralhos das suas disciplinas."
     },
-    "tags": ["modelo", "teste-pwa"],
+    "tags": [
+      "modelo",
+      "teste-pwa"
+    ],
     "atualizadoEm": "2026-12-16"
   },
   "cartas": [
@@ -29,7 +32,10 @@
           "D": "O modo Flashcard é ativado automaticamente."
         },
         "gabarito": "B",
-        "eliminarNo5050": ["A", "C"]
+        "eliminarNo5050": [
+          "A",
+          "C"
+        ]
       },
       "ajudas": {
         "dicaConceitual": "Pense na proteção contra recarregamento da página após usar uma pista.",
@@ -44,7 +50,9 @@
         },
         "fonteArtigo": {
           "referencia": "EXEMPLO (2026)",
-          "localizacao": "Seção 1, p. 1"
+          "localizacao": "Seção 1, p. 1",
+          "trechoOriginal": "Acionar qualquer ajuda (Dica, 50/50 ou Pista) marca imediatamente emRevisao = true e persiste no localStorage antes mesmo de o estudante enviar a resposta.",
+          "tipoTrecho": "literal"
         },
         "fontesComplementares": [
           {
@@ -79,7 +87,9 @@
         "justificativaCorreta": "No contrato 1.0.0, 'verso.errosDasDemais' é opcional: quando ausente ou vazio, o bloco correspondente permanece oculto sem comprometer a validação ou a exibição do verso.",
         "fonteArtigo": {
           "referencia": "EXEMPLO (2026)",
-          "localizacao": null
+          "localizacao": null,
+          "trechoOriginal": "No contrato JSON 1.0.0, o campo verso.errosDasDemais é opcional: quando ausente, a interface oculta o bloco sem impedir a validação do baralho.",
+          "tipoTrecho": "sintese_fiel"
         },
         "fontesComplementares": []
       },
@@ -100,7 +110,10 @@
           "D": "Alternar a ordem das cartas para embaralhada."
         },
         "gabarito": "C",
-        "eliminarNo5050": ["B", "D"]
+        "eliminarNo5050": [
+          "B",
+          "D"
+        ]
       },
       "ajudas": {
         "dicaConceitual": "A condição exige domínio autônomo na tentativa da rodada atual.",
@@ -115,7 +128,9 @@
         },
         "fonteArtigo": {
           "referencia": "EXEMPLO (2026)",
-          "localizacao": "Seção 2, p. 4"
+          "localizacao": "Seção 2, p. 4",
+          "trechoOriginal": "Uma carta só sai da fila Revisar antes da prova (emRevisao = false) quando acertada na primeira resposta da rodada atual sem uso de ajudas.",
+          "tipoTrecho": "literal"
         },
         "fontesComplementares": []
       },

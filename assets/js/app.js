@@ -12,6 +12,7 @@ import {
 import { StudyEngine } from "./study-engine.js";
 import { A11yAudioManager } from "./a11y-tts.js";
 import { AcademicWorkspace } from "./workspace.js";
+import { CrosswordModule } from "./crossword-engine.js";
 
 const DIFF_LABELS = {
   facil: "FÁCIL",
@@ -21,9 +22,9 @@ const DIFF_LABELS = {
 };
 
 const SKIN_NAMES = {
-  editorial: "Petróleo, Prata & Ouro",
-  universitario: "Rubi Clássico, Prata & Ouro",
-  acervo: "Esmeralda Acervo, Prata & Ouro"
+  editorial: "Petróleo Metálico · Grafite, Terracota & Ouro",
+  universitario: "Clássico Metálico · Grafite, Terracota & Ouro",
+  acervo: "Acervo Metálico · Grafite, Terracota & Ouro"
 };
 
 const dom = {
@@ -39,6 +40,8 @@ const dom = {
   tabButtons: [...document.querySelectorAll("[data-tab]")],
 
   telaBiblioteca: document.getElementById("tela-biblioteca"),
+  telaCruzadas: document.getElementById("tela-cruzadas"),
+  btnIrCruzadas: document.getElementById("btn-ir-cruzadas"),
   telaAnotacoes: document.getElementById("tela-anotacoes"),
   telaAgenda: document.getElementById("tela-agenda"),
   telaPesquisa: document.getElementById("tela-pesquisa"),
@@ -106,6 +109,12 @@ const dom = {
   versoJustificativa: document.getElementById("verso-justificativa"),
   blocoErrosDemais: document.getElementById("bloco-erros-demais"),
   listaErrosDemais: document.getElementById("lista-erros-demais"),
+  blocoVideVerso: document.getElementById("bloco-vide-verso"),
+  versoTipoTrecho: document.getElementById("verso-tipo-trecho"),
+  versoTrechoOriginal: document.getElementById("verso-trecho-original"),
+  versoVideMeta: document.getElementById("verso-vide-meta"),
+  btnCopiarVideVerso: document.getElementById("btn-copiar-vide-verso"),
+  btnFicharVideVerso: document.getElementById("btn-fichar-vide-verso"),
   versoFonteArtigo: document.getElementById("verso-fonte-artigo"),
   versoFonteLocalizacao: document.getElementById("verso-fonte-localizacao"),
   versoFontesComplementares: document.getElementById("verso-fontes-complementares"),
@@ -241,8 +250,36 @@ const workspace = new AcademicWorkspace({
     prefs = getPrefs();
     a11y.atualizarPrefs(prefs);
     atualizarBotoesHeader();
+    crossword.recarregarDoStorage();
     carregarCatalogo();
+crossword.inicializar();
   }
+});
+
+
+async function carregarBaralhoCompletoPorId(baralhoId) {
+  const item = state.catalogo.find((c) => c.id === baralhoId);
+  if (!item) return null;
+  if (item.origem === "local") {
+    return getImportedDecksMap()[item.id] || null;
+  }
+  if (item.arquivo) {
+    try {
+      const resp = await fetch(item.arquivo);
+      if (resp.ok) return await resp.json();
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
+const crossword = new CrosswordModule({
+  mostrarToast,
+  a11y,
+  getCatalogo: () => state.catalogo,
+  carregarBaralhoCompleto: carregarBaralhoCompletoPorId,
+  onFicharTermo: (payload) => workspace.adicionarNotaRapidaDaCarta(payload)
 });
 
 function selecionarAba(nomeAba) {
@@ -257,6 +294,7 @@ function selecionarAba(nomeAba) {
   dom.barraMesa.hidden = false;
 
   dom.telaBiblioteca.hidden = nomeAba !== "estante";
+  dom.telaCruzadas.hidden = nomeAba !== "cruzadas";
   dom.telaAnotacoes.hidden = nomeAba !== "anotacoes";
   dom.telaAgenda.hidden = nomeAba !== "agenda";
   dom.telaPesquisa.hidden = nomeAba !== "pesquisa";
@@ -267,6 +305,8 @@ function selecionarAba(nomeAba) {
 
   if (nomeAba === "estante") {
     renderBiblioteca();
+  } else if (nomeAba === "cruzadas") {
+    crossword.atualizarListaBaralhos();
   } else if (nomeAba === "agenda") {
     workspace.renderCalendario();
     workspace.renderAgenda();
@@ -340,6 +380,7 @@ async function carregarCatalogo() {
   state.catalogo = itens;
   popularOpcoesFiltros();
   workspace.atualizarCatalogoVinculado();
+  crossword.atualizarListaBaralhos();
   renderBiblioteca();
 }
 
@@ -471,6 +512,7 @@ function renderBiblioteca() {
         removeImportedDeck(item.id);
         mostrarToast("Baralho importado removido do aparelho.");
         carregarCatalogo();
+crossword.inicializar();
       });
       acoes.push(btnRemover);
     }
@@ -530,6 +572,7 @@ async function abrirBaralho(item, modo, somenteRevisao) {
   state.somenteRevisao = Boolean(somenteRevisao);
 
   dom.telaBiblioteca.hidden = true;
+  dom.telaCruzadas.hidden = true;
   dom.telaAnotacoes.hidden = true;
   dom.telaAgenda.hidden = true;
   dom.telaPesquisa.hidden = true;
@@ -660,6 +703,46 @@ function vincularListenersSessao() {
   dom.btnFcRevisar.addEventListener("click", () => {
     if (engine.avaliarFlashcard(false)) {
       a11y.tocarFeedback("wrong");
+    }
+  }, { signal });
+
+  dom.btnCopiarVideVerso.addEventListener("click", async () => {
+    const snap = engine.getSnapshot();
+    if (!snap.cartaAtual) return;
+    const vv = extrairVideVerso(snap.cartaAtual);
+    if (!vv.disponivel) return;
+    const ref = snap.cartaAtual.verso?.fonteArtigo?.referencia || "";
+    const loc = snap.cartaAtual.verso?.fonteArtigo?.localizacao || "";
+    const fonteFmt = [ref, loc].filter(Boolean).join(", ");
+    const textoCopia = vv.tipo === "literal"
+      ? `"${vv.trecho}" (${fonteFmt})`
+      : `${vv.trecho} (${fonteFmt})`;
+    try {
+      await navigator.clipboard.writeText(textoCopia);
+      mostrarToast("Trecho do Vide Verso copiado!");
+    } catch {
+      mostrarToast("Não foi possível copiar automaticamente neste navegador.");
+    }
+  }, { signal });
+
+  dom.btnFicharVideVerso.addEventListener("click", () => {
+    const snap = engine.getSnapshot();
+    if (!snap.cartaAtual || !snap.baralho) return;
+    const vv = extrairVideVerso(snap.cartaAtual);
+    if (!vv.disponivel) return;
+    const ok = workspace.adicionarNotaRapidaDaCarta({
+      disciplina: snap.baralho.disciplina,
+      codigo: snap.cartaAtual.codigo,
+      tema: snap.cartaAtual.tema,
+      referencia: snap.cartaAtual.verso?.fonteArtigo?.referencia || "",
+      localizacao: snap.cartaAtual.verso?.fonteArtigo?.localizacao || "",
+      citacao: vv.tipo === "literal" ? vv.trecho : "",
+      texto: vv.tipo === "literal"
+        ? snap.cartaAtual.verso?.justificativaCorreta || ""
+        : vv.trecho
+    });
+    if (ok) {
+      mostrarToast("Trecho do Vide Verso salvo como fichamento em Apontamentos!");
     }
   }, { signal });
 
@@ -907,6 +990,32 @@ function renderAlternativasQuiz(snap) {
   }
 }
 
+
+function extrairVideVerso(carta) {
+  const fa = carta?.verso?.fonteArtigo || {};
+  const alias = carta?.verso?.videVerso;
+  let trecho = "";
+  let tipo = fa.tipoTrecho || "";
+
+  if (typeof fa.trechoOriginal === "string" && fa.trechoOriginal.trim()) {
+    trecho = fa.trechoOriginal.trim();
+  } else if (typeof alias === "string" && alias.trim()) {
+    trecho = alias.trim();
+  } else if (alias && typeof alias === "object" && typeof alias.trechoOriginal === "string" && alias.trechoOriginal.trim()) {
+    trecho = alias.trechoOriginal.trim();
+    if (!tipo && typeof alias.tipoTrecho === "string") tipo = alias.tipoTrecho;
+  }
+
+  if (!trecho) {
+    return { disponivel: false, trecho: "", tipo: "ausente" };
+  }
+  return {
+    disponivel: true,
+    trecho,
+    tipo: tipo === "sintese_fiel" ? "sintese_fiel" : "literal"
+  };
+}
+
 function renderVerso(snap) {
   const c = snap.cartaAtual;
   const r = snap.rodadaCarta;
@@ -951,6 +1060,37 @@ function renderVerso(snap) {
   } else {
     dom.blocoErrosDemais.hidden = true;
     dom.listaErrosDemais.replaceChildren();
+  }
+
+  const vv = extrairVideVerso(c);
+  const refTexto = c.verso.fonteArtigo.referencia || "";
+  const locTexto = c.verso.fonteArtigo.localizacao || "Localização não informada no texto-base";
+
+  dom.versoTipoTrecho.className = "badge vide-verso-badge";
+  if (vv.disponivel && vv.tipo === "literal") {
+    dom.versoTipoTrecho.classList.add("is-literal");
+    dom.versoTipoTrecho.textContent = "Transcrição literal";
+    dom.versoTrechoOriginal.classList.remove("is-empty");
+    dom.versoTrechoOriginal.textContent = `“${vv.trecho}”`;
+    dom.versoVideMeta.textContent = `Conferência direta: ${refTexto} · ${locTexto}`;
+    dom.btnCopiarVideVerso.hidden = false;
+    dom.btnFicharVideVerso.hidden = false;
+  } else if (vv.disponivel && vv.tipo === "sintese_fiel") {
+    dom.versoTipoTrecho.classList.add("is-sintese");
+    dom.versoTipoTrecho.textContent = "Síntese referencial";
+    dom.versoTrechoOriginal.classList.remove("is-empty");
+    dom.versoTrechoOriginal.textContent = vv.trecho;
+    dom.versoVideMeta.textContent = `Base referencial (não é transcrição literal de PDF): ${refTexto} · ${locTexto}`;
+    dom.btnCopiarVideVerso.hidden = false;
+    dom.btnFicharVideVerso.hidden = false;
+  } else {
+    dom.versoTipoTrecho.classList.add("is-ausente");
+    dom.versoTipoTrecho.textContent = "Trecho não incluído";
+    dom.versoTrechoOriginal.classList.add("is-empty");
+    dom.versoTrechoOriginal.textContent = "Este baralho não incluiu o trecho do documento-base no Vide Verso. Confira pela seção e página indicadas abaixo ou regenere usando o Prompt Mestre v3.1.";
+    dom.versoVideMeta.textContent = `${refTexto} · ${locTexto}`;
+    dom.btnCopiarVideVerso.hidden = true;
+    dom.btnFicharVideVerso.hidden = true;
   }
 
   dom.versoFonteArtigo.textContent = c.verso.fonteArtigo.referencia;
@@ -1146,6 +1286,7 @@ function inicializarEventosGlobais() {
       saveImportedDeck(parsed);
       mostrarToast(`Baralho "${parsed.baralho.titulo}" importado com sucesso.`);
       await carregarCatalogo();
+crossword.inicializar();
     } catch {
       mostrarToast("Arquivo inválido. Verifique a sintaxe do JSON.");
     }
@@ -1166,6 +1307,7 @@ function inicializarEventosGlobais() {
   });
 
 
+  dom.btnIrCruzadas.addEventListener("click", () => selecionarAba("cruzadas"));
   dom.btnSortearCartaBranca.addEventListener("click", abrirCartaBrancaAleatoria);
   dom.btnCbSortear.addEventListener("click", abrirCartaBrancaAleatoria);
   dom.btnFecharCb.addEventListener("click", fecharCartaBranca);
@@ -1211,3 +1353,4 @@ atualizarStatusRede();
 inicializarEventosGlobais();
 registrarServiceWorker();
 carregarCatalogo();
+crossword.inicializar();

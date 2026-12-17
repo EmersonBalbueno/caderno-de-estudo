@@ -2,9 +2,9 @@ const FONT_SCALES = ["sm", "md", "lg", "xl"];
 const SKINS = ["editorial", "universitario", "acervo"];
 
 const THEME_COLORS = {
-  editorial: { light: "#EBF1F6", dark: "#0F151E" },
-  universitario: { light: "#F2EFF3", dark: "#0F151E" },
-  acervo: { light: "#ECF3F1", dark: "#0F151E" }
+  editorial: { light: "#DCE9F0", dark: "#0A141D" },
+  universitario: { light: "#F0E2E7", dark: "#180C11" },
+  acervo: { light: "#DCECE5", dark: "#091712" }
 };
 
 export class A11yAudioManager {

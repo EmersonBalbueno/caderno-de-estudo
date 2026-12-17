@@ -314,19 +314,20 @@ export class AcademicWorkspace {
     return futuros[0] || null;
   }
 
-  adicionarNotaRapidaDaCarta({ disciplina, codigo, tema, referencia, localizacao, texto }) {
+  adicionarNotaRapidaDaCarta({ disciplina, codigo, tema, referencia, localizacao, texto, citacao = "" }) {
     const limpa = String(texto || "").trim();
-    if (!limpa) return false;
+    const citLimpa = String(citacao || "").trim();
+    if (!limpa && !citLimpa) return false;
     const nova = {
       id: `nota-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       tipo: "fichamento",
       disciplina: disciplina || "Estudo",
       titulo: `${codigo} — ${tema}`,
-      citacao: "",
+      citacao: citLimpa,
       referencia: referencia || "",
       pagina: localizacao || "",
-      conteudo: limpa,
-      tags: [codigo, "carta"],
+      conteudo: limpa || "Trecho arquivado via Vide Verso para conferência e estudo.",
+      tags: [codigo, citLimpa ? "vide-verso" : "carta"],
       criadaEm: new Date().toISOString()
     };
     this._notas.unshift(nova);

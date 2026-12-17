@@ -53,7 +53,9 @@
         },
         "fonteArtigo": {
           "referencia": "RANGANATHAN, S. R. The Five Laws of Library Science (1931)",
-          "localizacao": "Curiosidade Histórica · Mnemônica: L-L-L-T-C"
+          "localizacao": "Curiosidade Histórica · Mnemônica: L-L-L-T-C",
+          "trechoOriginal": "1) Os livros são para uso; 2) A cada leitor seu livro; 3) A cada livro seu leitor; 4) Poupe o tempo do leitor; 5) A biblioteca é um organismo em crescimento.",
+          "tipoTrecho": "sintese_fiel"
         },
         "fontesComplementares": []
       },
@@ -92,7 +94,9 @@
         },
         "fonteArtigo": {
           "referencia": "História da Biblioteconomia — Calímaco de Cirene (séc. III a.C.)",
-          "localizacao": "Curiosidade Histórica · Origens da Catalogação"
+          "localizacao": "Curiosidade Histórica · Origens da Catalogação",
+          "trechoOriginal": "Os Pinakes (Tábuas dos que se destacaram em todos os ramos do saber e de seus escritos), que organizavam autores por gêneros, traziam notas biográficas e registravam as primeiras linhas e extensão dos rolos.",
+          "tipoTrecho": "sintese_fiel"
         },
         "fontesComplementares": []
       },
@@ -131,7 +135,9 @@
         },
         "fonteArtigo": {
           "referencia": "DEWEY, Melvil. A Classification and Subject Index... (1876)",
-          "localizacao": "Curiosidade Histórica · Sistemas de Classificação"
+          "localizacao": "Curiosidade Histórica · Sistemas de Classificação",
+          "trechoOriginal": "A localização relativa por assunto (em vez de localização fixa por prateleira), estruturando o conhecimento em 10 grandes classes decimais de 000 a 999.",
+          "tipoTrecho": "sintese_fiel"
         },
         "fontesComplementares": []
       },
@@ -170,7 +176,9 @@
         },
         "fonteArtigo": {
           "referencia": "OTLET, Paul. Traité de Documentation (1934)",
-          "localizacao": "Curiosidade Histórica · Origens da Ciência da Informação"
+          "localizacao": "Curiosidade Histórica · Origens da Ciência da Informação",
+          "trechoOriginal": "Porque idealizou uma rede mundial cooperativa de fichas padronizadas (12,5 × 7,5 cm) conectando documentos de todo o mundo — antecipando conceitualmente a ideia de hipertexto, busca remota e organização global do conhecimento.",
+          "tipoTrecho": "sintese_fiel"
         },
         "fontesComplementares": []
       },
@@ -209,7 +217,9 @@
         },
         "fonteArtigo": {
           "referencia": "História das Bibliotecas Brasileiras — Decreto de 29 out. 1810",
-          "localizacao": "Curiosidade Histórica · Dia Nacional do Livro"
+          "localizacao": "Curiosidade Histórica · Dia Nacional do Livro",
+          "trechoOriginal": "A transferência da Real Biblioteca de Portugal para o Rio de Janeiro em 1808, trazida pela Família Real Portuguesa, com cerca de 60 mil peças entre livros, manuscritos, mapas e gravuras.",
+          "tipoTrecho": "sintese_fiel"
         },
         "fontesComplementares": []
       },
@@ -248,7 +258,9 @@
         },
         "fonteArtigo": {
           "referencia": "ISO 2108 — International Standard Book Number (ISBN)",
-          "localizacao": "Curiosidade Técnica · Controle Bibliográfico"
+          "localizacao": "Curiosidade Técnica · Controle Bibliográfico",
+          "trechoOriginal": "É o dígito verificador, calculado matematicamente a partir dos 12 dígitos anteriores para detectar erros de digitação ou transcrição do número.",
+          "tipoTrecho": "sintese_fiel"
         },
         "fontesComplementares": []
       },
@@ -287,7 +299,9 @@
         },
         "fonteArtigo": {
           "referencia": "ISO 25964 — Thesauri and Interoperability with Other Vocabularies",
-          "localizacao": "Curiosidade Técnica · Indexação e Vocabulário Controlado"
+          "localizacao": "Curiosidade Técnica · Indexação e Vocabulário Controlado",
+          "trechoOriginal": "Relação de equivalência (USE / UP), relação hierárquica (TG / TE) e relação associativa (TR).",
+          "tipoTrecho": "sintese_fiel"
         },
         "fontesComplementares": []
       },
@@ -326,7 +340,9 @@
         },
         "fonteArtigo": {
           "referencia": "IFLA Library Reference Model (IFLA LRM, 2017)",
-          "localizacao": "Curiosidade Técnica · Modelagem Bibliográfica"
+          "localizacao": "Curiosidade Técnica · Modelagem Bibliográfica",
+          "trechoOriginal": "Oferecer um modelo entidade-relacionamento unificado centrado nas tarefas do usuário (Encontrar, Identificar, Selecionar, Obter e Explorar), distinguindo níveis como Obra, Expressão, Manifestação e Item (OEMI).",
+          "tipoTrecho": "sintese_fiel"
         },
         "fontesComplementares": []
       },
@@ -365,7 +381,9 @@
         },
         "fonteArtigo": {
           "referencia": "ROEDIGER; KARPICKE (2006) — Test-Enhanced Learning",
-          "localizacao": "Técnica de Memorização · Aplique no Modo Flashcard"
+          "localizacao": "Técnica de Memorização · Aplique no Modo Flashcard",
+          "trechoOriginal": "Esforçar-se para recuperar a resposta da memória antes de olhar o gabarito fortalece as trilhas neurais de acesso e revela rapidamente o que ainda não foi realmente aprendido.",
+          "tipoTrecho": "sintese_fiel"
         },
         "fontesComplementares": []
       },
@@ -404,7 +422,9 @@
         },
         "fonteArtigo": {
           "referencia": "EBBINGHAUS (1885) / Revisões sobre Spaced Practice (Dunlosky et al., 2013)",
-          "localizacao": "Técnica de Memorização · Combine Agenda + Fila de Revisão"
+          "localizacao": "Técnica de Memorização · Combine Agenda + Fila de Revisão",
+          "trechoOriginal": "Revisar o conteúdo em intervalos crescentes (ex.: 1 dia, 3 dias, 7 dias) justamente quando o esquecimento começa a agir consolida a memória de longo prazo com menos horas totais de estudo.",
+          "tipoTrecho": "sintese_fiel"
         },
         "fontesComplementares": []
       },
@@ -443,7 +463,9 @@
         },
         "fonteArtigo": {
           "referencia": "Técnica de Feynman / Princípio da Autoexplicação (Chi et al.)",
-          "localizacao": "Técnica de Estudo · Use a aba Apontamentos para explicar com suas palavras"
+          "localizacao": "Técnica de Estudo · Use a aba Apontamentos para explicar com suas palavras",
+          "trechoOriginal": "Consiste em tentar explicar o conceito com suas próprias palavras, de forma simples e clara (como se ensinasse a alguém de fora da área), identificar onde travou, voltar à fonte para corrigir e simplificar novamente.",
+          "tipoTrecho": "sintese_fiel"
         },
         "fontesComplementares": []
       },
@@ -482,7 +504,9 @@
         },
         "fonteArtigo": {
           "referencia": "Mnemônica Espacial — Método de Loci (Palácio da Memória)",
-          "localizacao": "Técnica de Memorização · Ideal para sequências, leis e classes"
+          "localizacao": "Técnica de Memorização · Ideal para sequências, leis e classes",
+          "trechoOriginal": "Associa cada item, norma ou etapa de um processo a pontos visuais específicos de um trajeto ou ambiente que você conhece perfeitamente (como sua casa ou a biblioteca da universidade).",
+          "tipoTrecho": "sintese_fiel"
         },
         "fontesComplementares": []
       },
@@ -521,7 +545,9 @@
         },
         "fonteArtigo": {
           "referencia": "DUNLOSKY et al. (2013) — Improving Students' Learning With Effective Learning Techniques",
-          "localizacao": "Técnica de Estudo · Use 'Ordem: Embaralhada' na 2ª rodada"
+          "localizacao": "Técnica de Estudo · Use 'Ordem: Embaralhada' na 2ª rodada",
+          "trechoOriginal": "Misturar questões de temas e dificuldades diferentes força o cérebro a identificar qual conceito ou regra aplicar em cada situação, treinando a discriminação exatamente como acontece na prova real.",
+          "tipoTrecho": "sintese_fiel"
         },
         "fontesComplementares": []
       },
@@ -560,7 +586,9 @@
         },
         "fonteArtigo": {
           "referencia": "ROBINSON, Francis P. Effective Study (1946)",
-          "localizacao": "Técnica de Leitura · Ideal antes de transformar artigos em baralhos"
+          "localizacao": "Técnica de Leitura · Ideal antes de transformar artigos em baralhos",
+          "trechoOriginal": "Survey (Inspecionar títulos/resumo), Question (Formular perguntas), Read (Ler buscando respostas), Recite (Recitar/anotar sem olhar) e Review (Revisar o conjunto).",
+          "tipoTrecho": "sintese_fiel"
         },
         "fontesComplementares": []
       },
@@ -599,7 +627,9 @@
         },
         "fonteArtigo": {
           "referencia": "CIRILLO, Francesco (Técnica Pomodoro) / OAKLEY (Modo Focado e Difuso)",
-          "localizacao": "Técnica de Foco · Use o cronômetro 25:00 no topo do Caderno"
+          "localizacao": "Técnica de Foco · Use o cronômetro 25:00 no topo do Caderno",
+          "trechoOriginal": "Porque preserva a atenção sustentada durante o bloco focado e ativa o 'modo difuso' nas pausas, permitindo ao cérebro integrar ideias e evitar exaustão cognitiva.",
+          "tipoTrecho": "sintese_fiel"
         },
         "fontesComplementares": []
       },
@@ -638,7 +668,9 @@
         },
         "fonteArtigo": {
           "referencia": "DIEKELMANN; BORN (2010) — The memory function of sleep",
-          "localizacao": "Técnica de Memorização · Dica para a véspera da prova"
+          "localizacao": "Técnica de Memorização · Dica para a véspera da prova",
+          "trechoOriginal": "Virar a noite prejudica gravemente a consolidação da memória (que ocorre durante o sono) e reduz o raciocínio e a atenção na prova; revisar a fila de erros por 20–30 minutos e dormir bem produz desempenho superior.",
+          "tipoTrecho": "sintese_fiel"
         },
         "fontesComplementares": []
       },

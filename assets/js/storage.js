@@ -5,6 +5,7 @@ const KEY_NOTES = "caderno_estudo_notas_v1";
 const KEY_AGENDA = "caderno_estudo_agenda_v1";
 const KEY_BASES = "caderno_estudo_bases_v1";
 const KEY_FOCUS = "caderno_estudo_foco_v1";
+const KEY_CROSSWORD = "caderno_estudo_cruzadas_v1";
 
 const DEFAULT_PREFS = {
   skin: "editorial",
@@ -231,10 +232,19 @@ export function incrementFocusDay(isoDate) {
   return stats;
 }
 
+/* --- PALAVRAS CRUZADAS --- */
+export function getCrosswordState() {
+  return safeReadJSON(KEY_CROSSWORD, {});
+}
+
+export function saveCrosswordState(map) {
+  return safeWriteJSON(KEY_CROSSWORD, map && typeof map === "object" ? map : {});
+}
+
 /* --- BACKUP PORTÁTIL COMPLETO --- */
 export function exportarBackupCompleto() {
   return {
-    backupVersion: "2.0.0",
+    backupVersion: "4.0.0",
     exportadoEm: new Date().toISOString(),
     app: "Caderno de Estudo",
     prefs: getPrefs(),
@@ -243,7 +253,8 @@ export function exportarBackupCompleto() {
     anotacoes: getNotes(),
     agenda: getAgendaEvents(),
     basesPesquisa: getResearchBases(),
-    foco: getFocusStats()
+    foco: getFocusStats(),
+    cruzadas: getCrosswordState()
   };
 }
 
@@ -270,6 +281,7 @@ export function restaurarBackupCompleto(data) {
   if (Array.isArray(data.agenda)) safeWriteJSON(KEY_AGENDA, data.agenda);
   if (Array.isArray(data.basesPesquisa)) safeWriteJSON(KEY_BASES, data.basesPesquisa);
   if (data.foco && typeof data.foco === "object") safeWriteJSON(KEY_FOCUS, data.foco);
+  if (data.cruzadas && typeof data.cruzadas === "object") safeWriteJSON(KEY_CROSSWORD, data.cruzadas);
 
   return { ok: true };
 }
@@ -346,6 +358,14 @@ export function validarBaralhoJSON(data) {
       }
       if (!c.verso || !c.verso.fonteArtigo || typeof c.verso.fonteArtigo.referencia !== "string") {
         erros.push(`${prefix}: 'verso.fonteArtigo.referencia' obrigatório.`);
+      } else {
+        const fa = c.verso.fonteArtigo;
+        if (fa.trechoOriginal != null && typeof fa.trechoOriginal !== "string") {
+          erros.push(`${prefix}: 'verso.fonteArtigo.trechoOriginal', quando presente, deve ser texto ou null.`);
+        }
+        if (fa.tipoTrecho != null && !["literal", "sintese_fiel"].includes(fa.tipoTrecho)) {
+          erros.push(`${prefix}: 'verso.fonteArtigo.tipoTrecho', quando presente, deve ser 'literal' ou 'sintese_fiel'.`);
+        }
       }
       if (c.verso && c.verso.errosDasDemais != null && (typeof c.verso.errosDasDemais !== "object" || Array.isArray(c.verso.errosDasDemais))) {
         erros.push(`${prefix}: 'verso.errosDasDemais', quando presente, deve ser um objeto.`);
@@ -406,7 +426,9 @@ export function criarModeloJSON() {
           },
           fonteArtigo: {
             referencia: "SOBRENOME (ano)",
-            localizacao: "Seção 1, p. 12"
+            localizacao: "Seção 1, p. 12",
+            trechoOriginal: "Transcreva aqui o trecho literal do PDF/artigo de onde a questão e o gabarito foram extraídos (Vide Verso para conferência).",
+            tipoTrecho: "literal"
           },
           fontesComplementares: []
         },

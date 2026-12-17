@@ -1,5 +1,5 @@
-const CACHE_SHELL = "caderno-estudo-shell-v4";
-const CACHE_DATA = "caderno-estudo-data-v4";
+const CACHE_SHELL = "caderno-estudo-shell-v6";
+const CACHE_DATA = "caderno-estudo-data-v6";
 
 const SHELL_ASSETS = [
   "./",
@@ -9,21 +9,23 @@ const SHELL_ASSETS = [
   "./assets/css/app.css",
   "./assets/js/storage.js",
   "./assets/js/study-engine.js",
+  "./assets/js/crossword-engine.js",
   "./assets/js/a11y-tts.js",
   "./assets/js/workspace.js",
   "./assets/js/app.js",
   "./assets/icons/icon.svg",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
-  "./assets/img/ranhuras-prata.svg",
-  "./assets/img/ranhuras-prata-dark.svg",
-  "./assets/img/cantoneira-ouro.svg",
+  "./assets/img/ranhuras-metalicas.svg",
+  "./assets/img/ranhuras-metalicas-dark.svg",
+  "./assets/img/cantoneira-futurista.svg",
+  "./assets/img/estante-futurista.svg",
   "./assets/img/tira-facil.svg",
   "./assets/img/tira-media.svg",
   "./assets/img/tira-dificil.svg",
   "./assets/img/tira-branca.svg",
-  "./assets/img/estante-real.svg",
   "./estudos/index.json",
+  "./estudos/cruzadas.json",
   "./estudos/exemplo-modelo.json",
   "./estudos/baralho-mattos-prudencio-2026-sr-ia.json",
   "./estudos/baralho-cartas-brancas-biblio-memoria.json"

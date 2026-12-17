@@ -53,7 +53,9 @@
         },
         "fonteArtigo": {
           "referencia": "MATTOS; PRUDENCIO (2026)",
-          "localizacao": "Resumo, p. 1; Seção 1 (Introdução), p. 3"
+          "localizacao": "Resumo, p. 1; Seção 1 (Introdução), p. 3",
+          "trechoOriginal": "Entretanto, no cenário brasileiro, os estudos sobre IA aplicada ao serviço de referência são escassos, evidenciando uma lacuna na produção científica nacional e, por consequência, justificando a pesquisa que se cumpre aqui (Mattos, 2025). A partir desse arrazoado, nosso estudo tem como objetivo analisar as aplicações da IA no serviço de referência de bibliotecas universitárias brasileiras, identificando desafios e percepções dos bibliotecários sobre essa inovação.",
+          "tipoTrecho": "literal"
         },
         "fontesComplementares": []
       },
@@ -92,7 +94,9 @@
         },
         "fonteArtigo": {
           "referencia": "MATTOS; PRUDENCIO (2026)",
-          "localizacao": "Seção 1 (Introdução), p. 2"
+          "localizacao": "Seção 1 (Introdução), p. 2",
+          "trechoOriginal": "Esse regime de práticas e de (re)negociação de sentidos sustenta, em alguma medida, a concepção de mundo VUCA – acrônimo do inglês (Volatility, Uncertainty, Complexity, Ambiguity) – em livre tradução para a língua portuguesa como para como volátil, incerto, complexo e ambíguo. O termo foi criado pelo exército dos Estados Unidos da América (EUA) para descrever o mundo pós-Guerra Fria e hoje amplamente usado para caracterizar o ambiente de negócios e social contemporâneo, marcado por rápidas e imprevisíveis mudanças que exigem adaptabilidade, agilidade, resiliência e novas estratégias de liderança e gestão (Prudencio, 2025).",
+          "tipoTrecho": "literal"
         },
         "fontesComplementares": []
       },
@@ -131,7 +135,9 @@
         },
         "fonteArtigo": {
           "referencia": "MATTOS; PRUDENCIO (2026)",
-          "localizacao": "Seção 3, p. 7"
+          "localizacao": "Seção 3, p. 7",
+          "trechoOriginal": "No mesmo endereçamento, o avanço das TICs, por exemplo em manifestações de dispositivos de conversas por voz, chatbots inteligentes possibilitam o desenvolvimento do chamado Serviço de Referência Virtual (SRV) – cuja ênfase está na interação remota, síncrona ou assíncrona, entre bibliotecários e usuários por meio de ferramentas digitais como chats, videoconferências e e-mails (Reference and User Services Association, 2017; American Library Association, 2021). Portanto, o SRV expandiu as possibilidades de atendimento, permitindo que bibliotecários auxiliem usuários independentemente de barreiras geográficas ou limitações presenciais. [...] Vale ressaltar que o serviço de referência presencial, também chamado de tradicional, continua sendo o mais desenvolvido nas bibliotecas brasileiras.",
+          "tipoTrecho": "literal"
         },
         "fontesComplementares": [
           {
@@ -175,7 +181,9 @@
         },
         "fonteArtigo": {
           "referencia": "MATTOS; PRUDENCIO (2026)",
-          "localizacao": "Seção 3.1, p. 9"
+          "localizacao": "Seção 3.1, p. 9",
+          "trechoOriginal": "Sua trajetória histórica remonta ao século XX, com contribuições fundamentais do matemático Alan Turing, que propôs o Teste de Turing em 1950 como um critério para avaliar a capacidade de uma máquina de exibir comportamento inteligente (Anyoha, 2017). Já em 1956, a conferência de Dartmouth formalizou a disciplina com a introdução do termo \"Inteligência Artificial\" por John McCarthy, marcando o início da pesquisa estruturada na área (Collins et al., 2021; Xu et al., 2021).",
+          "tipoTrecho": "literal"
         },
         "fontesComplementares": []
       },
@@ -214,7 +222,9 @@
         },
         "fonteArtigo": {
           "referencia": "MATTOS; PRUDENCIO (2026)",
-          "localizacao": "Seção 3.1, p. 10-11"
+          "localizacao": "Seção 3.1, p. 10-11",
+          "trechoOriginal": "O Processamento de Linguagem Natural (PLN), por sua vez, permite aos sistemas analisar, interpretar e gerar linguagem humana em formato de texto ou voz, sendo utilizado em aplicações como tradução automática, assistentes virtuais e chatbots.",
+          "tipoTrecho": "literal"
         },
         "fontesComplementares": []
       },
@@ -249,7 +259,9 @@
         },
         "fonteArtigo": {
           "referencia": "MATTOS; PRUDENCIO (2026)",
-          "localizacao": "Seção 4 (Resultados), p. 15; Seção 4.1 (Discussão), p. 17"
+          "localizacao": "Seção 4 (Resultados), p. 15; Seção 4.1 (Discussão), p. 17",
+          "trechoOriginal": "Questionamos sobre o interesse em receber treinamentos sobre o uso de IA no serviço de referência, neste endereçamento 100% dos participantes expressaram desejo por formação nessa linha. Dentre as principais motivações, destacam-se uso de IA para encontrar fontes relevantes (29%) e brainstorming de pesquisas (28%).",
+          "tipoTrecho": "literal"
         },
         "fontesComplementares": []
       },
@@ -288,7 +300,9 @@
         },
         "fonteArtigo": {
           "referencia": "MATTOS; PRUDENCIO (2026)",
-          "localizacao": "Seção 2 (Procedimentos Metodológicos), p. 4"
+          "localizacao": "Seção 2 (Procedimentos Metodológicos), p. 4",
+          "trechoOriginal": "Quanto à cobertura temporal, estabeleceu-se o período de 1972 a 2023 para a BRAPCI e de 2013 a 2023 para a Web of Science e a Scopus. [...] Na BRAPCI, optou-se por um recorte temporal mais amplo, de modo a contemplar a produção nacional disponível desde os primeiros registros da base e possibilitar a identificação de estudos que contribuíssem para a compreensão da trajetória do tema no campo da Ciência da Informação no Brasil. Para a Web of Science e a Scopus, estabeleceu-se o período de 2013 a 2023, priorizando uma produção internacional mais recente sobre a aplicação de recursos de IA ao serviço de referência.",
+          "tipoTrecho": "literal"
         },
         "fontesComplementares": []
       },
@@ -327,7 +341,9 @@
         },
         "fonteArtigo": {
           "referencia": "MATTOS; PRUDENCIO (2026)",
-          "localizacao": "Seção 2, p. 5-6 (incl. nota 1); Seção 4, p. 13"
+          "localizacao": "Seção 2, p. 5-6 (incl. nota 1); Seção 4, p. 13",
+          "trechoOriginal": "Já a pesquisa de campo utilizou um questionário estruturado modulado no Microsoft Forms com 30 questões fechadas. [...] As instituições foram mapeadas a partir de consulta ao e-MEC – Sistema de Regulação do Ensino Superior. Para a composição da amostra, foram considerados exclusivamente os cursos que apresentavam registro ativo no referido sistema. Desse procedimento, resultou a identificação de 52 universidades, distribuídas por todas as regiões do Brasil. Cumpre informar que nos casos em que uma mesma universidade oferta mais de um curso ou modalidade, a instituição foi contabilizada uma única vez. [...] Ademais, cita-se que a pesquisa foi submetida e aprovada pelo Comitê de Ética em Pesquisa da Universidade Federal Fluminense e sob o número de parecer nº 059474/2024. [...] Cinquenta e duas instituições foram mapeadas, contudo devido a indisponibilidade de contato em seus sites, apenas 41 foram efetivamente contatadas. O questionário, enviado por mensagem eletrônica, foi em sua completude efetivamente respondido por 23 unidades.",
+          "tipoTrecho": "literal"
         },
         "fontesComplementares": [
           {
@@ -371,7 +387,9 @@
         },
         "fonteArtigo": {
           "referencia": "MATTOS; PRUDENCIO (2026)",
-          "localizacao": "Seção 3.1, p. 9-10"
+          "localizacao": "Seção 3.1, p. 9-10",
+          "trechoOriginal": "No final dos anos 1970 e ao longo da década de 1980, a IA entrou em uma nova fase de progresso, com o avanço dos sistemas especialistas, marcando o segundo Verão da IA. Esse período ficou conhecido como a era de ouro da IA, devido à aplicação comercial desses sistemas, por exemplo, em atividades de marketing e automação e devido ao aumento dos investimentos em pesquisa. No entanto, as limitações dos sistemas baseados em regras algorítmicas levaram a mais um período de desilusão, marcando o Outono da IA nos anos 1990. Essa fase destacou os desafios de sistemas tradicionais, impulsionando a retomada do interesse em Redes Neurais Artificiais (RNA) e Deep Learning (DL) (Anyoha, 2017; Council of Europe, 2023).",
+          "tipoTrecho": "literal"
         },
         "fontesComplementares": []
       },
@@ -410,7 +428,9 @@
         },
         "fonteArtigo": {
           "referencia": "MATTOS; PRUDENCIO (2026)",
-          "localizacao": "Seção 3.1, p. 10"
+          "localizacao": "Seção 3.1, p. 10",
+          "trechoOriginal": "Os dados estruturados possuem organização formal em tabelas relacionais e bancos de dados tradicionais, permitindo facilmente a indexação e consulta. Já os dados semiestruturados, como os armazenados em formatos XML e JSON, contém metadados que facilitam sua categorização. Os dados não estruturados, como imagens, vídeos e textos livres, por sua vez, demandam técnicas avançadas de análise e processamento, incluindo Redes Neurais Artificiais (RNA) e modelos de linguagem natural para interpretação contextual (Taulli, 2020).",
+          "tipoTrecho": "literal"
         },
         "fontesComplementares": []
       },
@@ -449,7 +469,9 @@
         },
         "fonteArtigo": {
           "referencia": "MATTOS; PRUDENCIO (2026)",
-          "localizacao": "Seção 4 (Resultados), p. 14; Seção 4.1 (Discussão), p. 16"
+          "localizacao": "Seção 4 (Resultados), p. 14; Seção 4.1 (Discussão), p. 16",
+          "trechoOriginal": "Examinamos se tecnologias de IA já estão sendo utilizadas nas bibliotecas, de tal modo observamos que o uso mais frequente é nas atividades de marketing e divulgação (40%). Atividades como elaboração de resumos, indexação, catalogação, classificação, normalização documentária e desenvolvimento de coleções foram indicadas por (10%) dos respondentes. Quanto à aplicação efetiva de IA no serviço de referência, os dados de nosso estudo revelam que a adoção de IA nas bibliotecas pesquisadas ainda é limitada, com 78% dos respondentes relatando que suas instituições não utilizam IA, enquanto 22% aplicam.",
+          "tipoTrecho": "literal"
         },
         "fontesComplementares": []
       },
@@ -488,7 +510,9 @@
         },
         "fonteArtigo": {
           "referencia": "MATTOS; PRUDENCIO (2026)",
-          "localizacao": "Seção 4 (Resultados), p. 14; Seção 4.1 (Discussão), p. 16"
+          "localizacao": "Seção 4 (Resultados), p. 14; Seção 4.1 (Discussão), p. 16",
+          "trechoOriginal": "Entre os que usam no serviço de referência, as aplicações mais comuns incluem leitura de artigos científicos (21%), apresentação de respostas a questões de referência (21%) e descoberta de redes de citação (11%).",
+          "tipoTrecho": "literal"
         },
         "fontesComplementares": []
       },
@@ -527,7 +551,9 @@
         },
         "fonteArtigo": {
           "referencia": "MATTOS; PRUDENCIO (2026)",
-          "localizacao": "Seção 4 (Resultados), p. 14-15"
+          "localizacao": "Seção 4 (Resultados), p. 14-15",
+          "trechoOriginal": "Neste sentido, os principais desafios mencionados incluem preocupações relacionadas à privacidade de dados (25%), ao risco de enviesamento algorítmico (25%), à disseminação de desinformação (17%) e à possibilidade de substituição de profissionais (12%). [...] No tocante à substituição de bibliotecários de referência pela IA, 47% acreditam ser improvável, 39% estão neutros e apenas 13% consideram provável.",
+          "tipoTrecho": "literal"
         },
         "fontesComplementares": []
       },
@@ -566,7 +592,9 @@
         },
         "fonteArtigo": {
           "referencia": "MATTOS; PRUDENCIO (2026)",
-          "localizacao": "Seção 4.1 (Discussão dos Resultados), p. 16-17"
+          "localizacao": "Seção 4.1 (Discussão dos Resultados), p. 16-17",
+          "trechoOriginal": "Contudo, um aspecto que merece atenção no uso de ferramentas de Inteligência Artificial generativa no serviço de referência é a ocorrência de chamadas “alucinações”, fenômeno caracterizado pela geração de informações incorretas, imprecisas ou inexistentes apresentadas pelo sistema de forma aparentemente plausível (Walters e Wilder, 2023). No contexto da busca e recuperação da informação, esse problema pode resultar na indicação de livros, artigos, autores, periódicos, DOI ou outros dados bibliográficos que não correspondem a publicações reais ou que apresentam informações bibliográficas incorretas. [...] No serviço de referência, essa questão amplia o papel do bibliotecário como mediador da informação, uma vez que usuários podem apresentar referências obtidas por meio de sistemas de IA generativa e solicitar sua localização ou confirmação. Nesses casos, cabe ao profissional realizar procedimentos de verificação e validação das informações, recorrendo a catálogos, bases de dados, repositórios e demais fontes especializadas.",
+          "tipoTrecho": "literal"
         },
         "fontesComplementares": []
       },
@@ -605,7 +633,9 @@
         },
         "fonteArtigo": {
           "referencia": "MATTOS; PRUDENCIO (2026)",
-          "localizacao": "Seção 4.1 (Discussão dos Resultados), p. 15-17"
+          "localizacao": "Seção 4.1 (Discussão dos Resultados), p. 15-17",
+          "trechoOriginal": "Com base nos dados coletados, observa-se que o uso de Inteligência Artificial no serviço de referência das bibliotecas investigadas ainda se encontra em estágio incipiente, apesar de um contexto favorável em termos de percepção e familiaridade tecnológica. [...] Tal cenário reforça a leitura da IFLA de que a IA, no contexto bibliotecário, tem sido inicialmente apropriada como ferramenta de apoio operacional, antes de ser plenamente explorada como elemento estratégico na mediação informacional e no atendimento qualificado aos usuários. [...] A demanda unânime por capacitação e a elevada valorização de diretrizes institucionais sugerem que o avanço do uso de IA no serviço de referência dependerá menos da disponibilidade tecnológica e mais do investimento em formação profissional, políticas claras e fortalecimento do papel do bibliotecário como mediador crítico, ético e pedagógico no uso dessas tecnologias.",
+          "tipoTrecho": "literal"
         },
         "fontesComplementares": [
           {
@@ -649,7 +679,9 @@
         },
         "fonteArtigo": {
           "referencia": "MATTOS; PRUDENCIO (2026)",
-          "localizacao": "Seção 3.2, p. 11-13"
+          "localizacao": "Seção 3.2, p. 11-13",
+          "trechoOriginal": "Para Leung et al. (2019), o viés algorítmico representa um dos principais desafios na implementação de IA em bibliotecas, pois pode influenciar a forma como os usuários acessam e interagem com a informação. Além disso, a proteção de dados de usuários é uma preocupação central, especialmente devido ao processamento massivo de informações pessoais por sistemas automatizados. [...] De maneira circunscrita ao serviço de referência, merece destaque o estudo de Reinsfelder e O'Hara-Krebs (2023) que analisou o uso de chatbots no serviço da biblioteca da Penn State University, destacando que tecnologias de IA se mostram eficientes no atendimento de perguntas frequentes e permitiram a formulação de novas perguntas; também são eficazes na resposta a consultas acadêmicas, reduzindo a carga de trabalho dos bibliotecários, e ampliam a assistência informacional de forma acessível e contínua.",
+          "tipoTrecho": "literal"
         },
         "fontesComplementares": [
           {
@@ -689,7 +721,9 @@
         },
         "fonteArtigo": {
           "referencia": "MATTOS; PRUDENCIO (2026)",
-          "localizacao": "Seção 3, p. 7-8"
+          "localizacao": "Seção 3, p. 7-8",
+          "trechoOriginal": "Em decorrência das transformações digitais e (re)configuração de produtos e serviços, o serviço de referência presencial ou também chamado de tradicional também altera-se. Assim, passa haver maior concentração em atividades de treinamento de usuários, inclusive com uso de estratégias de gamificação e tecnologias sensoriais (International Federation of Library Associations and Institutions, 2024) e aprofundamento em atividades de combate à desinformação, uso ético da informação, orientação sobre direitos autorais, e uso de tecnologias emergentes - capacitando os usuários para lidar de forma crítica com bases de dados acadêmicas e fontes digitais (Pinto, 2016; Farias, 2023; Mattos, 2025). [...] Ademais, ao reconhecer a distribuição desigual das tecnologias digitais que usam IA, as bibliotecas podem atuar como centros de inclusão digital, oferecendo acesso gratuito à internet, equipamentos e capacitações voltadas a comunidades socialmente vulnerabilizadas (IFLA, 2024).",
+          "tipoTrecho": "literal"
         },
         "fontesComplementares": []
       },
@@ -728,7 +762,9 @@
         },
         "fonteArtigo": {
           "referencia": "MATTOS; PRUDENCIO (2026)",
-          "localizacao": "Seção 5 (Considerações Finais), p. 17-19"
+          "localizacao": "Seção 5 (Considerações Finais), p. 17-19",
+          "trechoOriginal": "A formação continuada, incentivada por escolas de Biblioteconomia e associações profissionais, é uma das estratégias para consolidar o uso da IA no setor. [...] O estudo reafirma a importância de consolidar uma prática baseada em evidências para o uso da IA nas bibliotecas universitárias. [...] Recomenda-se a realização de pesquisas futuras para avaliar a infraestrutura tecnológica e financeira das bibliotecas universitárias brasileiras e a viabilidade da adoção da IA. Além disso, é necessário investigar iniciativas já realizadas, analisar as questões éticas envolvidas e explorar parcerias com o setor tecnológico para fornecer ferramentas adaptadas às necessidades das bibliotecas.",
+          "tipoTrecho": "literal"
         },
         "fontesComplementares": []
       },
