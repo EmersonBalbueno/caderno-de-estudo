@@ -7,13 +7,17 @@ import {
   saveImportedDeck,
   removeImportedDeck,
   validarBaralhoJSON,
-  criarModeloJSON
+  criarModeloJSON,
+  getErrorLog,
+  registrarCausaErro,
+  limparErrorLog
 } from "./storage.js";
 import { StudyEngine } from "./study-engine.js";
 import { A11yAudioManager } from "./a11y-tts.js";
 import { AcademicWorkspace } from "./workspace.js";
 import { CrosswordModule } from "./crossword-engine.js";
 import { ClozeModule } from "./cloze-engine.js";
+import { ExamModule } from "./exam-engine.js";
 
 const DIFF_LABELS = {
   facil: "FÁCIL",
@@ -58,6 +62,12 @@ const dom = {
   btnIrLacunas: document.getElementById("btn-ir-lacunas"),
   telaCruzadas: document.getElementById("tela-cruzadas"),
   btnIrCruzadas: document.getElementById("btn-ir-cruzadas"),
+  telaSimulado: document.getElementById("tela-simulado"),
+  btnIrSimulado: document.getElementById("btn-ir-simulado"),
+  painelDiagnosticoErros: document.getElementById("painel-diagnostico-erros"),
+  diagMetricas: document.getElementById("diag-metricas"),
+  diagRecomendacao: document.getElementById("diag-recomendacao"),
+  btnZerarDiagnostico: document.getElementById("btn-zerar-diagnostico"),
   telaAnotacoes: document.getElementById("tela-anotacoes"),
   telaAgenda: document.getElementById("tela-agenda"),
   telaPesquisa: document.getElementById("tela-pesquisa"),
@@ -102,6 +112,8 @@ const dom = {
   btnLerCarta: document.getElementById("btn-ler-carta"),
   cartaEnunciado: document.getElementById("carta-enunciado"),
 
+  painelConfianca: document.getElementById("painel-confianca"),
+  confButtons: [...document.querySelectorAll("[data-conf]")],
   painelAjudas: document.getElementById("painel-ajudas"),
   btnAjudaDica: document.getElementById("btn-ajuda-dica"),
   btnAjuda5050: document.getElementById("btn-ajuda-5050"),
@@ -113,6 +125,11 @@ const dom = {
 
   areaQuiz: document.getElementById("area-quiz"),
   areaFlashcard: document.getElementById("area-flashcard"),
+  fcFeynmanBox: document.getElementById("fc-feynman-box"),
+  fcFeynmanInput: document.getElementById("fc-feynman-input"),
+  fcFeynmanComparacao: document.getElementById("fc-feynman-comparacao"),
+  fcFeynmanSuaResposta: document.getElementById("fc-feynman-sua-resposta"),
+  btnFcSalvarFeynman: document.getElementById("btn-fc-salvar-feynman"),
   btnVirarFlashcard: document.getElementById("btn-virar-flashcard"),
   flashcardAutoavaliacao: document.getElementById("flashcard-autoavaliacao"),
   flashcardRespostaAberta: document.getElementById("flashcard-resposta-aberta"),
@@ -121,6 +138,9 @@ const dom = {
 
   versoCarta: document.getElementById("verso-carta"),
   bannerResultado: document.getElementById("banner-resultado"),
+  blocoCausaErro: document.getElementById("bloco-causa-erro"),
+  errCauseButtons: [...document.querySelectorAll("[data-err-cause]")],
+  msgCausaErroSalva: document.getElementById("msg-causa-erro-salva"),
   versoGabarito: document.getElementById("verso-gabarito"),
   versoJustificativa: document.getElementById("verso-justificativa"),
   blocoErrosDemais: document.getElementById("bloco-erros-demais"),
@@ -141,6 +161,7 @@ const dom = {
   textoResumoRodada: document.getElementById("texto-resumo-rodada"),
   metricasResumo: document.getElementById("metricas-resumo"),
   btnRevisarPendentes: document.getElementById("btn-revisar-pendentes"),
+  btnAgendarRevisaoRodada: document.getElementById("btn-agendar-revisao-rodada"),
   btnNovaRodada: document.getElementById("btn-nova-rodada"),
   btnResumoBiblioteca: document.getElementById("btn-resumo-biblioteca"),
 
@@ -305,13 +326,24 @@ const crossword = new CrosswordModule({
 const cloze = new ClozeModule({
   mostrarToast,
   a11y,
-  onFicharTexto: (payload) => workspace.adicionarNotaRapidaDaCarta(payload)
+  onFicharTexto: (payload) => workspace.adicionarNotaRapidaDaCarta(payload),
+  onAgendarRevisao: (payload) => workspace.agendarRevisaoEspacada(payload)
+});
+
+const exam = new ExamModule({
+  mostrarToast,
+  a11y,
+  getCatalogo: () => state.catalogo,
+  carregarBaralhoCompleto: carregarBaralhoCompletoPorId,
+  onProgressoAtualizado: () => renderBiblioteca(),
+  onAgendarRevisao: (payload) => workspace.agendarRevisaoEspacada(payload)
 });
 
 const TAB_LABELS = {
   estante: "Estante",
   lacunas: "Lacunas",
   cruzadas: "Cruzadas",
+  simulado: "Simulado",
   anotacoes: "Apontamentos",
   agenda: "Agenda",
   pesquisa: "Pesquisa"
@@ -392,6 +424,8 @@ function selecionarAba(nomeAba) {
   dom.telaBiblioteca.hidden = nomeAba !== "estante";
   dom.telaLacunas.hidden = nomeAba !== "lacunas";
   dom.telaCruzadas.hidden = nomeAba !== "cruzadas";
+  dom.telaSimulado.hidden = nomeAba !== "simulado";
+  if (nomeAba !== "simulado") exam.pararTimerSeAtivo();
   dom.telaAnotacoes.hidden = nomeAba !== "anotacoes";
   dom.telaAgenda.hidden = nomeAba !== "agenda";
   dom.telaPesquisa.hidden = nomeAba !== "pesquisa";
@@ -404,6 +438,8 @@ function selecionarAba(nomeAba) {
     renderBiblioteca();
   } else if (nomeAba === "cruzadas") {
     crossword.atualizarListaBaralhos();
+  } else if (nomeAba === "simulado") {
+    exam.atualizarListaBaralhos();
   } else if (nomeAba === "agenda") {
     workspace.renderCalendario();
     workspace.renderAgenda();
@@ -478,6 +514,7 @@ async function carregarCatalogo() {
   popularOpcoesFiltros();
   workspace.atualizarCatalogoVinculado();
   crossword.atualizarListaBaralhos();
+  exam.atualizarListaBaralhos();
   renderBiblioteca();
 }
 
@@ -519,8 +556,38 @@ function atualizarMetricasHero() {
   workspace.atualizarContadoresEBanner();
 }
 
+
+function renderDiagnosticoErros() {
+  const log = getErrorLog();
+  if (!Array.isArray(log) || log.length === 0) {
+    dom.painelDiagnosticoErros.hidden = true;
+    return;
+  }
+  dom.painelDiagnosticoErros.hidden = false;
+  const counts = { atencao: 0, conceito: 0, memoria: 0 };
+  for (const item of log) {
+    if (Object.prototype.hasOwnProperty.call(counts, item.causa)) {
+      counts[item.causa] += 1;
+    }
+  }
+  dom.diagMetricas.replaceChildren(
+    criarStatBox(counts.atencao, "Falta de atenção / leitura"),
+    criarStatBox(counts.conceito, "Confusão entre conceitos"),
+    criarStatBox(counts.memoria, "Lacuna de dado / regra")
+  );
+
+  const maior = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+  const dicas = {
+    atencao: "Padrão principal: leitura apressada. Experimente ler o enunciado inteiro antes de olhar as alternativas e usar o botão Ouvir em questões longas.",
+    conceito: "Padrão principal: conceitos parecidos se misturando. Use o Modo Flashcard (Explique em 3 linhas) e Palavras Cruzadas para diferenciar termos.",
+    memoria: "Padrão principal: retenção de dados/regras. Use Complete as Lacunas e agende revisões D+1, D+3 e D+7 na Agenda."
+  };
+  dom.diagRecomendacao.textContent = `Total analisado: ${log.length} erro(s). ${dicas[maior[0]] || ""}`;
+}
+
 function renderBiblioteca() {
   atualizarMetricasHero();
+  renderDiagnosticoErros();
   const buscaNorm = normalizarTexto(state.filtros.busca);
 
   const filtrados = state.catalogo.filter((item) => {
@@ -673,6 +740,8 @@ async function abrirBaralho(item, modo, somenteRevisao) {
   dom.telaBiblioteca.hidden = true;
   dom.telaLacunas.hidden = true;
   dom.telaCruzadas.hidden = true;
+  dom.telaSimulado.hidden = true;
+  exam.pararTimerSeAtivo();
   dom.telaAnotacoes.hidden = true;
   dom.telaAgenda.hidden = true;
   dom.telaPesquisa.hidden = true;
@@ -690,6 +759,7 @@ function iniciarRodadaAtual() {
   if (!state.baralhoAtivo) return;
   a11y.pararLeitura();
   fecharNotaCarta();
+  dom.fcFeynmanInput.value = "";
   const progresso = getDeckProgress(state.baralhoAtivo.baralho.id);
   engine.iniciarSessao({
     baralho: state.baralhoAtivo,
@@ -766,6 +836,67 @@ function vincularListenersSessao() {
     } else {
       mostrarToast("Digite um texto antes de salvar o apontamento.");
     }
+  }, { signal });
+
+  for (const btn of dom.confButtons) {
+    btn.addEventListener("click", () => {
+      const nivel = btn.getAttribute("data-conf");
+      if (engine.definirConfianca(nivel)) {
+        a11y.tocarFeedback("flip");
+      }
+    }, { signal });
+  }
+
+  dom.btnFcSalvarFeynman.addEventListener("click", () => {
+    const snap = engine.getSnapshot();
+    const texto = dom.fcFeynmanInput.value.trim();
+    if (!snap.cartaAtual || !snap.baralho || !texto) return;
+    const ok = workspace.adicionarNotaRapidaDaCarta({
+      disciplina: snap.baralho.disciplina,
+      codigo: snap.cartaAtual.codigo,
+      tema: `Feynman · ${snap.cartaAtual.tema}`,
+      referencia: snap.cartaAtual.verso?.fonteArtigo?.referencia || "",
+      localizacao: snap.cartaAtual.verso?.fonteArtigo?.localizacao || "",
+      texto: `Minha explicação: ${texto}`
+    });
+    if (ok) mostrarToast("Sua explicação Feynman foi salva nos Apontamentos!");
+  }, { signal });
+
+  for (const btn of dom.errCauseButtons) {
+    btn.addEventListener("click", () => {
+      const snap = engine.getSnapshot();
+      if (!snap.cartaAtual || !snap.baralho) return;
+      const causa = btn.getAttribute("data-err-cause");
+      registrarCausaErro({
+        baralhoId: snap.baralho.id,
+        cartaId: snap.cartaAtual.id,
+        codigo: snap.cartaAtual.codigo,
+        disciplina: snap.baralho.disciplina,
+        causa
+      });
+      for (const b of dom.errCauseButtons) {
+        b.disabled = true;
+        b.setAttribute("aria-pressed", String(b === btn));
+      }
+      dom.msgCausaErroSalva.textContent = `Causa registrada: "${btn.textContent}". Diagnóstico atualizado na Estante.`;
+      dom.msgCausaErroSalva.hidden = false;
+      a11y.tocarFeedback("flip");
+    }, { signal });
+  }
+
+  dom.btnAgendarRevisaoRodada.addEventListener("click", () => {
+    const snap = engine.getSnapshot();
+    if (!snap.baralho) return;
+    const n = workspace.agendarRevisaoEspacada({
+      titulo: snap.baralho.titulo,
+      disciplina: snap.baralho.disciplina,
+      baralhoId: snap.baralho.id
+    });
+    mostrarToast(
+      n > 0
+        ? `${n} revisão(ões) espaçada(s) (D+1, D+3, D+7) adicionada(s) à Agenda!`
+        : "As revisões D+1, D+3 e D+7 deste baralho já estão na sua Agenda."
+    );
   }, { signal });
 
   dom.btnAjudaDica.addEventListener("click", () => {
@@ -850,6 +981,7 @@ function vincularListenersSessao() {
   dom.btnProximaCarta.addEventListener("click", () => {
     a11y.pararLeitura();
     fecharNotaCarta();
+    dom.fcFeynmanInput.value = "";
     engine.proximaCarta();
   }, { signal });
 
@@ -950,7 +1082,7 @@ function renderEstudo(snap) {
 
   const pct = snap.totalFila > 0 ? Math.round((respondidas / snap.totalFila) * 100) : 100;
   dom.barraProgresso.value = pct;
-  dom.placarSessao.textContent = `Acertos: ${snap.placar.acertos} · Erros: ${snap.placar.erros} · Com ajuda: ${snap.placar.comAjuda}`;
+  dom.placarSessao.textContent = `Acertos: ${snap.placar.acertos} · Erros: ${snap.placar.erros} · Ajuda: ${snap.placar.comAjuda} · Chute: ${snap.placar.chutes || 0}`;
 
   if (snap.estadoCarta === "CONCLUIDA") {
     dom.progressoTexto.textContent =
@@ -995,6 +1127,13 @@ function renderEstudo(snap) {
   dom.cartaEnunciado.textContent = c.enunciado;
 
   const bloqueadoParaAjudas = snap.estadoCarta !== "FRENTE";
+  const bloqueadoConfianca = snap.estadoCarta !== "FRENTE" && snap.estadoCarta !== "AVALIACAO";
+  dom.painelConfianca.hidden = snap.estadoCarta === "RESPONDIDA";
+  for (const btn of dom.confButtons) {
+    const val = btn.getAttribute("data-conf");
+    btn.disabled = bloqueadoConfianca;
+    btn.setAttribute("aria-pressed", String(r.confianca === val));
+  }
   dom.btnAjudaDica.disabled = bloqueadoParaAjudas || r.ajudasUsadas.dica;
   dom.btnAjuda5050.hidden = snap.modo !== "quiz";
   dom.btnAjuda5050.disabled = bloqueadoParaAjudas || r.ajudasUsadas.cinquenta;
@@ -1013,9 +1152,13 @@ function renderEstudo(snap) {
   } else {
     dom.areaQuiz.hidden = true;
     dom.areaFlashcard.hidden = false;
+    dom.fcFeynmanBox.hidden = snap.estadoCarta !== "FRENTE";
     dom.btnVirarFlashcard.hidden = snap.estadoCarta !== "FRENTE";
     dom.flashcardAutoavaliacao.hidden = snap.estadoCarta !== "AVALIACAO";
     dom.flashcardRespostaAberta.textContent = c.respostaAberta;
+    const textoFeynman = dom.fcFeynmanInput.value.trim();
+    dom.fcFeynmanComparacao.hidden = !(snap.estadoCarta === "AVALIACAO" && textoFeynman.length > 0);
+    dom.fcFeynmanSuaResposta.textContent = textoFeynman;
     dom.btnFcAcertei.disabled = snap.estadoCarta !== "AVALIACAO";
     dom.btnFcRevisar.disabled = snap.estadoCarta !== "AVALIACAO";
   }
@@ -1122,16 +1265,32 @@ function renderVerso(snap) {
   const r = snap.rodadaCarta;
   const usouAjuda = r.ajudasUsadas.dica || r.ajudasUsadas.cinquenta || r.ajudasUsadas.pista;
 
+  const foiChute = r.confianca === "chute";
   dom.bannerResultado.className = "result-banner";
-  if (r.acertouRodada && !usouAjuda) {
+  if (r.acertouRodada && !usouAjuda && !foiChute) {
     dom.bannerResultado.classList.add("is-correct");
     dom.bannerResultado.textContent = "✓ Acerto limpo! Carta removida da fila 'Revisar antes da prova'.";
+  } else if (r.acertouRodada && foiChute && !usouAjuda) {
+    dom.bannerResultado.classList.add("is-hint");
+    dom.bannerResultado.textContent = "⚠ Acerto no chute! Mantida em 'Revisar antes da prova' para consolidar de verdade.";
   } else if (r.acertouRodada && usouAjuda) {
     dom.bannerResultado.classList.add("is-hint");
     dom.bannerResultado.textContent = "⚠ Acerto com ajuda. Mantida em 'Revisar antes da prova' até acertar sem ajuda.";
   } else {
     dom.bannerResultado.classList.add("is-wrong");
     dom.bannerResultado.textContent = "✕ Precisa revisar. Adicionada à fila 'Revisar antes da prova'.";
+  }
+
+  // Caderno de Erros Explicados: aparece quando errou
+  if (!r.acertouRodada) {
+    dom.blocoCausaErro.hidden = false;
+    dom.msgCausaErroSalva.hidden = true;
+    for (const b of dom.errCauseButtons) {
+      b.disabled = false;
+      b.setAttribute("aria-pressed", "false");
+    }
+  } else {
+    dom.blocoCausaErro.hidden = true;
   }
 
   dom.versoGabarito.textContent =
@@ -1463,6 +1622,12 @@ atualizarEstadoPwaUI();
   });
 
   dom.btnIrCruzadas.addEventListener("click", () => selecionarAba("cruzadas"));
+  dom.btnIrSimulado.addEventListener("click", () => selecionarAba("simulado"));
+  dom.btnZerarDiagnostico.addEventListener("click", () => {
+    limparErrorLog();
+    renderDiagnosticoErros();
+    mostrarToast("Histórico do Caderno de Erros zerado.");
+  });
   dom.btnSortearCartaBranca.addEventListener("click", abrirCartaBrancaAleatoria);
   dom.btnCbSortear.addEventListener("click", abrirCartaBrancaAleatoria);
   dom.btnFecharCb.addEventListener("click", fecharCartaBranca);

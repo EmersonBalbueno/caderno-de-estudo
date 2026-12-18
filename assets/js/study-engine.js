@@ -19,7 +19,7 @@ export class StudyEngine {
     this._indiceAtual = 0;
     this._estadoCarta = "OCIOSA";
     this._rodadaCarta = this._criarEstadoCartaLimpo();
-    this._placar = { acertos: 0, erros: 0, comAjuda: 0 };
+    this._placar = { acertos: 0, erros: 0, comAjuda: 0, chutes: 0 };
   }
 
   _criarEstadoCartaLimpo() {
@@ -27,6 +27,7 @@ export class StudyEngine {
       ajudasUsadas: { dica: false, cinquenta: false, pista: false },
       alternativasEliminadas: [],
       alternativaEscolhida: null,
+      confianca: null, // null | "chute" | "duvida" | "certeza"
       acertouRodada: null,
       versoVisivel: false
     };
@@ -70,7 +71,7 @@ export class StudyEngine {
     this._somenteRevisao = Boolean(somenteRevisao);
     this._embaralhar = Boolean(embaralhar);
     this._progressoMapa = structuredClone(progressoBaralho || {});
-    this._placar = { acertos: 0, erros: 0, comAjuda: 0 };
+    this._placar = { acertos: 0, erros: 0, comAjuda: 0, chutes: 0 };
 
     const base = this._somenteRevisao
       ? baralho.cartas.filter((c) => Boolean(this._progressoMapa[c.id]?.emRevisao))
@@ -83,6 +84,14 @@ export class StudyEngine {
 
     this._emitir();
     return this.getSnapshot();
+  }
+
+  definirConfianca(nivel) {
+    if (this._estadoCarta !== "FRENTE" && this._estadoCarta !== "AVALIACAO") return false;
+    if (nivel !== null && !["chute", "duvida", "certeza"].includes(nivel)) return false;
+    this._rodadaCarta.confianca = this._rodadaCarta.confianca === nivel ? null : nivel;
+    this._emitir();
+    return true;
   }
 
   usarAjuda(tipo) {
@@ -146,27 +155,35 @@ export class StudyEngine {
       this._rodadaCarta.ajudasUsadas.cinquenta ||
       this._rodadaCarta.ajudasUsadas.pista;
 
+    const foiChute = this._rodadaCarta.confianca === "chute";
     const acertou = letra === carta.quiz.gabarito;
     const prog = this._obterProgressoCarta(carta.id);
     prog.tentativas += 1;
     prog.ultimaRespostaEm = new Date().toISOString();
 
-    // Regra P1: sai da fila apenas se acertou de primeira na rodada atual sem ajudas
-    if (acertou && !usouAjuda) {
+    // Regra P1 + Metacognição: sai da fila apenas se acertou sem ajuda e sem marcar "Chutei"
+    if (acertou && !usouAjuda && !foiChute) {
       prog.acertosSemAjuda += 1;
       prog.emRevisao = false;
       prog.status = "dominada";
       this._placar.acertos += 1;
+    } else if (acertou && foiChute && !usouAjuda) {
+      prog.emRevisao = true;
+      prog.status = "revisar_chute";
+      this._placar.acertos += 1;
+      this._placar.chutes += 1;
     } else if (acertou && usouAjuda) {
       prog.emRevisao = true;
       prog.status = "revisar_ajuda";
       this._placar.acertos += 1;
       this._placar.comAjuda += 1;
+      if (foiChute) this._placar.chutes += 1;
     } else {
       prog.emRevisao = true;
       prog.status = "revisar_erro";
       this._placar.erros += 1;
       if (usouAjuda) this._placar.comAjuda += 1;
+      if (foiChute) this._placar.chutes += 1;
     }
 
     this._persistirCarta(carta.id, prog);
@@ -192,26 +209,34 @@ export class StudyEngine {
       this._rodadaCarta.ajudasUsadas.dica ||
       this._rodadaCarta.ajudasUsadas.pista;
 
+    const foiChute = this._rodadaCarta.confianca === "chute";
     const acertou = Boolean(acertouAutoavaliacao);
     const prog = this._obterProgressoCarta(carta.id);
     prog.tentativas += 1;
     prog.ultimaRespostaEm = new Date().toISOString();
 
-    if (acertou && !usouAjuda) {
+    if (acertou && !usouAjuda && !foiChute) {
       prog.acertosSemAjuda += 1;
       prog.emRevisao = false;
       prog.status = "dominada";
       this._placar.acertos += 1;
+    } else if (acertou && foiChute && !usouAjuda) {
+      prog.emRevisao = true;
+      prog.status = "revisar_chute";
+      this._placar.acertos += 1;
+      this._placar.chutes += 1;
     } else if (acertou && usouAjuda) {
       prog.emRevisao = true;
       prog.status = "revisar_ajuda";
       this._placar.acertos += 1;
       this._placar.comAjuda += 1;
+      if (foiChute) this._placar.chutes += 1;
     } else {
       prog.emRevisao = true;
       prog.status = "revisar_erro";
       this._placar.erros += 1;
       if (usouAjuda) this._placar.comAjuda += 1;
+      if (foiChute) this._placar.chutes += 1;
     }
 
     this._persistirCarta(carta.id, prog);

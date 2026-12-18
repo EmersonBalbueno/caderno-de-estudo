@@ -159,6 +159,12 @@
       <path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3-6.3-2.2 6.3-2.2L12 2.5z"/>
       <path d="M19 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/>
     </symbol>
+    <symbol id="ic-exam" viewBox="0 0 24 24" fill="none" stroke="url(#gold-icon-grad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 4h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 5 4z"/>
+      <path d="M8 9h8"/>
+      <path d="M8 13h5"/>
+      <path d="M14.5 15.5l1.5 1.5 3-3"/>
+    </symbol>
     <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="url(#gold-icon-grad)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4.5 12.5l5 5 10-11"/>
     </symbol>
@@ -209,7 +215,7 @@
         <img class="brand-logo-slim" src="./assets/icons/icon.svg" alt="" width="34" height="34">
         <div>
           <h2 id="drawer-titulo" class="drawer-title">Menu do Caderno</h2>
-          <p class="drawer-subtitle">Mesa Acadêmica Futurista · v4.1</p>
+          <p class="drawer-subtitle">Mesa Acadêmica Futurista · v4.2</p>
         </div>
       </div>
       <button id="btn-fechar-menu" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar menu">✕</button>
@@ -231,6 +237,10 @@
           <button id="tab-cruzadas" class="nav-tab drawer-tab" type="button" role="tab" data-tab="cruzadas" aria-selected="false" aria-controls="tela-cruzadas">
             <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-crossword"></use></svg></span>
             <span>Palavras Cruzadas</span>
+          </button>
+          <button id="tab-simulado" class="nav-tab drawer-tab" type="button" role="tab" data-tab="simulado" aria-selected="false" aria-controls="tela-simulado">
+            <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-exam"></use></svg></span>
+            <span>Simulado (Prova Real)</span>
           </button>
           <button id="tab-anotacoes" class="nav-tab drawer-tab" type="button" role="tab" data-tab="anotacoes" aria-selected="false" aria-controls="tela-anotacoes">
             <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-note"></use></svg></span>
@@ -375,6 +385,9 @@
             <button id="btn-ir-cruzadas" class="btn btn-secondary" type="button">
               <svg class="ic" aria-hidden="true"><use href="#ic-crossword"></use></svg> Cruzadas
             </button>
+            <button id="btn-ir-simulado" class="btn btn-secondary" type="button">
+              <svg class="ic" aria-hidden="true"><use href="#ic-exam"></use></svg> Simulado
+            </button>
             <button id="btn-sortear-carta-branca" class="btn btn-pearl-metal" type="button">
               <svg class="ic" aria-hidden="true"><use href="#ic-spark"></use></svg> Carta Branca
             </button>
@@ -421,6 +434,19 @@
           </label>
           <button id="btn-limpar-filtros" class="btn btn-ghost" type="button">Limpar filtros</button>
         </div>
+      </section>
+
+      <!-- DIAGNÓSTICO DO CADERNO DE ERROS EXPLICADOS (SÓ APARECE APÓS REGISTRAR ERROS) -->
+      <section id="painel-diagnostico-erros" class="diag-panel hud-panel" hidden aria-label="Diagnóstico dos seus erros de estudo">
+        <div class="diag-head">
+          <div>
+            <p class="eyebrow">Caderno de Erros Explicados · Metacognição</p>
+            <h3 class="panel-heading">Diagnóstico de Aprendizagem</h3>
+          </div>
+          <button id="btn-zerar-diagnostico" class="btn btn-ghost btn-sm" type="button">Zerar histórico</button>
+        </div>
+        <div id="diag-metricas" class="diag-metrics-grid"></div>
+        <p id="diag-recomendacao" class="diag-tip"></p>
       </section>
 
       <div id="lista-baralhos" class="decks-grid" aria-live="polite"></div>
@@ -532,6 +558,9 @@
             Refazer só erradas / ajuda
           </button>
           <button id="btn-cloze-reiniciar" class="btn btn-secondary btn-sm" type="button">Reiniciar texto</button>
+          <button id="btn-cloze-agendar-revisao" class="btn btn-secondary btn-sm" type="button">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-calendar"></use></svg> Agendar revisão (D+1, D+3, D+7)
+          </button>
           <button id="btn-cloze-fichar" class="btn btn-ghost btn-sm" type="button">
             <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-pen"></use></svg> Fichar nos Apontamentos
           </button>
@@ -705,6 +734,117 @@
             <div id="cw-lista-v" class="cw-clues-list"></div>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         ABA 3B: SIMULADO CRONOMETRADO MULTI-BARALHO (MODO PROVA REAL)
+         =============================================================== -->
+    <section id="tela-simulado" class="view-section" role="tabpanel" hidden aria-labelledby="titulo-simulado">
+      <div class="panel-banner hud-frame">
+        <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+        <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-br" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">Modo Prova Real · Sem Gabarito até a Entrega</p>
+          <h2 id="titulo-simulado" class="section-title">Simulado Cronometrado</h2>
+          <p class="section-subtitle">Combine um ou mais baralhos da Estante, defina o número de questões e o tempo de prova, e receba um boletim completo por disciplina com revisão comentada.</p>
+        </div>
+      </div>
+
+      <!-- CONFIGURAÇÃO DO SIMULADO -->
+      <div id="sim-painel-config" class="editorial-panel hud-panel">
+        <h3 class="panel-heading">1. Escolha os baralhos que entram na prova</h3>
+        <div id="sim-lista-baralhos" class="sim-decks-list"></div>
+
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="sim-select-qtd">Quantidade de questões</label>
+            <select id="sim-select-qtd">
+              <option value="5">5 questões (rápido)</option>
+              <option value="10" selected>10 questões</option>
+              <option value="15">15 questões</option>
+              <option value="20">20 questões</option>
+              <option value="0">Todas as questões disponíveis</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="sim-select-tempo">Tempo de prova</label>
+            <select id="sim-select-tempo">
+              <option value="10">10 minutos</option>
+              <option value="20" selected>20 minutos</option>
+              <option value="30">30 minutos</option>
+              <option value="45">45 minutos</option>
+              <option value="0">Sem limite (cronômetro crescente)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button id="btn-sim-iniciar" class="btn btn-graphite-gold" type="button">
+            <svg class="ic" aria-hidden="true"><use href="#ic-exam"></use></svg> Iniciar Simulado
+          </button>
+        </div>
+      </div>
+
+      <!-- PROVA EM ANDAMENTO -->
+      <div id="sim-painel-ativo" class="cloze-study-wrap" hidden>
+        <div class="cw-status-card hud-panel">
+          <div class="cw-status-head">
+            <span id="sim-relogio" class="cw-dir-pill">Tempo restante: 20:00</span>
+            <span id="sim-progresso-label" class="badge badge-period">Questão 1 de 10</span>
+          </div>
+          <progress id="sim-barra-progresso" class="progress-bar" value="0" max="100" aria-label="Progresso do simulado"></progress>
+          <div id="sim-navegador" class="sim-nav-grid" role="navigation" aria-label="Navegação entre questões"></div>
+        </div>
+
+        <article class="cloze-paper hud-frame">
+          <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+          <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+          <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+          <span class="corner-ornament corner-br" aria-hidden="true"></span>
+          <p id="sim-questao-meta" class="eyebrow"></p>
+          <h3 id="sim-questao-enunciado" class="card-question"></h3>
+          <div id="sim-questao-opcoes" class="quiz-options" role="group" aria-label="Alternativas do simulado"></div>
+        </article>
+
+        <div class="cw-toolbar sim-footer-bar">
+          <div class="actions-bar">
+            <button id="btn-sim-anterior" class="btn btn-secondary btn-sm" type="button">← Anterior</button>
+            <button id="btn-sim-proxima" class="btn btn-secondary btn-sm" type="button">Próxima →</button>
+          </div>
+          <div class="actions-bar">
+            <button id="btn-sim-entregar" class="btn btn-primary btn-sm" type="button">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-check"></use></svg> Entregar Simulado
+            </button>
+            <button id="btn-sim-cancelar" class="btn btn-ghost btn-sm" type="button">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOLETIM FINAL & REVISÃO COMENTADA -->
+      <div id="sim-painel-resultado" class="cloze-study-wrap" hidden>
+        <div class="editorial-panel hud-frame">
+          <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+          <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+          <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+          <span class="corner-ornament corner-br" aria-hidden="true"></span>
+          <p class="eyebrow">Boletim de Desempenho</p>
+          <h3 id="sim-resumo-headline" class="panel-heading">Resultado do Simulado</h3>
+          <div id="sim-resumo-stats" class="summary-stats"></div>
+          <div id="sim-boletim-disciplinas" class="sim-disc-list"></div>
+          <div class="form-actions">
+            <button id="btn-sim-enviar-erros" class="btn btn-wrong btn-sm" type="button" hidden>Enviar erros para revisão</button>
+            <button id="btn-sim-agendar-rev" class="btn btn-secondary btn-sm" type="button">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-calendar"></use></svg> Agendar revisão (D+1, D+3, D+7)
+            </button>
+            <button id="btn-sim-novo" class="btn btn-graphite-gold btn-sm" type="button">Novo Simulado</button>
+          </div>
+        </div>
+
+        <h3 class="panel-heading">Revisão Comentada Questão a Questão</h3>
+        <div id="sim-revisao-lista" class="notes-list"></div>
       </div>
     </section>
 
@@ -1074,6 +1214,14 @@
               <p class="card-prompt-kicker">Pergunta do Desafio</p>
               <h3 id="carta-enunciado" class="card-question"></h3>
 
+              <!-- ESCALA DE CONFIANÇA METACOGNITIVA (EVITA A ILUSÃO DO CHUTE) -->
+              <div id="painel-confianca" class="confidence-bar" role="group" aria-label="Nível de confiança antes de responder">
+                <span class="confidence-label">Confiança (opcional):</span>
+                <button id="btn-conf-chute" class="btn-chip conf-chip" type="button" data-conf="chute" aria-pressed="false">Chutei</button>
+                <button id="btn-conf-duvida" class="btn-chip conf-chip" type="button" data-conf="duvida" aria-pressed="false">Tenho dúvida</button>
+                <button id="btn-conf-certeza" class="btn-chip conf-chip" type="button" data-conf="certeza" aria-pressed="false">Certeza</button>
+              </div>
+
               <div id="painel-ajudas" class="hints-bar" role="group" aria-label="Ajudas progressivas">
                 <button id="btn-ajuda-dica" class="btn btn-hint btn-sm" type="button">
                   <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-bulb"></use></svg> Dica conceitual
@@ -1099,10 +1247,23 @@
               <div id="area-quiz" class="quiz-options" role="group" aria-label="Alternativas"></div>
 
               <div id="area-flashcard" class="flashcard-area" hidden>
+                <div id="fc-feynman-box" class="feynman-box">
+                  <label for="fc-feynman-input" class="feynman-label">Modo Discursivo · Técnica de Feynman (opcional — explique em até 3 linhas antes de revelar)</label>
+                  <textarea id="fc-feynman-input" rows="3" placeholder="Explique com suas próprias palavras como responderia esta questão na prova..."></textarea>
+                </div>
                 <button id="btn-virar-flashcard" class="btn btn-primary btn-reveal btn-full" type="button">
                   <span aria-hidden="true">↻</span> Revelar resposta e justificativa
                 </button>
                 <div id="flashcard-autoavaliacao" class="self-eval-box" hidden>
+                  <div id="fc-feynman-comparacao" class="feynman-compare" hidden>
+                    <div class="feynman-compare-head">
+                      <p class="self-eval-label">Sua explicação (Feynman)</p>
+                      <button id="btn-fc-salvar-feynman" class="btn btn-ghost btn-sm" type="button">
+                        <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-pen"></use></svg> Salvar nos Apontamentos
+                      </button>
+                    </div>
+                    <p id="fc-feynman-sua-resposta" class="feynman-user-text"></p>
+                  </div>
                   <p class="self-eval-label">Resposta esperada no artigo</p>
                   <p id="flashcard-resposta-aberta" class="expected-answer"></p>
                   <p class="self-eval-prompt">Como foi sua resposta?</p>
@@ -1119,6 +1280,17 @@
 
               <section id="verso-carta" class="card-back" hidden aria-label="Verso da carta e rastreabilidade">
                 <div id="banner-resultado" class="result-banner" role="status"></div>
+
+                <!-- CADERNO DE ERROS EXPLICADOS (1 CLIQUE APÓS ERRAR) -->
+                <div id="bloco-causa-erro" class="error-cause-box" hidden>
+                  <p class="error-cause-title">Por que você errou? (1 clique alimenta seu diagnóstico na Estante)</p>
+                  <div class="error-cause-actions">
+                    <button id="btn-erro-atencao" class="btn btn-secondary btn-sm" type="button" data-err-cause="atencao">Falta de atenção / leitura</button>
+                    <button id="btn-erro-conceito" class="btn btn-secondary btn-sm" type="button" data-err-cause="conceito">Confundi conceito parecido</button>
+                    <button id="btn-erro-memoria" class="btn btn-secondary btn-sm" type="button" data-err-cause="memoria">Não lembrava dado / regra</button>
+                  </div>
+                  <p id="msg-causa-erro-salva" class="error-cause-saved" hidden></p>
+                </div>
 
                 <div class="back-block back-gabarito-card">
                   <h4 class="back-heading">Gabarito e justificativa</h4>
@@ -1188,6 +1360,9 @@
         <div class="summary-actions">
           <button id="btn-revisar-pendentes" class="btn btn-primary" type="button" hidden>
             Estudar fila "Revisar antes da prova"
+          </button>
+          <button id="btn-agendar-revisao-rodada" class="btn btn-graphite-gold" type="button">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-calendar"></use></svg> Agendar revisão (D+1, D+3, D+7)
           </button>
           <button id="btn-nova-rodada" class="btn btn-secondary" type="button">
             Refazer baralho completo
@@ -1294,7 +1469,7 @@
   <div id="toast-regiao" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <footer class="app-footer">
-    <p><strong>Caderno de Estudo</strong> · v4.1 Edição Futurista · Baralhos, Complete as Lacunas, Cruzadas &amp; Vide Verso · Instalável Offline.</p>
+    <p><strong>Caderno de Estudo</strong> · v4.2 Edição Pedagógica Futurista · Baralhos, Lacunas, Cruzadas, Simulado &amp; Metacognição · Instalável Offline.</p>
   </footer>
 
   <script type="module" src="./assets/js/app.js"></script>

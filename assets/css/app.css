@@ -2146,6 +2146,285 @@ button:disabled { opacity: 0.48; cursor: not-allowed; transform: none !important
   gap: 6px;
 }
 
+
+/* =====================================================================
+   v4.2 — METACOGNIÇÃO, FEYNMAN, CADERNO DE ERROS & SIMULADO CRONOMETRADO
+   ===================================================================== */
+.confidence-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--space-3);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--gold-border-soft);
+}
+
+.confidence-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.conf-chip {
+  min-height: 36px;
+  padding: 3px 12px;
+  font-size: 0.82rem;
+}
+
+.conf-chip[aria-pressed="true"] {
+  background: var(--graphite-sheen);
+  color: var(--gold-light);
+  border-color: var(--gold-mid);
+}
+
+/* Feynman 3-line Discursive Mode */
+.feynman-box {
+  margin-bottom: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.feynman-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.feynman-box textarea {
+  width: 100%;
+  padding: var(--space-3);
+  border: 1.5px solid var(--gold-border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: max(1rem, 16px);
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.feynman-compare {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-input);
+  border: 1px solid var(--gold-border);
+  border-left: 4px solid var(--terracotta-mid);
+  border-radius: var(--radius-sm);
+}
+
+.feynman-compare-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.feynman-user-text {
+  margin: 0;
+  white-space: pre-line;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+/* Caderno de Erros Explicados */
+.error-cause-box {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--terracotta-mid);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.error-cause-title {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--accent-warm);
+}
+
+.error-cause-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.error-cause-saved {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--status-correct);
+}
+
+.diag-panel {
+  background-color: var(--bg-surface);
+  background-image: var(--metal-texture);
+  background-size: 220px 220px;
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.diag-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.diag-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: var(--space-3);
+}
+
+.diag-tip {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Simulado Cronometrado Multi-baralho */
+.sim-decks-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: var(--space-2);
+}
+
+@media (min-width: 720px) {
+  .sim-decks-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.sim-deck-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.25px solid var(--border-subtle);
+  background: var(--bg-input);
+  cursor: pointer;
+}
+
+.sim-deck-item:hover {
+  border-color: var(--gold-mid);
+  background: var(--accent-surface);
+}
+
+.sim-deck-item input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.sim-deck-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sim-nav-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sim-nav-pill {
+  min-width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  border: 1.25px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-weight: 800;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.sim-nav-pill.is-answered {
+  background: var(--accent-surface);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.sim-nav-pill.is-current {
+  background: var(--graphite-sheen);
+  color: var(--gold-light);
+  border-color: var(--gold-mid);
+}
+
+.quiz-option.is-selected-sim {
+  border-color: var(--gold-mid);
+  border-width: 2px;
+  background: var(--accent-surface);
+}
+
+.sim-footer-bar {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sim-disc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: var(--space-3);
+}
+
+.sim-disc-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sim-disc-top,
+.sim-rev-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.sim-rev-q {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  font-weight: 700;
+}
+
+.sim-rev-ans {
+  margin: 0;
+  font-weight: 700;
+  color: var(--status-correct);
+}
+
+.sim-badge-ok {
+  background: var(--status-correct-bg);
+  color: var(--status-correct);
+  border-color: var(--status-correct);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; transform: none !important; }
 }

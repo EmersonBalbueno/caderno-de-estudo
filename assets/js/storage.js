@@ -7,6 +7,7 @@ const KEY_BASES = "caderno_estudo_bases_v1";
 const KEY_FOCUS = "caderno_estudo_foco_v1";
 const KEY_CROSSWORD = "caderno_estudo_cruzadas_v1";
 const KEY_CLOZE = "caderno_estudo_lacunas_v1";
+const KEY_ERRORS = "caderno_estudo_erros_v1";
 
 const DEFAULT_PREFS = {
   skin: "editorial",
@@ -251,10 +252,41 @@ export function saveClozeTexts(list) {
   return safeWriteJSON(KEY_CLOZE, Array.isArray(list) ? list : []);
 }
 
+/* --- CADERNO DE ERROS EXPLICADOS (DIAGNÓSTICO METACOGNITIVO) --- */
+export function getErrorLog() {
+  return safeReadJSON(KEY_ERRORS, []);
+}
+
+export function saveErrorLog(list) {
+  return safeWriteJSON(KEY_ERRORS, Array.isArray(list) ? list.slice(0, 300) : []);
+}
+
+export function registrarCausaErro({ baralhoId, cartaId, codigo, disciplina, causa }) {
+  const validas = new Set(["atencao", "conceito", "memoria"]);
+  if (!validas.has(causa)) return getErrorLog();
+  const lista = getErrorLog();
+  lista.unshift({
+    id: `err-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    baralhoId: String(baralhoId || ""),
+    cartaId: String(cartaId || ""),
+    codigo: String(codigo || ""),
+    disciplina: String(disciplina || ""),
+    causa,
+    registradoEm: new Date().toISOString()
+  });
+  saveErrorLog(lista);
+  return lista;
+}
+
+export function limparErrorLog() {
+  saveErrorLog([]);
+  return [];
+}
+
 /* --- BACKUP PORTÁTIL COMPLETO --- */
 export function exportarBackupCompleto() {
   return {
-    backupVersion: "4.1.0",
+    backupVersion: "4.2.0",
     exportadoEm: new Date().toISOString(),
     app: "Caderno de Estudo",
     prefs: getPrefs(),
@@ -265,7 +297,8 @@ export function exportarBackupCompleto() {
     basesPesquisa: getResearchBases(),
     foco: getFocusStats(),
     cruzadas: getCrosswordState(),
-    lacunas: getClozeTexts()
+    lacunas: getClozeTexts(),
+    erros: getErrorLog()
   };
 }
 
@@ -294,6 +327,7 @@ export function restaurarBackupCompleto(data) {
   if (data.foco && typeof data.foco === "object") safeWriteJSON(KEY_FOCUS, data.foco);
   if (data.cruzadas && typeof data.cruzadas === "object") safeWriteJSON(KEY_CROSSWORD, data.cruzadas);
   if (Array.isArray(data.lacunas)) safeWriteJSON(KEY_CLOZE, data.lacunas);
+  if (Array.isArray(data.erros)) safeWriteJSON(KEY_ERRORS, data.erros);
 
   return { ok: true };
 }

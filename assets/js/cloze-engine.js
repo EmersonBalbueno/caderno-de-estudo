@@ -147,10 +147,11 @@ function criarEl(tag, { className, text, attrs } = {}, children = []) {
 }
 
 export class ClozeModule {
-  constructor({ mostrarToast, a11y, onFicharTexto }) {
+  constructor({ mostrarToast, a11y, onFicharTexto, onAgendarRevisao }) {
     this._toast = mostrarToast;
     this._a11y = a11y;
     this._onFicharTexto = onFicharTexto;
+    this._onAgendarRevisao = onAgendarRevisao;
 
     this._exemplos = [];
     this._salvos = getClozeTexts();
@@ -197,6 +198,7 @@ export class ClozeModule {
       btnRefazerErradas: document.getElementById("btn-cloze-refazer-erradas"),
       btnReiniciar: document.getElementById("btn-cloze-reiniciar"),
       btnFichar: document.getElementById("btn-cloze-fichar"),
+      btnAgendarRevisao: document.getElementById("btn-cloze-agendar-revisao"),
 
       // Criar
       formCriar: document.getElementById("form-cloze-criar"),
@@ -350,6 +352,19 @@ export class ClozeModule {
         this.abrirTexto(this._textoAtivo);
         this._toast("Lacunas reiniciadas.");
       }
+    });
+
+    d.btnAgendarRevisao.addEventListener("click", () => {
+      if (!this._textoAtivo || typeof this._onAgendarRevisao !== "function") return;
+      const n = this._onAgendarRevisao({
+        titulo: `Lacunas: ${this._textoAtivo.titulo}`,
+        disciplina: this._textoAtivo.disciplina || "Complete as Lacunas"
+      });
+      this._toast(
+        n > 0
+          ? `${n} revisão(ões) espaçada(s) (D+1, D+3, D+7) adicionada(s) à Agenda!`
+          : "Essas revisões D+1, D+3 e D+7 já estão agendadas na sua Agenda."
+      );
     });
 
     d.btnFichar.addEventListener("click", () => {

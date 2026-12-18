@@ -306,6 +306,39 @@ export class AcademicWorkspace {
     this.atualizarContadoresEBanner();
   }
 
+  agendarRevisaoEspacada({ titulo, disciplina = "", baralhoId = "", dias = [1, 3, 7] }) {
+    const baseTitulo = String(titulo || "Conteúdo estudado").trim();
+    const agora = new Date();
+    let criados = 0;
+
+    for (const d of dias) {
+      const alvo = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() + d);
+      const iso = `${alvo.getFullYear()}-${String(alvo.getMonth() + 1).padStart(2, "0")}-${String(alvo.getDate()).padStart(2, "0")}`;
+      const desc = `Revisão D+${d} — ${baseTitulo}`;
+      const duplicado = this._eventos.some((e) => !e.concluido && e.data === iso && e.titulo === desc);
+      if (duplicado) continue;
+      this._eventos.push({
+        id: `ev-rev-${Date.now()}-${d}-${Math.random().toString(36).slice(2, 5)}`,
+        data: iso,
+        tipo: "meta",
+        titulo: desc,
+        disciplina: String(disciplina || ""),
+        baralhoId: String(baralhoId || ""),
+        concluido: false
+      });
+      criados += 1;
+    }
+
+    if (criados > 0) {
+      this._eventos.sort((a, b) => a.data.localeCompare(b.data));
+      saveAgendaEvents(this._eventos);
+      this.renderCalendario();
+      this.renderAgenda();
+      this.atualizarContadoresEBanner();
+    }
+    return criados;
+  }
+
   obterProximoEventoPorBaralho(baralhoId) {
     const hoje = hojeISO();
     const futuros = this._eventos
