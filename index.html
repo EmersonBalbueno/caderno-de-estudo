@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Caderno de Estudo — Mesa Acadêmica Futurista Offline</title>
-  <meta name="description" content="Aplicativo PWA offline-first de estudo universitário com baralhos em Quiz e Flashcards, Palavras Cruzadas interativas, Cartas Brancas, Vide Verso literal, apontamentos, calendário de provas, pesquisa em bases de dados e cronômetro de foco.">
-  <meta name="theme-color" content="#DCE9F0">
+  <meta name="description" content="Aplicativo PWA instalável e offline-first para estudo universitário e ensino médio com Quiz, Flashcards com Vide Verso, Complete as Lacunas, Palavras Cruzadas, Apontamentos, Agenda e Pesquisa.">
+  <meta name="theme-color" content="#0F4668">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Caderno">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Caderno de Estudo — Mesa Acadêmica Futurista Offline">
-  <meta property="og:description" content="Estante de baralhos, Palavras Cruzadas, Cartas Brancas, Vide Verso, apontamentos, agenda e pesquisa — 100% offline.">
+  <meta property="og:description" content="Estante de baralhos, Complete as Lacunas, Palavras Cruzadas, Cartas Brancas, Vide Verso, apontamentos, agenda e pesquisa — instalável no PC e celular.">
   <meta property="og:locale" content="pt_BR">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Caderno de Estudo — Mesa Acadêmica Futurista Offline">
-  <meta name="twitter:description" content="PWA universitário futurista e offline-first para estudo ativo, cruzadas, fichamentos, agenda e pesquisa.">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
   <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
@@ -25,16 +26,16 @@
     "@type": "WebApplication",
     "name": "Caderno de Estudo",
     "applicationCategory": "EducationalApplication",
-    "operatingSystem": "Web, Android, iOS, Desktop",
+    "operatingSystem": "Web, Windows, macOS, Linux, Android, iOS",
     "inLanguage": "pt-BR",
-    "description": "Mesa acadêmica web progressiva futurista e offline-first com baralhos em Quiz e Flashcard, Palavras Cruzadas, Cartas Brancas, caderno de fichamento, agenda de provas e diretório de bases de pesquisa."
+    "description": "Mesa acadêmica web progressiva futurista e offline-first com baralhos em Quiz e Flashcard, Complete as Lacunas, Palavras Cruzadas, Cartas Brancas, fichamento, agenda e pesquisa."
   }
   </script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
 
-  <!-- SPRITE VETORIAL METÁLICO EM OURO PURO (ÍCONES DOURADOS BEM DESTACADOS) -->
+  <!-- SPRITE VETORIAL METÁLICO EM OURO PURO -->
   <svg class="svg-defs-hidden" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="gold-icon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -43,6 +44,25 @@
         <stop offset="100%" stop-color="#A67112"/>
       </linearGradient>
     </defs>
+    <symbol id="ic-menu" viewBox="0 0 24 24" fill="none" stroke="url(#gold-icon-grad)" stroke-width="2.2" stroke-linecap="round">
+      <path d="M4 6.5h16"/>
+      <path d="M4 12h16"/>
+      <path d="M4 17.5h16"/>
+    </symbol>
+    <symbol id="ic-install" viewBox="0 0 24 24" fill="none" stroke="url(#gold-icon-grad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="3" width="16" height="12" rx="2"/>
+      <path d="M12 6.5v6"/>
+      <path d="M9.5 10l2.5 2.5L14.5 10"/>
+      <path d="M8 20h8"/>
+      <path d="M12 15v5"/>
+    </symbol>
+    <symbol id="ic-cloze" viewBox="0 0 24 24" fill="none" stroke="url(#gold-icon-grad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 6h16"/>
+      <path d="M4 11h5"/>
+      <rect x="11" y="9" width="9" height="4.5" rx="1.5" fill="url(#gold-icon-grad)" fill-opacity="0.28"/>
+      <path d="M4 17h9"/>
+      <path d="M15.5 17h4.5"/>
+    </symbol>
     <symbol id="ic-shelf" viewBox="0 0 24 24" fill="none" stroke="url(#gold-icon-grad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4 19.5h16"/>
       <path d="M6 19.5V5.5a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1v14"/>
@@ -144,103 +164,137 @@
     </symbol>
   </svg>
 
-  <!-- CABEÇALHO FUTURISTA EM CHASSI GRAFITE-PRATA-TERRACOTA COM MOLDURA DE PRECISÃO -->
+  <!-- CABEÇALHO SLIM ESTÁTICO (ZERO SOBREPOSIÇÃO AO ROLAR A TELA) -->
   <header class="app-header">
-    <div class="header-frame hud-frame">
-      <span class="corner-ornament corner-tl" aria-hidden="true"></span>
-      <span class="corner-ornament corner-tr" aria-hidden="true"></span>
-      <span class="corner-ornament corner-bl" aria-hidden="true"></span>
-      <span class="corner-ornament corner-br" aria-hidden="true"></span>
+    <div class="header-slim-bar hud-panel">
+      <div class="slim-left">
+        <button id="btn-abrir-menu" class="btn-hamburger" type="button" aria-expanded="false" aria-controls="drawer-menu" aria-label="Abrir menu principal do Caderno de Estudo">
+          <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-menu"></use></svg></span>
+          <span class="hamburger-label">Menu</span>
+        </button>
 
-      <div class="header-inner">
-        <div class="brand-group">
-          <button id="btn-voltar-inicio" class="btn-header btn-back-home" type="button" hidden aria-label="Voltar para a estante de baralhos">
-            <span aria-hidden="true">←</span>
-            <span class="btn-label">Estante</span>
-          </button>
+        <button id="btn-voltar-inicio" class="btn-header btn-back-home" type="button" hidden aria-label="Voltar para a estante de baralhos">
+          <span aria-hidden="true">←</span>
+          <span>Estante</span>
+        </button>
 
-          <div class="brand-mark-wrap">
-            <img class="brand-logo" src="./assets/icons/icon.svg" alt="" width="44" height="44">
-            <div class="brand-title-wrap">
-              <div class="brand-line">
-                <h1 class="app-title">Caderno de Estudo</h1>
-                <span id="status-rede" class="badge-rede" aria-live="polite">Online</span>
-              </div>
-              <p class="app-tagline">Mesa Acadêmica Futurista · Baralhos, Cruzadas, Fichamento &amp; Pesquisa</p>
-            </div>
+        <div class="brand-mark-wrap">
+          <img class="brand-logo-slim" src="./assets/icons/icon.svg" alt="" width="34" height="34">
+          <div class="brand-line">
+            <h1 class="app-title-slim">Caderno de Estudo</h1>
+            <span id="indicador-secao-ativa" class="badge badge-discipline">Estante</span>
+            <span id="status-rede" class="badge-rede" aria-live="polite">Online</span>
           </div>
         </div>
-
-        <nav class="header-controls" aria-label="Estilo visual, acessibilidade e áudio">
-          <div class="skin-switcher" role="group" aria-label="Escolher paleta do caderno">
-            <button id="btn-skin-editorial" class="btn-skin" type="button" data-skin-option="editorial" aria-pressed="true" aria-label="Paleta Petróleo Metálico">
-              <span class="skin-dot skin-dot-editorial" aria-hidden="true"></span>
-              <span>Petróleo</span>
-            </button>
-            <button id="btn-skin-universitario" class="btn-skin" type="button" data-skin-option="universitario" aria-pressed="false" aria-label="Paleta Clássico Metálico">
-              <span class="skin-dot skin-dot-universitario" aria-hidden="true"></span>
-              <span>Clássico</span>
-            </button>
-            <button id="btn-skin-acervo" class="btn-skin" type="button" data-skin-option="acervo" aria-pressed="false" aria-label="Paleta Acervo Metálico">
-              <span class="skin-dot skin-dot-acervo" aria-hidden="true"></span>
-              <span>Acervo</span>
-            </button>
-          </div>
-
-          <div class="header-divider" aria-hidden="true"></div>
-
-          <div class="control-group" role="group" aria-label="Tamanho da fonte">
-            <button id="btn-font-down" class="btn-header btn-control" type="button" aria-label="Diminuir tamanho da fonte">A−</button>
-            <button id="btn-font-up" class="btn-header btn-control" type="button" aria-label="Aumentar tamanho da fonte">A+</button>
-          </div>
-          <button id="btn-tema" class="btn-header btn-control" type="button" aria-pressed="false" aria-label="Alternar tema claro e noturno">Claro</button>
-          <button id="btn-som" class="btn-header btn-control" type="button" aria-pressed="true" aria-label="Ativar ou silenciar feedback sonoro">Som: On</button>
-          <button id="btn-tts-mudo" class="btn-header btn-control" type="button" aria-pressed="false" aria-label="Silenciar leitura em voz alta">Voz: On</button>
-        </nav>
       </div>
 
-      <!-- BARRA DE NAVEGAÇÃO FUTURISTA DA MESA ACADÊMICA -->
-      <div id="barra-mesa" class="workspace-nav-bar">
-        <div class="workspace-nav-inner">
-          <div class="workspace-tabs" role="tablist" aria-label="Seções do Caderno de Estudo">
-            <button id="tab-estante" class="nav-tab" type="button" role="tab" data-tab="estante" aria-selected="true" aria-controls="tela-biblioteca">
-              <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-shelf"></use></svg></span>
-              <span>Estante</span>
-            </button>
-            <button id="tab-cruzadas" class="nav-tab" type="button" role="tab" data-tab="cruzadas" aria-selected="false" aria-controls="tela-cruzadas">
-              <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-crossword"></use></svg></span>
-              <span>Cruzadas</span>
-            </button>
-            <button id="tab-anotacoes" class="nav-tab" type="button" role="tab" data-tab="anotacoes" aria-selected="false" aria-controls="tela-anotacoes">
-              <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-note"></use></svg></span>
-              <span>Apontamentos</span>
-              <span id="badge-count-notas" class="tab-pill">0</span>
-            </button>
-            <button id="tab-agenda" class="nav-tab" type="button" role="tab" data-tab="agenda" aria-selected="false" aria-controls="tela-agenda">
-              <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-calendar"></use></svg></span>
-              <span>Agenda</span>
-              <span id="badge-count-agenda" class="tab-pill">0</span>
-            </button>
-            <button id="tab-pesquisa" class="nav-tab" type="button" role="tab" data-tab="pesquisa" aria-selected="false" aria-controls="tela-pesquisa">
-              <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-database"></use></svg></span>
-              <span>Pesquisa &amp; Bases</span>
-            </button>
-          </div>
-
-          <div class="workspace-utilities">
-            <button id="btn-toggle-foco" class="btn-utility" type="button" aria-expanded="false" aria-controls="painel-foco">
-              <span class="gold-ic-chip gold-ic-chip-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-timer"></use></svg></span>
-              <span id="foco-mini-tempo">25:00</span>
-            </button>
-            <button id="btn-toggle-backup" class="btn-utility" type="button" aria-expanded="false" aria-controls="painel-backup" aria-label="Abrir backup portátil do caderno">
-              <span class="gold-ic-chip gold-ic-chip-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-backup"></use></svg></span>
-              <span class="utility-label">Backup</span>
-            </button>
-          </div>
-        </div>
+      <div class="slim-right">
+        <button id="btn-toggle-foco" class="btn-utility" type="button" aria-expanded="false" aria-controls="painel-foco" aria-label="Abrir cronômetro de foco">
+          <span class="gold-ic-chip gold-ic-chip-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-timer"></use></svg></span>
+          <span id="foco-mini-tempo">25:00</span>
+        </button>
+        <button id="btn-instalar-topo" class="btn-utility btn-install-accent" type="button" aria-label="Instalar Caderno de Estudo no PC ou celular">
+          <span class="gold-ic-chip gold-ic-chip-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-install"></use></svg></span>
+          <span class="utility-label">Instalar</span>
+        </button>
       </div>
     </div>
   </header>
+
+  <!-- GAVETA HAMBÚRGUER (TODA A NAVEGAÇÃO, TEMAS, ACESSIBILIDADE, BACKUP E INSTALAÇÃO) -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="drawer-menu" class="hamburger-drawer hud-frame" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-titulo">
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <img class="brand-logo-slim" src="./assets/icons/icon.svg" alt="" width="34" height="34">
+        <div>
+          <h2 id="drawer-titulo" class="drawer-title">Menu do Caderno</h2>
+          <p class="drawer-subtitle">Mesa Acadêmica Futurista · v4.1</p>
+        </div>
+      </div>
+      <button id="btn-fechar-menu" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar menu">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <p class="drawer-section-label">Módulos de Estudo</p>
+        <div class="drawer-nav-list" role="tablist" aria-label="Seções do Caderno de Estudo">
+          <button id="tab-estante" class="nav-tab drawer-tab" type="button" role="tab" data-tab="estante" aria-selected="true" aria-controls="tela-biblioteca">
+            <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-shelf"></use></svg></span>
+            <span>Estante de Baralhos</span>
+          </button>
+          <button id="tab-lacunas" class="nav-tab drawer-tab" type="button" role="tab" data-tab="lacunas" aria-selected="false" aria-controls="tela-lacunas">
+            <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-cloze"></use></svg></span>
+            <span>Complete as Lacunas</span>
+            <span id="badge-count-lacunas" class="tab-pill">0</span>
+          </button>
+          <button id="tab-cruzadas" class="nav-tab drawer-tab" type="button" role="tab" data-tab="cruzadas" aria-selected="false" aria-controls="tela-cruzadas">
+            <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-crossword"></use></svg></span>
+            <span>Palavras Cruzadas</span>
+          </button>
+          <button id="tab-anotacoes" class="nav-tab drawer-tab" type="button" role="tab" data-tab="anotacoes" aria-selected="false" aria-controls="tela-anotacoes">
+            <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-note"></use></svg></span>
+            <span>Apontamentos &amp; Fichamento</span>
+            <span id="badge-count-notas" class="tab-pill">0</span>
+          </button>
+          <button id="tab-agenda" class="nav-tab drawer-tab" type="button" role="tab" data-tab="agenda" aria-selected="false" aria-controls="tela-agenda">
+            <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-calendar"></use></svg></span>
+            <span>Calendário &amp; Agenda</span>
+            <span id="badge-count-agenda" class="tab-pill">0</span>
+          </button>
+          <button id="tab-pesquisa" class="nav-tab drawer-tab" type="button" role="tab" data-tab="pesquisa" aria-selected="false" aria-controls="tela-pesquisa">
+            <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-database"></use></svg></span>
+            <span>Pesquisa &amp; Bases</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <p class="drawer-section-label">Paleta Metálica</p>
+        <div class="skin-switcher drawer-skins" role="group" aria-label="Escolher paleta do caderno">
+          <button id="btn-skin-editorial" class="btn-skin" type="button" data-skin-option="editorial" aria-pressed="true" aria-label="Paleta Petróleo Metálico">
+            <span class="skin-dot skin-dot-editorial" aria-hidden="true"></span>
+            <span>Petróleo</span>
+          </button>
+          <button id="btn-skin-universitario" class="btn-skin" type="button" data-skin-option="universitario" aria-pressed="false" aria-label="Paleta Clássico Metálico">
+            <span class="skin-dot skin-dot-universitario" aria-hidden="true"></span>
+            <span>Clássico</span>
+          </button>
+          <button id="btn-skin-acervo" class="btn-skin" type="button" data-skin-option="acervo" aria-pressed="false" aria-label="Paleta Acervo Metálico">
+            <span class="skin-dot skin-dot-acervo" aria-hidden="true"></span>
+            <span>Acervo</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <p class="drawer-section-label">Leitura, Áudio &amp; Tema</p>
+        <div class="drawer-controls-grid">
+          <button id="btn-font-down" class="btn-header btn-control" type="button" aria-label="Diminuir tamanho da fonte">Fonte A−</button>
+          <button id="btn-font-up" class="btn-header btn-control" type="button" aria-label="Aumentar tamanho da fonte">Fonte A+</button>
+          <button id="btn-tema" class="btn-header btn-control" type="button" aria-pressed="false" aria-label="Alternar tema claro e noturno">Claro</button>
+          <button id="btn-som" class="btn-header btn-control" type="button" aria-pressed="true" aria-label="Ativar ou silenciar feedback sonoro">Som: On</button>
+          <button id="btn-tts-mudo" class="btn-header btn-control" type="button" aria-pressed="false" aria-label="Silenciar leitura em voz alta">Voz: On</button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <p class="drawer-section-label">Ferramentas &amp; Aplicativo</p>
+        <div class="drawer-tools-list">
+          <button id="btn-drawer-foco" class="btn btn-secondary btn-sm drawer-tool-btn" type="button">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-timer"></use></svg> Cronômetro de Foco (Pomodoro)
+          </button>
+          <button id="btn-toggle-backup" class="btn btn-secondary btn-sm drawer-tool-btn" type="button" aria-expanded="false" aria-controls="painel-backup">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-backup"></use></svg> Backup Portátil (.json)
+          </button>
+          <button id="btn-instalar-drawer" class="btn btn-graphite-gold btn-sm drawer-tool-btn" type="button">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-install"></use></svg> Instalar no PC ou Celular
+          </button>
+          <p id="status-pwa-instalado" class="drawer-pwa-status" hidden>Aplicativo já instalado neste dispositivo ✓</p>
+        </div>
+      </div>
+    </div>
+  </aside>
 
   <!-- PAINEL EXPANSÍVEL: CRONÔMETRO DE FOCO -->
   <section id="painel-foco" class="utility-drawer" hidden aria-label="Cronômetro de foco de estudo">
@@ -271,7 +325,7 @@
     <div class="utility-drawer-inner backup-drawer-grid hud-panel">
       <div>
         <p class="eyebrow">Portabilidade entre Dispositivos</p>
-        <p class="drawer-desc">Salve em um único arquivo <code>.json</code> todo o seu progresso de baralhos, palavras cruzadas, apontamentos, agenda, bases personalizadas e preferências.</p>
+        <p class="drawer-desc">Salve em um único arquivo <code>.json</code> todo o seu progresso de baralhos, textos com lacunas, palavras cruzadas, apontamentos, agenda, bases personalizadas e preferências.</p>
       </div>
       <div class="backup-actions">
         <button id="btn-exportar-backup" class="btn btn-primary btn-sm" type="button">
@@ -298,9 +352,9 @@
         <span class="corner-ornament corner-br" aria-hidden="true"></span>
 
         <div class="hero-copy">
-          <p class="hero-eyebrow">Estante Universitária · Arquitetura Futurista Metálica</p>
+          <p class="hero-eyebrow">Estante Universitária · Estudo Ativo Offline</p>
           <h2 id="titulo-biblioteca" class="section-title">Estante de Baralhos</h2>
-          <p class="section-subtitle">Estude qualquer disciplina em Quiz, Flashcards com <strong>Vide Verso</strong>, Palavras Cruzadas ou Cartas Brancas — ou importe arquivos <code>.json</code> do aparelho.</p>
+          <p class="section-subtitle">Estude em Quiz, Flashcards com <strong>Vide Verso</strong>, <strong>Complete as Lacunas</strong>, Palavras Cruzadas ou Cartas Brancas — ou importe arquivos <code>.json</code> do aparelho.</p>
           <div class="hero-metrics" aria-label="Resumo geral do acervo">
             <span class="hero-pill"><strong id="stat-total-baralhos">0</strong> baralhos</span>
             <span class="hero-pill hero-pill-ok"><strong id="stat-total-dominadas">0</strong> dominadas</span>
@@ -315,13 +369,16 @@
               <svg class="ic" aria-hidden="true"><use href="#ic-upload"></use></svg> Importar .json
             </label>
             <input id="input-importar-json" class="sr-only" type="file" accept=".json,application/json">
-            <button id="btn-ir-cruzadas" class="btn btn-primary" type="button">
-              <svg class="ic" aria-hidden="true"><use href="#ic-crossword"></use></svg> Palavras Cruzadas
+            <button id="btn-ir-lacunas" class="btn btn-primary" type="button">
+              <svg class="ic" aria-hidden="true"><use href="#ic-cloze"></use></svg> Complete as Lacunas
+            </button>
+            <button id="btn-ir-cruzadas" class="btn btn-secondary" type="button">
+              <svg class="ic" aria-hidden="true"><use href="#ic-crossword"></use></svg> Cruzadas
             </button>
             <button id="btn-sortear-carta-branca" class="btn btn-pearl-metal" type="button">
               <svg class="ic" aria-hidden="true"><use href="#ic-spark"></use></svg> Carta Branca
             </button>
-            <button id="btn-baixar-modelo" class="btn btn-secondary" type="button">
+            <button id="btn-baixar-modelo" class="btn btn-ghost" type="button">
               <svg class="ic" aria-hidden="true"><use href="#ic-backup"></use></svg> Modelo .json
             </button>
           </div>
@@ -373,7 +430,182 @@
     </section>
 
     <!-- ===============================================================
-         ABA 2: PALAVRAS CRUZADAS ACADÊMICAS (CURADAS + GERADOR AUTOMÁTICO DE BARALHOS)
+         ABA 2: COMPLETE AS LACUNAS (CLOZE / RELEITURA ATIVA DE ARTIGOS)
+         =============================================================== -->
+    <section id="tela-lacunas" class="view-section" role="tabpanel" hidden aria-labelledby="titulo-lacunas">
+      <div class="panel-banner hud-frame">
+        <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+        <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-br" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">Releitura Ativa &amp; Evocação em Contexto (Cloze)</p>
+          <h2 id="titulo-lacunas" class="section-title">Complete as Lacunas</h2>
+          <p class="section-subtitle">Cole o artigo ou trecho que acabou de ler, crie lacunas automaticamente ou clicando nas palavras-chave e releia completando de memória com pistas progressivas.</p>
+        </div>
+        <div class="segmented-control" role="group" aria-label="Alternar entre estudar e criar texto com lacunas">
+          <button id="btn-cloze-modo-estudar" class="seg-btn" type="button" aria-pressed="true">Estudar texto</button>
+          <button id="btn-cloze-modo-criar" class="seg-btn" type="button" aria-pressed="false">+ Novo texto / Artigo</button>
+        </div>
+      </div>
+
+      <!-- SUB-VISÃO A: ESTUDAR TEXTO COM LACUNAS -->
+      <div id="cloze-painel-estudar" class="cloze-study-wrap">
+        <section class="filters-panel hud-panel" aria-label="Escolher texto com lacunas">
+          <div class="cloze-top-controls">
+            <div class="field-group cloze-select-wrap">
+              <label for="cloze-select-texto">Biblioteca de textos com lacunas</label>
+              <select id="cloze-select-texto"></select>
+            </div>
+            <div class="cloze-top-btns">
+              <button id="btn-cloze-editar" class="btn btn-secondary btn-sm" type="button">
+                <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-pen"></use></svg> Editar / Duplicar
+              </button>
+              <button id="btn-cloze-excluir" class="btn btn-ghost btn-sm" type="button" hidden>Excluir</button>
+            </div>
+          </div>
+
+          <div class="cloze-toggles-row">
+            <label class="checkbox-label" for="cloze-check-banco">
+              <input id="cloze-check-banco" type="checkbox">
+              <span>Mostrar <strong>Banco de palavras</strong> embaralhadas (apoio)</span>
+            </label>
+            <label class="checkbox-label" for="cloze-check-acentos">
+              <input id="cloze-check-acentos" type="checkbox">
+              <span>Exigir acentuação exata</span>
+            </label>
+          </div>
+        </section>
+
+        <div class="cw-status-card hud-panel">
+          <div class="cw-status-head">
+            <div>
+              <h3 id="cloze-titulo-ativo" class="panel-heading">Texto de Estudo</h3>
+              <p id="cloze-meta-ativo" class="cw-meta-sub"></p>
+            </div>
+            <span id="cloze-progresso-label" class="badge badge-period">0 acertos</span>
+          </div>
+          <progress id="cloze-barra-progresso" class="progress-bar" value="0" max="100" aria-label="Progresso das lacunas"></progress>
+        </div>
+
+        <div id="cloze-banner-concluido" class="result-banner is-correct" hidden role="status">
+          <span id="cloze-texto-concluido"></span>
+        </div>
+
+        <!-- BANCO DE PALAVRAS OPCIONAL -->
+        <div id="cloze-banco-palavras" class="cloze-bank-box hud-panel" hidden aria-label="Banco de palavras disponíveis"></div>
+
+        <!-- BARRA DE PISTA E AJUDAS DA LACUNA ATIVA -->
+        <div class="cw-active-clue hud-panel">
+          <div class="cw-active-clue-top">
+            <span id="cloze-pista-num" class="cw-dir-pill">Lacuna #1</span>
+            <div class="cloze-hint-actions">
+              <button id="btn-cloze-pista-formato" class="btn btn-hint btn-sm" type="button">
+                <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-bulb"></use></svg> Ver formato
+              </button>
+              <button id="btn-cloze-revelar-letra" class="btn btn-hint btn-sm" type="button">
+                +1 letra
+              </button>
+              <button id="btn-cloze-revelar-lacuna" class="btn btn-hint btn-sm" type="button">
+                <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-bookmark"></use></svg> Revelar lacuna
+              </button>
+            </div>
+          </div>
+          <p id="cloze-pista-texto" class="cw-active-clue-text">Clique em qualquer lacuna abaixo para ler sua pista ou dica.</p>
+        </div>
+
+        <!-- ARTIGO / TEXTO INTERATIVO -->
+        <article class="cloze-paper hud-frame">
+          <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+          <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+          <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+          <span class="corner-ornament corner-br" aria-hidden="true"></span>
+          <div id="cloze-texto-render" class="cloze-reading-body"></div>
+        </article>
+
+        <!-- AÇÕES DA RODADA DE LACUNAS -->
+        <div class="cw-toolbar">
+          <button id="btn-cloze-verificar" class="btn btn-primary btn-sm" type="button">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-check"></use></svg> Verificar todas
+          </button>
+          <button id="btn-cloze-refazer-erradas" class="btn btn-graphite-gold btn-sm" type="button">
+            Refazer só erradas / ajuda
+          </button>
+          <button id="btn-cloze-reiniciar" class="btn btn-secondary btn-sm" type="button">Reiniciar texto</button>
+          <button id="btn-cloze-fichar" class="btn btn-ghost btn-sm" type="button">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-pen"></use></svg> Fichar nos Apontamentos
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-VISÃO B: CONSTRUTOR DE LACUNAS (COLAR ARTIGO + AUTOMÁTICO OU CLIQUE) -->
+      <div id="cloze-painel-criar" hidden>
+        <form id="form-cloze-criar" class="editorial-panel hud-panel">
+          <h3 class="panel-heading">Jogar artigo ou resumo para criar lacunas</h3>
+          <input id="cloze-id-edicao" type="hidden" value="">
+
+          <div class="form-row-3">
+            <div class="field-group">
+              <label for="cloze-input-titulo">Título do artigo ou capítulo</label>
+              <input id="cloze-input-titulo" type="text" placeholder="Ex.: Capítulo 2 — Catalogação Descritiva" required>
+            </div>
+            <div class="field-group">
+              <label for="cloze-input-disciplina">Disciplina</label>
+              <input id="cloze-input-disciplina" type="text" placeholder="Ex.: Representação Descritiva, Biologia...">
+            </div>
+            <div class="field-group">
+              <label for="cloze-input-fonte">Referência / Páginas (opcional)</label>
+              <input id="cloze-input-fonte" type="text" placeholder="Ex.: MEY (2009), p. 42-45">
+            </div>
+          </div>
+
+          <div class="cloze-builder-tools">
+            <label class="btn btn-secondary btn-sm file-trigger" for="cloze-input-arquivo">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-upload"></use></svg> Carregar .txt / .md
+            </label>
+            <input id="cloze-input-arquivo" class="sr-only" type="file" accept=".txt,.md,text/plain,text/markdown">
+
+            <div class="cloze-auto-group">
+              <select id="cloze-select-densidade" aria-label="Quantidade de lacunas automáticas">
+                <option value="leve">Lacunas: Leve (~10%)</option>
+                <option value="media" selected>Lacunas: Média (~18%)</option>
+                <option value="intensa">Lacunas: Intensa (~28%)</option>
+              </select>
+              <button id="btn-cloze-auto-gerar" class="btn btn-graphite-gold btn-sm" type="button">
+                <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-spark"></use></svg> Gerar lacunas automaticamente
+              </button>
+            </div>
+
+            <button id="btn-cloze-modo-clique" class="btn btn-secondary btn-sm" type="button" aria-pressed="false">
+              Escolher palavras clicando
+            </button>
+            <button id="btn-cloze-marcar-selecao" class="btn btn-ghost btn-sm" type="button">
+              Marcar seleção [[...]]
+            </button>
+            <button id="btn-cloze-limpar-marcas" class="btn btn-ghost btn-sm" type="button">
+              Limpar marcas
+            </button>
+          </div>
+
+          <div class="field-group">
+            <label for="cloze-textarea-texto">Texto do artigo (use <code>[[palavra]]</code> ou <code>[[palavra|sua dica]]</code>, ou clique nos botões acima)</label>
+            <textarea id="cloze-textarea-texto" rows="10" placeholder="Cole aqui os parágrafos do artigo ou resumo que você acabou de ler..."></textarea>
+          </div>
+
+          <div id="cloze-clique-palavras" class="cloze-click-box" hidden></div>
+
+          <p id="cloze-preview-count" class="cw-meta-sub"></p>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Salvar e estudar agora</button>
+            <button id="btn-cloze-cancelar-criar" class="btn btn-ghost" type="button">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         ABA 3: PALAVRAS CRUZADAS ACADÊMICAS
          =============================================================== -->
     <section id="tela-cruzadas" class="view-section" role="tabpanel" hidden aria-labelledby="titulo-cruzadas">
       <div class="panel-banner hud-frame">
@@ -388,7 +620,6 @@
         </div>
       </div>
 
-      <!-- SELETOR DE CRUZADA CURADA OU GERAÇÃO A PARTIR DE BARALHO -->
       <section class="filters-panel hud-panel cw-selector-bar" aria-label="Selecionar ou gerar palavras cruzadas">
         <div class="cw-selector-grid">
           <div class="field-group">
@@ -409,7 +640,6 @@
         </div>
       </section>
 
-      <!-- MESA INTERATIVA DAS CRUZADAS -->
       <div class="cw-workspace">
         <div class="cw-board-col">
           <div class="cw-status-card hud-panel">
@@ -427,7 +657,6 @@
             <span id="cw-texto-concluida"></span>
           </div>
 
-          <!-- PISTA ATIVA EM DESTAQUE LOGO ACIMA DA GRADE -->
           <div class="cw-active-clue hud-panel">
             <div class="cw-active-clue-top">
               <span id="cw-dica-ativa-dir" class="cw-dir-pill">→ Horizontal</span>
@@ -442,7 +671,6 @@
             </div>
           </div>
 
-          <!-- GRADE METÁLICA FUTURISTA -->
           <div class="cw-grid-chassis hud-frame">
             <span class="corner-ornament corner-tl" aria-hidden="true"></span>
             <span class="corner-ornament corner-tr" aria-hidden="true"></span>
@@ -453,7 +681,6 @@
             </div>
           </div>
 
-          <!-- CONTROLES DE VERIFICAÇÃO E AJUDAS -->
           <div class="cw-toolbar">
             <button id="btn-cw-verificar" class="btn btn-primary btn-sm" type="button">
               <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-check"></use></svg> Verificar grade
@@ -468,7 +695,6 @@
           </div>
         </div>
 
-        <!-- PAINEL DE PISTAS HORIZONTAIS & VERTICAIS -->
         <aside class="cw-clues-col" aria-label="Lista de pistas">
           <div class="editorial-panel hud-panel">
             <h3 class="panel-heading">→ Horizontais</h3>
@@ -483,7 +709,7 @@
     </section>
 
     <!-- ===============================================================
-         ABA 3: APONTAMENTOS & FICHAMENTO
+         ABA 4: APONTAMENTOS & FICHAMENTO
          =============================================================== -->
     <section id="tela-anotacoes" class="view-section" role="tabpanel" hidden aria-labelledby="titulo-anotacoes">
       <div class="panel-banner hud-frame">
@@ -588,7 +814,7 @@
     </section>
 
     <!-- ===============================================================
-         ABA 4: CALENDÁRIO & AGENDA ACADÊMICA
+         ABA 5: CALENDÁRIO & AGENDA ACADÊMICA
          =============================================================== -->
     <section id="tela-agenda" class="view-section" role="tabpanel" hidden aria-labelledby="titulo-agenda">
       <div class="panel-banner hud-frame">
@@ -676,7 +902,7 @@
     </section>
 
     <!-- ===============================================================
-         ABA 5: ÁREA DE PESQUISA & BASES DE DADOS
+         ABA 6: ÁREA DE PESQUISA & BASES DE DADOS
          =============================================================== -->
     <section id="tela-pesquisa" class="view-section" role="tabpanel" hidden aria-labelledby="titulo-pesquisa">
       <div class="panel-banner hud-frame">
@@ -709,7 +935,7 @@
         </div>
         <details class="boolean-help">
           <summary>Guia rápido de estratégia de busca</summary>
-          <p><strong>AND</strong> restringe (exige os dois termos); <strong>OR</strong> amplia (sinônimos ou idiomas, ex.: <code>biblioteca OR library</code>); <strong>NOT</strong> exclui termos indesejados; <strong>"aspas"</strong> busca a expressão exata. Ao clicar em <strong>Pesquisar</strong> em qualquer base abaixo, a busca abre em nova aba.</p>
+          <p><strong>AND</strong> restringe (exige os dois termos); <strong>OR</strong> amplia (sinônimos ou idiomas, ex.: <code>biblioteca OR library</code>); <strong>NOT</strong> exclui termos indesejados; <strong>"aspas"</strong> busca a expressão exata.</p>
         </details>
       </section>
 
@@ -761,7 +987,7 @@
     </section>
 
     <!-- ===============================================================
-         TELA DE ESTUDO (QUIZ / FLASHCARD) — MOLDURA FUTURISTA METÁLICA + VIDE VERSO
+         TELA DE ESTUDO (QUIZ / FLASHCARD)
          =============================================================== -->
     <section id="tela-estudo" class="view-section" hidden aria-labelledby="estudo-titulo-baralho">
       <div class="study-topbar hud-panel">
@@ -798,7 +1024,6 @@
         <progress id="barra-progresso" class="progress-bar" value="0" max="100" aria-label="Progresso da rodada"></progress>
       </div>
 
-      <!-- CARTA ATIVA FUTURISTA -->
       <div class="card-stage">
         <article id="container-carta" class="study-card" data-diff="facil" aria-live="polite">
           <div class="card-strip" aria-hidden="true"></div>
@@ -828,7 +1053,6 @@
             </div>
           </header>
 
-          <!-- APONTAMENTO RÁPIDO VINCULADO À CARTA ATUAL -->
           <div id="bloco-nota-carta" class="card-note-drawer" hidden>
             <div class="field-group">
               <label for="input-nota-carta">Apontamento rápido sobre esta carta (salva em Apontamentos já com a fonte do artigo)</label>
@@ -893,7 +1117,6 @@
                 </div>
               </div>
 
-              <!-- VERSO DA CARTA + VIDE VERSO -->
               <section id="verso-carta" class="card-back" hidden aria-label="Verso da carta e rastreabilidade">
                 <div id="banner-resultado" class="result-banner" role="status"></div>
 
@@ -908,7 +1131,6 @@
                   <ul id="lista-erros-demais" class="errors-list"></ul>
                 </div>
 
-                <!-- VIDE VERSO -->
                 <details id="bloco-vide-verso" class="vide-verso-box" open>
                   <summary class="vide-verso-summary">
                     <span class="vide-verso-title-wrap">
@@ -954,7 +1176,6 @@
         </article>
       </div>
 
-      <!-- RESUMO DA RODADA -->
       <section id="resumo-rodada" class="summary-card hud-frame" hidden aria-labelledby="titulo-resumo">
         <span class="corner-ornament corner-tl" aria-hidden="true"></span>
         <span class="corner-ornament corner-tr" aria-hidden="true"></span>
@@ -1023,10 +1244,57 @@
     </div>
   </div>
 
+  <!-- MODAL DE INSTALAÇÃO NO PC E CELULAR (PWA) -->
+  <div id="modal-instalar-pwa" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pwa-modal-titulo">
+    <div class="modal-card editorial-panel hud-frame pwa-install-modal">
+      <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+      <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+      <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+      <span class="corner-ornament corner-br" aria-hidden="true"></span>
+
+      <div class="cb-top-row">
+        <p class="eyebrow">Aplicativo Instalável · Offline-First</p>
+        <button id="btn-fechar-pwa" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar guia de instalação">✕ Fechar</button>
+      </div>
+      <h3 id="pwa-modal-titulo" class="panel-heading">Instalar o Caderno de Estudo no PC ou Celular</h3>
+      <p id="pwa-modal-status" class="section-subtitle">Instale como aplicativo independente para abrir sem barra do navegador e estudar 100% offline.</p>
+
+      <div id="pwa-acao-direta" class="pwa-direct-box" hidden>
+        <button id="btn-pwa-instalar-agora" class="btn btn-graphite-gold btn-full" type="button">
+          <svg class="ic" aria-hidden="true"><use href="#ic-install"></use></svg> Instalar Caderno de Estudo Agora
+        </button>
+      </div>
+
+      <div class="pwa-guides-grid">
+        <div class="pwa-guide-card">
+          <h4>Computador (Chrome ou Edge)</h4>
+          <ol>
+            <li>Clique no ícone de <strong>Instalar</strong> (telinha com seta) no canto direito da barra de endereços.</li>
+            <li>Ou abra o menu <strong>⋮</strong> → <strong>Transmitir, salvar e compartilhar</strong> → <strong>Instalar Caderno de Estudo</strong>.</li>
+          </ol>
+        </div>
+        <div class="pwa-guide-card">
+          <h4>Celular Android (Chrome / Samsung)</h4>
+          <ol>
+            <li>Toque nos <strong>três pontinhos (⋮)</strong> do Chrome (ou menu <strong>≡</strong> do Samsung Internet).</li>
+            <li>Escolha <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong> e confirme.</li>
+          </ol>
+        </div>
+        <div class="pwa-guide-card">
+          <h4>iPhone / iPad (Safari)</h4>
+          <ol>
+            <li>Abra o link no <strong>Safari</strong> e toque no botão <strong>Compartilhar</strong> (quadrado com seta para cima).</li>
+            <li>Role as opções, toque em <strong>Adicionar à Tela de Início</strong> e depois em <strong>Adicionar</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast-regiao" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <footer class="app-footer">
-    <p><strong>Caderno de Estudo</strong> · v4.0 Edição Futurista Metálica · Baralhos, Palavras Cruzadas &amp; Vide Verso · Offline-First.</p>
+    <p><strong>Caderno de Estudo</strong> · v4.1 Edição Futurista · Baralhos, Complete as Lacunas, Cruzadas &amp; Vide Verso · Instalável Offline.</p>
   </footer>
 
   <script type="module" src="./assets/js/app.js"></script>

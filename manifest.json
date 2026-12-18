@@ -1,26 +1,48 @@
 {
-  "name": "Caderno de Estudo",
+  "id": "./",
+  "name": "Caderno de Estudo — Mesa Acadêmica Offline",
   "short_name": "Caderno",
-  "description": "Aplicativo PWA offline-first para estudo de provas em Modo Quiz, Modo Flashcard e fila de revisão.",
+  "description": "Aplicativo PWA offline-first para estudo universitário e ensino médio com Quiz, Flashcards, Complete as Lacunas, Palavras Cruzadas, Apontamentos, Agenda e Pesquisa.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
   "orientation": "any",
-  "background_color": "#FAF8F5",
-  "theme_color": "#1B4965",
+  "background_color": "#DCE9F0",
+  "theme_color": "#0F4668",
+  "categories": [
+    "education",
+    "productivity",
+    "books"
+  ],
   "icons": [
     {
       "src": "./assets/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "./assets/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "./assets/icons/icon.svg",

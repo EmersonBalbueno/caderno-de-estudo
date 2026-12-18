@@ -6,6 +6,7 @@ const KEY_AGENDA = "caderno_estudo_agenda_v1";
 const KEY_BASES = "caderno_estudo_bases_v1";
 const KEY_FOCUS = "caderno_estudo_foco_v1";
 const KEY_CROSSWORD = "caderno_estudo_cruzadas_v1";
+const KEY_CLOZE = "caderno_estudo_lacunas_v1";
 
 const DEFAULT_PREFS = {
   skin: "editorial",
@@ -241,10 +242,19 @@ export function saveCrosswordState(map) {
   return safeWriteJSON(KEY_CROSSWORD, map && typeof map === "object" ? map : {});
 }
 
+/* --- COMPLETE AS LACUNAS (CLOZE) --- */
+export function getClozeTexts() {
+  return safeReadJSON(KEY_CLOZE, []);
+}
+
+export function saveClozeTexts(list) {
+  return safeWriteJSON(KEY_CLOZE, Array.isArray(list) ? list : []);
+}
+
 /* --- BACKUP PORTÁTIL COMPLETO --- */
 export function exportarBackupCompleto() {
   return {
-    backupVersion: "4.0.0",
+    backupVersion: "4.1.0",
     exportadoEm: new Date().toISOString(),
     app: "Caderno de Estudo",
     prefs: getPrefs(),
@@ -254,7 +264,8 @@ export function exportarBackupCompleto() {
     agenda: getAgendaEvents(),
     basesPesquisa: getResearchBases(),
     foco: getFocusStats(),
-    cruzadas: getCrosswordState()
+    cruzadas: getCrosswordState(),
+    lacunas: getClozeTexts()
   };
 }
 
@@ -282,6 +293,7 @@ export function restaurarBackupCompleto(data) {
   if (Array.isArray(data.basesPesquisa)) safeWriteJSON(KEY_BASES, data.basesPesquisa);
   if (data.foco && typeof data.foco === "object") safeWriteJSON(KEY_FOCUS, data.foco);
   if (data.cruzadas && typeof data.cruzadas === "object") safeWriteJSON(KEY_CROSSWORD, data.cruzadas);
+  if (Array.isArray(data.lacunas)) safeWriteJSON(KEY_CLOZE, data.lacunas);
 
   return { ok: true };
 }

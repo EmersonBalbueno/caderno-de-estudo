@@ -1,5 +1,5 @@
-const CACHE_SHELL = "caderno-estudo-shell-v7";
-const CACHE_DATA = "caderno-estudo-data-v7";
+const CACHE_SHELL = "caderno-estudo-shell-v8";
+const CACHE_DATA = "caderno-estudo-data-v8";
 
 const SHELL_ASSETS = [
   "./",
@@ -10,6 +10,7 @@ const SHELL_ASSETS = [
   "./assets/js/storage.js",
   "./assets/js/study-engine.js",
   "./assets/js/crossword-engine.js",
+  "./assets/js/cloze-engine.js",
   "./assets/js/a11y-tts.js",
   "./assets/js/workspace.js",
   "./assets/js/app.js",
@@ -26,6 +27,7 @@ const SHELL_ASSETS = [
   "./assets/img/tira-branca.svg",
   "./estudos/index.json",
   "./estudos/cruzadas.json",
+  "./estudos/lacunas-exemplos.json",
   "./estudos/exemplo-modelo.json",
   "./estudos/baralho-mattos-prudencio-2026-sr-ia.json",
   "./estudos/baralho-cartas-brancas-biblio-memoria.json"

@@ -13,6 +13,7 @@ import { StudyEngine } from "./study-engine.js";
 import { A11yAudioManager } from "./a11y-tts.js";
 import { AcademicWorkspace } from "./workspace.js";
 import { CrosswordModule } from "./crossword-engine.js";
+import { ClozeModule } from "./cloze-engine.js";
 
 const DIFF_LABELS = {
   facil: "FÁCIL",
@@ -29,7 +30,20 @@ const SKIN_NAMES = {
 
 const dom = {
   btnVoltarInicio: document.getElementById("btn-voltar-inicio"),
-  barraMesa: document.getElementById("barra-mesa"),
+  btnAbrirMenu: document.getElementById("btn-abrir-menu"),
+  btnFecharMenu: document.getElementById("btn-fechar-menu"),
+  drawerMenu: document.getElementById("drawer-menu"),
+  drawerBackdrop: document.getElementById("drawer-backdrop"),
+  indicadorSecaoAtiva: document.getElementById("indicador-secao-ativa"),
+  btnDrawerFoco: document.getElementById("btn-drawer-foco"),
+  btnInstalarTopo: document.getElementById("btn-instalar-topo"),
+  btnInstalarDrawer: document.getElementById("btn-instalar-drawer"),
+  statusPwaInstalado: document.getElementById("status-pwa-instalado"),
+  modalInstalarPwa: document.getElementById("modal-instalar-pwa"),
+  btnFecharPwa: document.getElementById("btn-fechar-pwa"),
+  pwaModalStatus: document.getElementById("pwa-modal-status"),
+  pwaAcaoDireta: document.getElementById("pwa-acao-direta"),
+  btnPwaInstalarAgora: document.getElementById("btn-pwa-instalar-agora"),
   statusRede: document.getElementById("status-rede"),
   btnFontDown: document.getElementById("btn-font-down"),
   btnFontUp: document.getElementById("btn-font-up"),
@@ -40,6 +54,8 @@ const dom = {
   tabButtons: [...document.querySelectorAll("[data-tab]")],
 
   telaBiblioteca: document.getElementById("tela-biblioteca"),
+  telaLacunas: document.getElementById("tela-lacunas"),
+  btnIrLacunas: document.getElementById("btn-ir-lacunas"),
   telaCruzadas: document.getElementById("tela-cruzadas"),
   btnIrCruzadas: document.getElementById("btn-ir-cruzadas"),
   telaAnotacoes: document.getElementById("tela-anotacoes"),
@@ -251,8 +267,11 @@ const workspace = new AcademicWorkspace({
     a11y.atualizarPrefs(prefs);
     atualizarBotoesHeader();
     crossword.recarregarDoStorage();
+    cloze.recarregarDoStorage();
     carregarCatalogo();
 crossword.inicializar();
+cloze.inicializar();
+atualizarEstadoPwaUI();
   }
 });
 
@@ -282,6 +301,82 @@ const crossword = new CrosswordModule({
   onFicharTermo: (payload) => workspace.adicionarNotaRapidaDaCarta(payload)
 });
 
+
+const cloze = new ClozeModule({
+  mostrarToast,
+  a11y,
+  onFicharTexto: (payload) => workspace.adicionarNotaRapidaDaCarta(payload)
+});
+
+const TAB_LABELS = {
+  estante: "Estante",
+  lacunas: "Lacunas",
+  cruzadas: "Cruzadas",
+  anotacoes: "Apontamentos",
+  agenda: "Agenda",
+  pesquisa: "Pesquisa"
+};
+
+function abrirMenuHamburguer() {
+  dom.drawerMenu.hidden = false;
+  dom.drawerBackdrop.hidden = false;
+  dom.btnAbrirMenu.setAttribute("aria-expanded", "true");
+  dom.btnFecharMenu.focus();
+}
+
+function fecharMenuHamburguer() {
+  dom.drawerMenu.hidden = true;
+  dom.drawerBackdrop.hidden = true;
+  dom.btnAbrirMenu.setAttribute("aria-expanded", "false");
+}
+
+/* --- INSTALAÇÃO PWA (PC & CELULAR) --- */
+let deferredInstallPrompt = null;
+
+function appEstaInstalado() {
+  return (
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+    window.navigator.standalone === true
+  );
+}
+
+function atualizarEstadoPwaUI() {
+  const instalado = appEstaInstalado();
+  dom.statusPwaInstalado.hidden = !instalado;
+  if (instalado) {
+    dom.btnInstalarTopo.hidden = true;
+    dom.pwaAcaoDireta.hidden = true;
+    dom.pwaModalStatus.textContent = "O Caderno de Estudo já está instalado e rodando como aplicativo neste dispositivo.";
+  } else {
+    dom.btnInstalarTopo.hidden = false;
+    dom.pwaAcaoDireta.hidden = !deferredInstallPrompt;
+    dom.pwaModalStatus.textContent = deferredInstallPrompt
+      ? "Seu navegador suporta instalação em 1 clique! Clique no botão abaixo ou siga o guia para outros aparelhos."
+      : "Siga os passos rápidos abaixo para instalar o Caderno de Estudo no seu PC ou celular.";
+  }
+}
+
+async function acionarInstalacaoPwa() {
+  fecharMenuHamburguer();
+  if (deferredInstallPrompt) {
+    try {
+      deferredInstallPrompt.prompt();
+      const res = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      atualizarEstadoPwaUI();
+      if (res && res.outcome === "accepted") {
+        mostrarToast("Caderno de Estudo instalado com sucesso!");
+        dom.modalInstalarPwa.hidden = true;
+      }
+      return;
+    } catch {
+      // Fallback para o modal de instruções
+    }
+  }
+  atualizarEstadoPwaUI();
+  dom.modalInstalarPwa.hidden = false;
+}
+
 function selecionarAba(nomeAba) {
   if (state.baralhoAtivo) {
     limparSessaoAtiva();
@@ -291,9 +386,11 @@ function selecionarAba(nomeAba) {
   state.abaAtiva = nomeAba;
   dom.telaEstudo.hidden = true;
   dom.btnVoltarInicio.hidden = true;
-  dom.barraMesa.hidden = false;
+  dom.indicadorSecaoAtiva.textContent = TAB_LABELS[nomeAba] || "Estante";
+  fecharMenuHamburguer();
 
   dom.telaBiblioteca.hidden = nomeAba !== "estante";
+  dom.telaLacunas.hidden = nomeAba !== "lacunas";
   dom.telaCruzadas.hidden = nomeAba !== "cruzadas";
   dom.telaAnotacoes.hidden = nomeAba !== "anotacoes";
   dom.telaAgenda.hidden = nomeAba !== "agenda";
@@ -513,6 +610,8 @@ function renderBiblioteca() {
         mostrarToast("Baralho importado removido do aparelho.");
         carregarCatalogo();
 crossword.inicializar();
+cloze.inicializar();
+atualizarEstadoPwaUI();
       });
       acoes.push(btnRemover);
     }
@@ -572,11 +671,13 @@ async function abrirBaralho(item, modo, somenteRevisao) {
   state.somenteRevisao = Boolean(somenteRevisao);
 
   dom.telaBiblioteca.hidden = true;
+  dom.telaLacunas.hidden = true;
   dom.telaCruzadas.hidden = true;
   dom.telaAnotacoes.hidden = true;
   dom.telaAgenda.hidden = true;
   dom.telaPesquisa.hidden = true;
-  dom.barraMesa.hidden = true;
+  dom.indicadorSecaoAtiva.textContent = "Estudo";
+  fecharMenuHamburguer();
   dom.telaEstudo.hidden = false;
   dom.btnVoltarInicio.hidden = false;
 
@@ -1287,6 +1388,8 @@ function inicializarEventosGlobais() {
       mostrarToast(`Baralho "${parsed.baralho.titulo}" importado com sucesso.`);
       await carregarCatalogo();
 crossword.inicializar();
+cloze.inicializar();
+atualizarEstadoPwaUI();
     } catch {
       mostrarToast("Arquivo inválido. Verifique a sintaxe do JSON.");
     }
@@ -1306,6 +1409,58 @@ crossword.inicializar();
     mostrarToast("Modelo .json baixado.");
   });
 
+
+
+  dom.btnAbrirMenu.addEventListener("click", () => {
+    if (dom.drawerMenu.hidden) abrirMenuHamburguer();
+    else fecharMenuHamburguer();
+  });
+  dom.btnFecharMenu.addEventListener("click", fecharMenuHamburguer);
+  dom.drawerBackdrop.addEventListener("click", fecharMenuHamburguer);
+
+  dom.btnDrawerFoco.addEventListener("click", () => {
+    fecharMenuHamburguer();
+    document.getElementById("btn-toggle-foco")?.click();
+  });
+
+  document.getElementById("btn-toggle-backup")?.addEventListener("click", () => {
+    fecharMenuHamburguer();
+  });
+
+  dom.btnIrLacunas.addEventListener("click", () => selecionarAba("lacunas"));
+
+  dom.btnInstalarTopo.addEventListener("click", acionarInstalacaoPwa);
+  dom.btnInstalarDrawer.addEventListener("click", acionarInstalacaoPwa);
+  dom.btnPwaInstalarAgora.addEventListener("click", acionarInstalacaoPwa);
+  dom.btnFecharPwa.addEventListener("click", () => {
+    dom.modalInstalarPwa.hidden = true;
+  });
+  dom.modalInstalarPwa.addEventListener("click", (e) => {
+    if (e.target === dom.modalInstalarPwa) dom.modalInstalarPwa.hidden = true;
+  });
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    atualizarEstadoPwaUI();
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    atualizarEstadoPwaUI();
+    mostrarToast("Caderno de Estudo instalado!");
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (!dom.drawerMenu.hidden) fecharMenuHamburguer();
+      if (!dom.modalInstalarPwa.hidden) dom.modalInstalarPwa.hidden = true;
+    } else if (e.altKey && e.key.toLowerCase() === "m") {
+      e.preventDefault();
+      if (dom.drawerMenu.hidden) abrirMenuHamburguer();
+      else fecharMenuHamburguer();
+    }
+  });
 
   dom.btnIrCruzadas.addEventListener("click", () => selecionarAba("cruzadas"));
   dom.btnSortearCartaBranca.addEventListener("click", abrirCartaBrancaAleatoria);
@@ -1354,3 +1509,5 @@ inicializarEventosGlobais();
 registrarServiceWorker();
 carregarCatalogo();
 crossword.inicializar();
+cloze.inicializar();
+atualizarEstadoPwaUI();
