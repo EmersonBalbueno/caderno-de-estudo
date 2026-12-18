@@ -6,6 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; frame-src 'self' blob:; manifest-src 'self'; worker-src 'self'; object-src 'self' blob:; base-uri 'self'; form-action 'self';">
   <title>Caderno de Estudo — Mesa Acadêmica Futurista Offline</title>
   <meta name="description" content="Aplicativo PWA instalável e offline-first para estudo universitário e ensino médio com Quiz, Flashcards com Vide Verso, Complete as Lacunas, Palavras Cruzadas, Apontamentos, Agenda e Pesquisa.">
+  <meta name="author" content="Emerson Balbueno Teles">
   <meta name="theme-color" content="#0F4668">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -28,6 +29,10 @@
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Web, Windows, macOS, Linux, Android, iOS",
     "inLanguage": "pt-BR",
+    "author": {
+      "@type": "Person",
+      "name": "Emerson Balbueno Teles"
+    },
     "description": "Mesa acadêmica web progressiva futurista e offline-first com baralhos em Quiz e Flashcard, Complete as Lacunas, Palavras Cruzadas, Cartas Brancas, fichamento, agenda e pesquisa."
   }
   </script>
@@ -193,10 +198,13 @@
 
         <div class="brand-mark-wrap">
           <img class="brand-logo-slim" src="./assets/icons/icon.svg" alt="" width="34" height="34">
-          <div class="brand-line">
-            <h1 class="app-title-slim">Caderno de Estudo</h1>
-            <span id="indicador-secao-ativa" class="badge badge-discipline">Estante</span>
-            <span id="status-rede" class="badge-rede" aria-live="polite">Online</span>
+          <div class="brand-title-wrap">
+            <div class="brand-line">
+              <h1 class="app-title-slim">Caderno de Estudo</h1>
+              <span id="indicador-secao-ativa" class="badge badge-discipline">Estante</span>
+              <span id="status-rede" class="badge-rede" aria-live="polite">Online</span>
+            </div>
+            <p class="app-author-slim">Autoria: <strong>Emerson Balbueno Teles</strong></p>
           </div>
         </div>
       </div>
@@ -222,7 +230,7 @@
         <img class="brand-logo-slim" src="./assets/icons/icon.svg" alt="" width="34" height="34">
         <div>
           <h2 id="drawer-titulo" class="drawer-title">Menu do Caderno</h2>
-          <p class="drawer-subtitle">Mesa Acadêmica Futurista · v4.3</p>
+          <p class="drawer-subtitle">Emerson Balbueno Teles · v4.3.1</p>
         </div>
       </div>
       <button id="btn-fechar-menu" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar menu">✕</button>
@@ -1590,7 +1598,7 @@
   <div id="toast-regiao" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <footer class="app-footer">
-    <p><strong>Caderno de Estudo</strong> · v4.3 Edição Pedagógica &amp; PDF Offline · Baralhos, Lacunas, Cruzadas, Simulado &amp; Metacognição · Instalável Offline.</p>
+    <p><strong>Caderno de Estudo</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.3.1 Edição Pedagógica &amp; PDF Offline · Instalável Offline.</p>
   </footer>
 
   <script type="module" src="./assets/js/app.js"></script>

@@ -1731,6 +1731,20 @@ button:disabled { opacity: 0.48; cursor: not-allowed; transform: none !important
   color: var(--accent-primary);
 }
 
+.app-author-slim {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+}
+
+.app-author-slim strong {
+  color: var(--accent-warm);
+  font-weight: 800;
+}
+
 .btn-install-accent {
   border-color: var(--gold-mid);
   background: var(--graphite-sheen);
