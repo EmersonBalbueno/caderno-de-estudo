@@ -1,5 +1,5 @@
-const CACHE_SHELL = "caderno-estudo-shell-v6";
-const CACHE_DATA = "caderno-estudo-data-v6";
+const CACHE_SHELL = "caderno-estudo-shell-v7";
+const CACHE_DATA = "caderno-estudo-data-v7";
 
 const SHELL_ASSETS = [
   "./",
