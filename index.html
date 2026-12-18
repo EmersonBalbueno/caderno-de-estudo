@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; frame-src 'self' blob:; manifest-src 'self'; worker-src 'self'; object-src 'self' blob:; base-uri 'self'; form-action 'self';">
   <title>Caderno de Estudo — Mesa Acadêmica Futurista Offline</title>
   <meta name="description" content="Aplicativo PWA instalável e offline-first para estudo universitário e ensino médio com Quiz, Flashcards com Vide Verso, Complete as Lacunas, Palavras Cruzadas, Apontamentos, Agenda e Pesquisa.">
   <meta name="theme-color" content="#0F4668">
@@ -159,6 +159,13 @@
       <path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3-6.3-2.2 6.3-2.2L12 2.5z"/>
       <path d="M19 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/>
     </symbol>
+    <symbol id="ic-pdf" viewBox="0 0 24 24" fill="none" stroke="url(#gold-icon-grad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2.5H6.5A1.5 1.5 0 0 0 5 4v16a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20V8l-5-5.5z"/>
+      <path d="M14 2.5V8h5"/>
+      <path d="M8 14h2.5a1.5 1.5 0 0 1 0 3H8v-3z"/>
+      <path d="M14 14h2.5"/>
+      <path d="M14 17h1.5"/>
+    </symbol>
     <symbol id="ic-exam" viewBox="0 0 24 24" fill="none" stroke="url(#gold-icon-grad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
       <path d="M5 4h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 5 4z"/>
       <path d="M8 9h8"/>
@@ -215,7 +222,7 @@
         <img class="brand-logo-slim" src="./assets/icons/icon.svg" alt="" width="34" height="34">
         <div>
           <h2 id="drawer-titulo" class="drawer-title">Menu do Caderno</h2>
-          <p class="drawer-subtitle">Mesa Acadêmica Futurista · v4.2</p>
+          <p class="drawer-subtitle">Mesa Acadêmica Futurista · v4.3</p>
         </div>
       </div>
       <button id="btn-fechar-menu" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar menu">✕</button>
@@ -241,6 +248,11 @@
           <button id="tab-simulado" class="nav-tab drawer-tab" type="button" role="tab" data-tab="simulado" aria-selected="false" aria-controls="tela-simulado">
             <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-exam"></use></svg></span>
             <span>Simulado (Prova Real)</span>
+          </button>
+          <button id="tab-pdf" class="nav-tab drawer-tab" type="button" role="tab" data-tab="pdf" aria-selected="false" aria-controls="tela-pdf">
+            <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-pdf"></use></svg></span>
+            <span>Biblioteca PDF</span>
+            <span id="badge-count-pdfs" class="tab-pill">0</span>
           </button>
           <button id="tab-anotacoes" class="nav-tab drawer-tab" type="button" role="tab" data-tab="anotacoes" aria-selected="false" aria-controls="tela-anotacoes">
             <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-note"></use></svg></span>
@@ -388,6 +400,9 @@
             <button id="btn-ir-simulado" class="btn btn-secondary" type="button">
               <svg class="ic" aria-hidden="true"><use href="#ic-exam"></use></svg> Simulado
             </button>
+            <button id="btn-ir-pdf" class="btn btn-secondary" type="button">
+              <svg class="ic" aria-hidden="true"><use href="#ic-pdf"></use></svg> Biblioteca PDF
+            </button>
             <button id="btn-sortear-carta-branca" class="btn btn-pearl-metal" type="button">
               <svg class="ic" aria-hidden="true"><use href="#ic-spark"></use></svg> Carta Branca
             </button>
@@ -526,6 +541,12 @@
           <div class="cw-active-clue-top">
             <span id="cloze-pista-num" class="cw-dir-pill">Lacuna #1</span>
             <div class="cloze-hint-actions">
+              <button id="btn-cloze-dica-extra" class="btn btn-hint btn-sm" type="button">
+                <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-spark"></use></svg> + Dica (1/3)
+              </button>
+              <button id="btn-cloze-4opcoes" class="btn btn-hint btn-sm" type="button" aria-pressed="false">
+                4 opções
+              </button>
               <button id="btn-cloze-pista-formato" class="btn btn-hint btn-sm" type="button">
                 <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-bulb"></use></svg> Ver formato
               </button>
@@ -537,7 +558,8 @@
               </button>
             </div>
           </div>
-          <p id="cloze-pista-texto" class="cw-active-clue-text">Clique em qualquer lacuna abaixo para ler sua pista ou dica.</p>
+          <p id="cloze-pista-texto" class="cw-active-clue-text cloze-hints-multiline">Clique em qualquer lacuna abaixo para ler sua pista ou dica.</p>
+          <div id="cloze-4opcoes-box" class="cloze-4opt-box" hidden></div>
         </div>
 
         <!-- ARTIGO / TEXTO INTERATIVO -->
@@ -558,6 +580,9 @@
             Refazer só erradas / ajuda
           </button>
           <button id="btn-cloze-reiniciar" class="btn btn-secondary btn-sm" type="button">Reiniciar texto</button>
+          <button id="btn-cloze-exportar-pdf" class="btn btn-secondary btn-sm" type="button">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-pdf"></use></svg> Exportar .pdf
+          </button>
           <button id="btn-cloze-agendar-revisao" class="btn btn-secondary btn-sm" type="button">
             <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-calendar"></use></svg> Agendar revisão (D+1, D+3, D+7)
           </button>
@@ -590,9 +615,9 @@
 
           <div class="cloze-builder-tools">
             <label class="btn btn-secondary btn-sm file-trigger" for="cloze-input-arquivo">
-              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-upload"></use></svg> Carregar .txt / .md
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-upload"></use></svg> Carregar .txt / .md / .pdf
             </label>
-            <input id="cloze-input-arquivo" class="sr-only" type="file" accept=".txt,.md,text/plain,text/markdown">
+            <input id="cloze-input-arquivo" class="sr-only" type="file" accept=".txt,.md,.pdf,text/plain,text/markdown,application/pdf">
 
             <div class="cloze-auto-group">
               <select id="cloze-select-densidade" aria-label="Quantidade de lacunas automáticas">
@@ -617,7 +642,7 @@
           </div>
 
           <div class="field-group">
-            <label for="cloze-textarea-texto">Texto do artigo (use <code>[[palavra]]</code> ou <code>[[palavra|sua dica]]</code>, ou clique nos botões acima)</label>
+            <label for="cloze-textarea-texto">Texto do artigo (use <code>[[palavra]]</code> ou até 3 dicas <code>[[palavra|dica 1|dica 2|dica 3]]</code>, ou clique nos botões acima)</label>
             <textarea id="cloze-textarea-texto" rows="10" placeholder="Cole aqui os parágrafos do artigo ou resumo que você acabou de ler..."></textarea>
           </div>
 
@@ -839,12 +864,105 @@
             <button id="btn-sim-agendar-rev" class="btn btn-secondary btn-sm" type="button">
               <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-calendar"></use></svg> Agendar revisão (D+1, D+3, D+7)
             </button>
+            <button id="btn-sim-exportar-pdf" class="btn btn-secondary btn-sm" type="button">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-pdf"></use></svg> Exportar boletim .pdf
+            </button>
             <button id="btn-sim-novo" class="btn btn-graphite-gold btn-sm" type="button">Novo Simulado</button>
           </div>
         </div>
 
         <h3 class="panel-heading">Revisão Comentada Questão a Questão</h3>
         <div id="sim-revisao-lista" class="notes-list"></div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         ABA 3C: BIBLIOTECA & LEITOR DE PDF OFFLINE (INDEXEDDB)
+         =============================================================== -->
+    <section id="tela-pdf" class="view-section" role="tabpanel" hidden aria-labelledby="titulo-pdf">
+      <div class="panel-banner hud-frame">
+        <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+        <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-br" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">Acervo Pessoal em IndexedDB · Leitura &amp; Extração Offline</p>
+          <h2 id="titulo-pdf" class="section-title">Biblioteca &amp; Leitor PDF</h2>
+          <p class="section-subtitle">Importe artigos e apostilas em <code>.pdf</code> para manter salvos offline no aparelho, leia diretamente no Caderno, fiche páginas nos Apontamentos ou envie o texto extraído para <strong>Complete as Lacunas</strong>.</p>
+        </div>
+      </div>
+
+      <!-- IMPORTAR PDF -->
+      <section class="filters-panel hud-panel" aria-label="Importar arquivos PDF">
+        <div class="pdf-upload-row">
+          <div class="field-group pdf-disc-field">
+            <label for="pdf-input-disciplina">Disciplina ou pasta (opcional)</label>
+            <input id="pdf-input-disciplina" type="text" placeholder="Ex.: Serviço de Referência, Metodologia, História...">
+          </div>
+          <label class="btn btn-graphite-gold file-trigger" for="input-importar-pdf">
+            <svg class="ic" aria-hidden="true"><use href="#ic-upload"></use></svg> Importar PDF (.pdf)
+          </label>
+          <input id="input-importar-pdf" class="sr-only" type="file" accept=".pdf,application/pdf" multiple>
+        </div>
+      </section>
+
+      <!-- LEITOR INTEGRADO + FICHAMENTO DE PÁGINA -->
+      <section id="pdf-painel-leitor" class="pdf-reader-panel hud-frame" hidden aria-label="Leitor de PDF ativo">
+        <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+        <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-br" aria-hidden="true"></span>
+
+        <div class="pdf-reader-head">
+          <div>
+            <h3 id="pdf-leitor-titulo" class="panel-heading">Documento PDF</h3>
+            <p id="pdf-leitor-meta" class="cw-meta-sub"></p>
+          </div>
+          <div class="actions-bar">
+            <button id="btn-pdf-enviar-lacunas" class="btn btn-primary btn-sm" type="button">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-cloze"></use></svg> Enviar p/ Lacunas
+            </button>
+            <button id="btn-pdf-abrir-aba" class="btn btn-secondary btn-sm" type="button">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-link"></use></svg> Abrir em nova aba / celular
+            </button>
+            <button id="btn-pdf-baixar" class="btn btn-ghost btn-sm" type="button">Baixar</button>
+            <button id="btn-pdf-fechar-leitor" class="btn btn-ghost btn-sm" type="button">Fechar</button>
+          </div>
+        </div>
+
+        <p id="pdf-aviso-extracao" class="pdf-info-note"></p>
+
+        <div class="pdf-frame-wrap">
+          <iframe id="pdf-viewer-iframe" class="pdf-viewer-frame" title="Visualizador de PDF offline"></iframe>
+        </div>
+
+        <form id="form-pdf-fichar" class="pdf-fichar-box">
+          <h4 class="back-heading">Fichar página deste PDF direto nos Apontamentos</h4>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="pdf-fichar-pagina">Página / Seção</label>
+              <input id="pdf-fichar-pagina" type="text" placeholder="Ex.: 14 ou Seção 4.1, p. 16">
+            </div>
+            <div class="field-group">
+              <label for="pdf-fichar-trecho">Citação literal (opcional)</label>
+              <input id="pdf-fichar-trecho" type="text" placeholder="Cole um trecho importante do artigo...">
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="pdf-fichar-comentario">Seu comentário ou síntese</label>
+            <textarea id="pdf-fichar-comentario" rows="2" placeholder="Ideia central, dúvida ou conexão com a prova..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-graphite-gold btn-sm" type="submit">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-pen"></use></svg> Salvar fichamento
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <div id="lista-pdfs" class="decks-grid" aria-live="polite"></div>
+      <div id="estado-vazio-pdfs" class="empty-state">
+        <p>Nenhum PDF importado ainda. Clique em <strong>Importar PDF (.pdf)</strong> acima para guardar artigos e apostilas offline no seu Caderno.</p>
       </div>
     </section>
 
@@ -863,7 +981,10 @@
           <p class="section-subtitle">Registre apontamentos de aula, citações literais com página e resumos críticos. Tudo pode ser exportado em Markdown (<code>.md</code>).</p>
         </div>
         <div class="actions-bar">
-          <button id="btn-exportar-notas-md" class="btn btn-graphite-gold" type="button">
+          <button id="btn-exportar-notas-pdf" class="btn btn-graphite-gold" type="button">
+            <svg class="ic" aria-hidden="true"><use href="#ic-pdf"></use></svg> Exportar .pdf
+          </button>
+          <button id="btn-exportar-notas-md" class="btn btn-secondary" type="button">
             <svg class="ic" aria-hidden="true"><use href="#ic-backup"></use></svg> Exportar .md
           </button>
         </div>
@@ -1469,7 +1590,7 @@
   <div id="toast-regiao" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <footer class="app-footer">
-    <p><strong>Caderno de Estudo</strong> · v4.2 Edição Pedagógica Futurista · Baralhos, Lacunas, Cruzadas, Simulado &amp; Metacognição · Instalável Offline.</p>
+    <p><strong>Caderno de Estudo</strong> · v4.3 Edição Pedagógica &amp; PDF Offline · Baralhos, Lacunas, Cruzadas, Simulado &amp; Metacognição · Instalável Offline.</p>
   </footer>
 
   <script type="module" src="./assets/js/app.js"></script>

@@ -1,11 +1,17 @@
-# Checklist de Testes Manuais — Caderno de Estudo (v4.2.0 — Edição Pedagógica Completa)
+# Checklist de Testes Manuais — Caderno de Estudo (v4.3.0 — Importar/Exportar PDF + 2 Novas Dicas nas Lacunas)
 
 > **Nota Técnica:** Validar em navegador real (PC e celular), modo offline e instalação PWA após publicar no GitHub Pages.
 
-- [ ] **Menu Hambúrguer & Zero Sobreposição:** confirme que todos os 7 módulos (`Estante`, `Lacunas`, `Cruzadas`, `Simulado`, `Apontamentos`, `Agenda`, `Pesquisa & Bases`) estão no Menu Hambúrguer (`☰ Menu` / `Alt+M`) e que a barra superior slim rola livremente sem cobrir conteúdo no PC ou no celular.
-- [ ] **1. Escala de Confiança Metacognitiva:** abra uma carta no Quiz, marque **Chutei** e acerte a alternativa correta; confirme o banner âmbar *"Acerto no chute!"* e verifique que a carta permaneceu na fila *"Revisar antes da prova"*.
-- [ ] **2. Caderno de Erros Explicados:** erre uma carta no Quiz ou marque "Preciso revisar" no Flashcard, clique em uma das 3 causas (*Falta de atenção*, *Confundi conceito*, *Não lembrava dado*) e volte à Estante para ver o painel **Diagnóstico de Aprendizagem**.
-- [ ] **3. Modo Discursivo (Técnica de Feynman):** no Modo Flashcard, digite uma explicação de 2–3 linhas antes de revelar e confirme a comparação lado a lado com o gabarito + botão **Salvar nos Apontamentos**.
-- [ ] **4. Revisão Espaçada (D+1, D+3, D+7):** ao concluir uma rodada de baralho, em **Complete as Lacunas** ou no final de um **Simulado**, clique em **Agendar revisão (D+1, D+3, D+7)** e confirme a criação automática dos 3 compromissos na aba **Agenda**.
-- [ ] **5. Simulado Cronometrado Multi-baralho:** acesse **Simulado (Prova Real)** no Menu Hambúrguer, marque 2 baralhos, escolha 10 questões e 20 minutos, navegue entre questões sem ver gabarito, clique em **Entregar Simulado**, confira o boletim por disciplina + Vide Verso e teste **Enviar erros para 'Revisar antes da prova'**.
-- [ ] **Offline & Backup (`sw.js` v9):** exporte o Backup Portátil (`.json`), confirme que inclui `erros` e `lacunas`, e teste o app offline.
+- [ ] **Textos e números das lacunas preservados:** abra **Complete as Lacunas** e confirme que os textos prontos e os indicadores internos (`3 · 6l`, `4 · 9l`, etc.) permanecem exatamente como antes.
+- [ ] **+2 novas dicas em Complete as Lacunas:**
+  - Clique em uma lacuna e aperte **`+ Dica (1/3)`** duas vezes para revelar a **Dica 2** e a **Dica 3** progressivamente.
+  - Clique em **`4 opções`** e confirme o surgimento de 4 candidatos clicáveis para destravar a resposta sem precisar usar *Revelar lacuna*.
+- [ ] **Importar PDF (Biblioteca PDF + Complete as Lacunas):**
+  - Abra o **Menu Hambúrguer (`☰ Menu`) → Biblioteca PDF**, importe um `.pdf` acadêmico e confirme que ele abre no leitor integrado no PC (e pelo botão **Abrir em nova aba / celular** no Android), permanece salvo offline após recarregar (`F5`), permite **Fichar página** nos Apontamentos e **Enviar p/ Lacunas** quando o PDF tem texto selecionável.
+  - Teste também carregar um `.pdf` diretamente em **Complete as Lacunas → + Novo texto / Artigo → Carregar .txt / .md / .pdf**.
+- [ ] **Exportar PDF (100% offline, 4 lugares):**
+  - **Estante:** clique em **PDF** em qualquer baralho (gera apostila com questões A–D, gabarito e Vide Verso).
+  - **Complete as Lacunas:** clique em **Exportar .pdf** (gera ficha com lacunas + banco de dicas + gabarito).
+  - **Apontamentos:** clique em **Exportar .pdf** (gera caderno de fichamento formatado).
+  - **Simulado:** ao concluir um simulado, clique em **Exportar boletim .pdf**.
+- [ ] **Menu Hambúrguer & Offline (`sw.js` v10):** confirme que a barra superior slim segue 100% estática (nada na frente do conteúdo) e que o app continua operando offline.

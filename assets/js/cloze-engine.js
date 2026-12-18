@@ -1,4 +1,6 @@
 import { getClozeTexts, saveClozeTexts } from "./storage.js";
+import { exportarLacunasPDF } from "./pdf-export.js";
+import { extrairTextoPDF } from "./pdf-module.js";
 
 const STOPWORDS_CLOZE = new Set([
   "A", "O", "AS", "OS", "UM", "UMA", "UNS", "UMAS", "DE", "DO", "DA", "DOS", "DAS",
@@ -6,16 +8,16 @@ const STOPWORDS_CLOZE = new Set([
   "COM", "SEM", "SOB", "SOBRE", "ENTRE", "ATE", "APOS", "ANTES", "DEPOIS", "DESDE",
   "QUE", "QUAL", "QUAIS", "QUEM", "ONDE", "QUANDO", "COMO", "PORQUE", "POIS", "MAS",
   "POREM", "CONTUDO", "TODAVIA", "ENTRETANTO", "PORTANTO", "ASSIM", "TAMBEM", "AINDA",
-  "JA", "NAO", "SIM", "NEM", "OU", "SE", "MAS", "MAIS", "MENOS", "MUITO", "POUCO",
+  "JA", "NAO", "SIM", "NEM", "OU", "SE", "MAIS", "MENOS", "MUITO", "POUCO",
   "ESSE", "ESSA", "ESSES", "ESSAS", "ESTE", "ESTA", "ESTES", "ESTAS", "ISSO", "ISTO",
   "AQUILO", "AQUELE", "AQUELA", "SEU", "SUA", "SEUS", "SUAS", "MEU", "MINHA", "NOSSO",
   "NOSSA", "CADA", "TODO", "TODA", "TODOS", "TODAS", "OUTRO", "OUTRA", "OUTROS", "OUTRAS",
   "MESMO", "MESMA", "MESMOS", "MESMAS", "APENAS", "SOMENTE", "SENDO", "SIDO", "SER",
   "ESTAR", "TER", "HAVER", "FAZER", "PODER", "DEVER", "FOI", "FORAM", "ERA", "ERAM",
   "SAO", "ESTA", "ESTAO", "TEM", "TINHA", "PODE", "PODEM", "DEVE", "DEVEM", "FOR",
-  "PARA", "ALEM", "FORMA", "MODO", "PARTE", "CASO", "VEZ", "MEIO", "ATRAVES", "DESSA",
+  "ALEM", "FORMA", "MODO", "PARTE", "CASO", "VEZ", "MEIO", "ATRAVES", "DESSA",
   "DESSE", "DESTA", "DESTE", "NESSE", "NESSA", "NESTE", "NESTA", "AQUI", "ALI", "LA",
-  "ONDE", "ENTAO", "ENQUANTO", "CONFORME", "SEGUNDO", "DURANTE", "ACERCA", "DIANTE"
+  "ENTAO", "ENQUANTO", "CONFORME", "SEGUNDO", "DURANTE", "ACERCA", "DIANTE"
 ]);
 
 export function normalizarCloze(str, ignorarAcentos = true) {
@@ -24,6 +26,19 @@ export function normalizarCloze(str, ignorarAcentos = true) {
     s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
   return s;
+}
+
+function criarPistaVogais(resposta) {
+  const vogais = /[aeiouáàâãéêíóôõúüAEIOUÁÀÂÃÉÊÍÓÔÕÚÜ0-9%]/;
+  const chars = [...resposta];
+  const masc = chars.map((c) => (c === " " || c === "-" || vogais.test(c) ? c : "_")).join(" ");
+  return `Vogais e números na posição: ${masc}`;
+}
+
+function criarPistaInicioFim(resposta) {
+  const chars = [...resposta];
+  if (chars.length <= 3) return `Começa com "${chars[0] || ""}" (${chars.length} caracteres).`;
+  return `Começa com "${chars.slice(0, 2).join("")}" e termina com "${chars.slice(-2).join("")}".`;
 }
 
 export function parseTextoMarcado(textoMarcado) {
@@ -38,13 +53,29 @@ export function parseTextoMarcado(textoMarcado) {
       segmentos.push({ tipo: "texto", valor: textoMarcado.slice(lastIdx, match.index) });
     }
     const resposta = match[1].trim();
-    const dica = match[2] ? match[2].trim() : "";
+    const dicasManuais = match[2]
+      ? match[2].split("|").map((s) => s.trim()).filter(Boolean)
+      : [];
+
+    const dicas = [...dicasManuais];
+    if (dicas.length === 0) {
+      dicas.push("Releia a frase ao redor e tente evocar o termo-chave do texto.");
+    }
+    if (dicas.length < 2) {
+      dicas.push(criarPistaVogais(resposta));
+    }
+    if (dicas.length < 3) {
+      dicas.push(criarPistaInicioFim(resposta));
+    }
+
     const numero = lacunas.length + 1;
     const lacuna = {
       id: `gap-${numero}`,
       numero,
       resposta,
-      dica
+      dica: dicas[0],
+      dicas,
+      dicasManuais
     };
     lacunas.push(lacuna);
     segmentos.push({ tipo: "lacuna", lacuna });
@@ -63,10 +94,6 @@ export function removerMarcacoes(textoMarcado) {
   return String(textoMarcado || "").replace(/\[\[([^\]|]+?)(?:\|[^\]]+?)?\]\]/g, "$1");
 }
 
-/**
- * Gera lacunas automaticamente em um artigo/texto puro sem marcações,
- * priorizando números/percentuais, siglas e termos conceituais bem espaçados.
- */
 export function gerarMarcacoesAutomaticas(textoBruto, densidade = "media") {
   const limpo = removerMarcacoes(textoBruto);
   const passoMin = densidade === "leve" ? 11 : densidade === "intensa" ? 4 : 7;
@@ -157,16 +184,17 @@ export class ClozeModule {
     this._salvos = getClozeTexts();
     this._textoAtivo = null;
     this._parsed = null;
-    this._respostas = {}; // gapId -> string
-    this._status = {}; // gapId -> "" | "ok" | "err" | "hint"
-    this._letrasReveladas = {}; // gapId -> number
-    this._pistaVisivel = {}; // gapId -> boolean
+    this._respostas = {};
+    this._status = {};
+    this._letrasReveladas = {};
+    this._pistaVisivel = {};
+    this._nivelDica = {};
+    this._opcoesVisiveis = {};
     this._lacunaAtivaId = null;
     this._mostrarBanco = false;
     this._exigirAcentos = false;
     this._inputsMap = new Map();
-    this._modoTela = "estudar"; // "estudar" | "criar"
-    this._construtorTokens = null; // for visual click-to-blank mode
+    this._modoTela = "estudar";
 
     this._dom = {
       badgeCount: document.getElementById("badge-count-lacunas"),
@@ -175,7 +203,6 @@ export class ClozeModule {
       painelEstudar: document.getElementById("cloze-painel-estudar"),
       painelCriar: document.getElementById("cloze-painel-criar"),
 
-      // Estudar
       selectTexto: document.getElementById("cloze-select-texto"),
       btnEditarTexto: document.getElementById("btn-cloze-editar"),
       btnExcluirTexto: document.getElementById("btn-cloze-excluir"),
@@ -188,6 +215,9 @@ export class ClozeModule {
       bancoPalavrasBox: document.getElementById("cloze-banco-palavras"),
       pistaAtivaNum: document.getElementById("cloze-pista-num"),
       pistaAtivaTexto: document.getElementById("cloze-pista-texto"),
+      btnDicaExtra: document.getElementById("btn-cloze-dica-extra"),
+      btnQuatroOpcoes: document.getElementById("btn-cloze-4opcoes"),
+      boxQuatroOpcoes: document.getElementById("cloze-4opcoes-box"),
       btnPistaFormato: document.getElementById("btn-cloze-pista-formato"),
       btnRevelarLetra: document.getElementById("btn-cloze-revelar-letra"),
       btnRevelarLacuna: document.getElementById("btn-cloze-revelar-lacuna"),
@@ -197,10 +227,10 @@ export class ClozeModule {
       btnVerificar: document.getElementById("btn-cloze-verificar"),
       btnRefazerErradas: document.getElementById("btn-cloze-refazer-erradas"),
       btnReiniciar: document.getElementById("btn-cloze-reiniciar"),
+      btnExportarPdf: document.getElementById("btn-cloze-exportar-pdf"),
       btnFichar: document.getElementById("btn-cloze-fichar"),
       btnAgendarRevisao: document.getElementById("btn-cloze-agendar-revisao"),
 
-      // Criar
       formCriar: document.getElementById("form-cloze-criar"),
       idEdicao: document.getElementById("cloze-id-edicao"),
       inputTitulo: document.getElementById("cloze-input-titulo"),
@@ -248,6 +278,19 @@ export class ClozeModule {
       const aindaExiste = this._textoAtivo && todos.find((t) => t.id === this._textoAtivo.id);
       this.abrirTexto(aindaExiste || todos[0]);
     }
+  }
+
+  preencherConstrutorComTexto({ titulo = "", disciplina = "", fonte = "", texto = "" }) {
+    const d = this._dom;
+    this._fecharModoClique();
+    d.idEdicao.value = "";
+    d.inputTitulo.value = titulo;
+    d.inputDisciplina.value = disciplina;
+    d.inputFonte.value = fonte;
+    d.textareaTexto.value = texto;
+    this._atualizarContagemConstrutor();
+    this._alternarSubModo("criar");
+    d.textareaTexto.focus();
   }
 
   _obterTodos() {
@@ -336,6 +379,23 @@ export class ClozeModule {
       this._toast(this._exigirAcentos ? "Modo rigoroso: acentuação obrigatória." : "Modo flexível: acentos opcionais.");
     });
 
+    d.btnDicaExtra.addEventListener("click", () => {
+      if (!this._lacunaAtivaId) return;
+      const atual = Number(this._nivelDica[this._lacunaAtivaId]) || 1;
+      if (atual < 3) {
+        this._nivelDica[this._lacunaAtivaId] = atual + 1;
+        this._atualizarPistaAtiva();
+        this._a11y.tocarFeedback("hint");
+      }
+    });
+
+    d.btnQuatroOpcoes.addEventListener("click", () => {
+      if (!this._lacunaAtivaId) return;
+      this._opcoesVisiveis[this._lacunaAtivaId] = !this._opcoesVisiveis[this._lacunaAtivaId];
+      this._atualizarPistaAtiva();
+      this._a11y.tocarFeedback("hint");
+    });
+
     d.btnPistaFormato.addEventListener("click", () => {
       if (!this._lacunaAtivaId) return;
       this._pistaVisivel[this._lacunaAtivaId] = true;
@@ -351,6 +411,13 @@ export class ClozeModule {
       if (this._textoAtivo) {
         this.abrirTexto(this._textoAtivo);
         this._toast("Lacunas reiniciadas.");
+      }
+    });
+
+    d.btnExportarPdf.addEventListener("click", () => {
+      if (!this._textoAtivo || !this._parsed) return;
+      if (exportarLacunasPDF(this._textoAtivo, this._parsed)) {
+        this._toast("Ficha de lacunas exportada em PDF (.pdf)!");
       }
     });
 
@@ -383,22 +450,36 @@ export class ClozeModule {
       }
     });
 
-    // --- CONSTRUTOR DE LACUNAS ---
     d.inputArquivoTxt.addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       e.target.value = "";
       if (!file) return;
       try {
-        const conteudo = await file.text();
+        const ehPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+        let conteudo = "";
+        if (ehPdf) {
+          this._toast("Extraindo texto do PDF offline...");
+          const res = await extrairTextoPDF(await file.arrayBuffer());
+          if (!res.texto || res.texto.length < 25) {
+            this._toast("Este PDF parece escaneado ou protegido. Salve-o na Biblioteca PDF para ler ou cole o texto manualmente.");
+            return;
+          }
+          conteudo = res.texto;
+        } else {
+          conteudo = await file.text();
+        }
         if (!d.inputTitulo.value.trim()) {
-          d.inputTitulo.value = file.name.replace(/\.(txt|md)$/i, "");
+          d.inputTitulo.value = file.name.replace(/\.(txt|md|pdf)$/i, "");
+        }
+        if (ehPdf && !d.inputFonte.value.trim()) {
+          d.inputFonte.value = file.name;
         }
         d.textareaTexto.value = conteudo.trim();
         this._fecharModoClique();
         this._atualizarContagemConstrutor();
-        this._toast("Texto carregado! Gere lacunas automaticamente ou clique nas palavras.");
+        this._toast(ehPdf ? "Texto extraído do PDF! Revise e gere suas lacunas." : "Texto carregado! Gere lacunas automaticamente ou clique nas palavras.");
       } catch {
-        this._toast("Não foi possível ler este arquivo de texto.");
+        this._toast("Não foi possível ler este arquivo.");
       }
     });
 
@@ -533,7 +614,6 @@ export class ClozeModule {
     const texto = this._dom.textareaTexto.value;
     const { segmentos } = parseTextoMarcado(texto);
 
-    // Converte em lista plana de peças (palavras clicáveis ou espaçamentos/pontuação)
     const pecas = [];
     const wordSplit = /([A-Za-zÀ-ÖØ-öø-ÿ0-9%]+(?:-[A-Za-zÀ-ÖØ-öø-ÿ0-9]+)?)|([^A-Za-zÀ-ÖØ-öø-ÿ0-9%]+)/g;
 
@@ -542,7 +622,7 @@ export class ClozeModule {
         pecas.push({
           clicavel: true,
           texto: seg.lacuna.resposta,
-          dica: seg.lacuna.dica,
+          dicasManuais: seg.lacuna.dicasManuais || [],
           ativa: true
         });
       } else {
@@ -551,7 +631,7 @@ export class ClozeModule {
           pecas.push({
             clicavel: Boolean(m[1]),
             texto: m[0],
-            dica: "",
+            dicasManuais: [],
             ativa: false
           });
           m = wordSplit.exec(seg.valor);
@@ -564,7 +644,9 @@ export class ClozeModule {
       this._dom.textareaTexto.value = pecas
         .map((p) => {
           if (!p.clicavel || !p.ativa) return p.texto;
-          return p.dica ? `[[${p.texto}|${p.dica}]]` : `[[${p.texto}]]`;
+          return p.dicasManuais?.length
+            ? `[[${p.texto}|${p.dicasManuais.join("|")}]]`
+            : `[[${p.texto}]]`;
         })
         .join("");
       this._atualizarContagemConstrutor();
@@ -626,6 +708,8 @@ export class ClozeModule {
     this._status = {};
     this._letrasReveladas = {};
     this._pistaVisivel = {};
+    this._nivelDica = {};
+    this._opcoesVisiveis = {};
     this._lacunaAtivaId = this._parsed.lacunas[0]?.id || null;
 
     this._dom.selectTexto.value = item.id;
@@ -696,7 +780,6 @@ export class ClozeModule {
           if (this._status[lac.id] === "err") {
             delete this._status[lac.id];
           }
-          // Auto-confirma quando o usuário digita exatamente a palavra
           const esperado = normalizarCloze(lac.resposta, !this._exigirAcentos);
           const digitado = normalizarCloze(inp.value, !this._exigirAcentos);
           if (digitado && digitado === esperado) {
@@ -755,7 +838,6 @@ export class ClozeModule {
       (l) => this._status[l.id] !== "ok" && this._status[l.id] !== "hint"
     );
 
-    // Ordenação alfabética determinística (embaralha a ordem de aparição no texto)
     const ordenadas = [...pendentes].sort((a, b) => a.resposta.localeCompare(b.resposta, "pt-BR"));
     box.replaceChildren();
 
@@ -783,25 +865,85 @@ export class ClozeModule {
     }
   }
 
+  _montarQuatroOpcoes(lac) {
+    const outras = (this._parsed?.lacunas || [])
+      .filter((x) => x.id !== lac.id && normalizarCloze(x.resposta) !== normalizarCloze(lac.resposta))
+      .map((x) => x.resposta);
+
+    const distratores = [];
+    const passo = Math.max(1, lac.numero % Math.max(1, outras.length));
+    for (let i = 0; i < outras.length && distratores.length < 3; i += 1) {
+      const cand = outras[(i + passo) % outras.length];
+      if (!distratores.includes(cand)) distratores.push(cand);
+    }
+
+    const opcoes = [lac.resposta, ...distratores];
+    opcoes.sort((a, b) => a.localeCompare(b, "pt-BR"));
+    return opcoes;
+  }
+
   _atualizarPistaAtiva() {
     const lac = this._parsed?.lacunas.find((l) => l.id === this._lacunaAtivaId);
+    const d = this._dom;
     if (!lac) {
-      this._dom.pistaAtivaNum.textContent = "Lacuna";
-      this._dom.pistaAtivaTexto.textContent = "Clique em qualquer lacuna no texto para começar.";
+      d.pistaAtivaNum.textContent = "Lacuna";
+      d.pistaAtivaTexto.textContent = "Clique em qualquer lacuna no texto para começar.";
+      d.boxQuatroOpcoes.hidden = true;
+      d.btnDicaExtra.disabled = true;
+      d.btnQuatroOpcoes.disabled = true;
       return;
     }
 
-    this._dom.pistaAtivaNum.textContent = `Lacuna #${lac.numero} · ${lac.resposta.length} caracteres`;
-    const partes = [];
-    if (lac.dica) {
-      partes.push(`Dica: ${lac.dica}`);
-    } else {
-      partes.push("Sem dica manual — use o contexto da frase ou clique em 'Ver formato'.");
+    const nivel = Number(this._nivelDica[lac.id]) || 1;
+    const totalDicas = lac.dicas.length;
+    d.pistaAtivaNum.textContent = `Lacuna #${lac.numero} · ${lac.resposta.length} caracteres`;
+
+    d.btnDicaExtra.disabled = nivel >= totalDicas;
+    d.btnDicaExtra.textContent = nivel >= totalDicas ? `Dicas (${totalDicas}/${totalDicas})` : `+ Dica (${nivel}/${totalDicas})`;
+
+    d.btnQuatroOpcoes.disabled = false;
+    const mostrar4 = Boolean(this._opcoesVisiveis[lac.id]);
+    d.btnQuatroOpcoes.setAttribute("aria-pressed", String(mostrar4));
+
+    const blocos = [];
+    for (let i = 0; i < Math.min(nivel, totalDicas); i += 1) {
+      blocos.push(`Dica ${i + 1}: ${lac.dicas[i]}`);
     }
     if (this._pistaVisivel[lac.id]) {
-      partes.push(`Formato: ${criarPistaMascara(lac.resposta)}`);
+      blocos.push(`Formato: ${criarPistaMascara(lac.resposta)}`);
     }
-    this._dom.pistaAtivaTexto.textContent = partes.join("  |  ");
+    d.pistaAtivaTexto.textContent = blocos.join("\n");
+
+    if (mostrar4) {
+      d.boxQuatroOpcoes.hidden = false;
+      d.boxQuatroOpcoes.replaceChildren(
+        criarEl("span", { className: "cloze-4opt-label", text: "Escolha uma opção:" })
+      );
+      for (const opt of this._montarQuatroOpcoes(lac)) {
+        const btn = criarEl("button", {
+          className: "btn-chip cloze-bank-chip",
+          text: opt,
+          attrs: { type: "button" }
+        });
+        btn.addEventListener("click", () => {
+          const inp = this._inputsMap.get(lac.id);
+          if (!inp) return;
+          inp.value = opt;
+          this._respostas[lac.id] = opt;
+          this._verificarUnica(lac);
+          if (this._status[lac.id] === "ok") {
+            this._a11y.tocarFeedback("correct");
+            this._focarProximaPendente(lac.numero);
+          } else {
+            this._a11y.tocarFeedback("wrong");
+          }
+        });
+        d.boxQuatroOpcoes.appendChild(btn);
+      }
+    } else {
+      d.boxQuatroOpcoes.hidden = true;
+      d.boxQuatroOpcoes.replaceChildren();
+    }
   }
 
   _atualizarDestaqueInputs() {

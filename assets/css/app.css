@@ -2425,6 +2425,94 @@ button:disabled { opacity: 0.48; cursor: not-allowed; transform: none !important
   border-color: var(--status-correct);
 }
 
+
+/* =====================================================================
+   v4.3 — BIBLIOTECA PDF OFFLINE & DICAS EXPANDIDAS NAS LACUNAS
+   ===================================================================== */
+.cloze-hints-multiline {
+  white-space: pre-line;
+}
+
+.cloze-4opt-box {
+  margin-top: 6px;
+  padding-top: var(--space-2);
+  border-top: 1px dashed var(--gold-border-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cloze-4opt-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--terracotta-mid);
+}
+
+.pdf-upload-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.pdf-disc-field {
+  flex: 1 1 280px;
+}
+
+.pdf-reader-panel {
+  background-color: var(--bg-surface);
+  background-image: var(--metal-texture);
+  background-size: 220px 220px;
+  border-radius: var(--radius-lg);
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+  margin-bottom: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pdf-reader-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.pdf-info-note {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-alt);
+  border-left: 4px solid var(--gold-mid);
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.pdf-frame-wrap {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1.5px solid var(--graphite-mid);
+  background: var(--graphite-deep);
+}
+
+.pdf-viewer-frame {
+  width: 100%;
+  height: min(72vh, 680px);
+  min-height: 360px;
+  border: 0;
+  display: block;
+}
+
+.pdf-fichar-box {
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--gold-border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; transform: none !important; }
 }

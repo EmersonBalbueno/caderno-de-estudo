@@ -1,5 +1,5 @@
-const CACHE_SHELL = "caderno-estudo-shell-v9";
-const CACHE_DATA = "caderno-estudo-data-v9";
+const CACHE_SHELL = "caderno-estudo-shell-v10";
+const CACHE_DATA = "caderno-estudo-data-v10";
 
 const SHELL_ASSETS = [
   "./",
@@ -12,6 +12,8 @@ const SHELL_ASSETS = [
   "./assets/js/crossword-engine.js",
   "./assets/js/cloze-engine.js",
   "./assets/js/exam-engine.js",
+  "./assets/js/pdf-export.js",
+  "./assets/js/pdf-module.js",
   "./assets/js/a11y-tts.js",
   "./assets/js/workspace.js",
   "./assets/js/app.js",

@@ -18,6 +18,8 @@ import { AcademicWorkspace } from "./workspace.js";
 import { CrosswordModule } from "./crossword-engine.js";
 import { ClozeModule } from "./cloze-engine.js";
 import { ExamModule } from "./exam-engine.js";
+import { PdfLibraryModule } from "./pdf-module.js";
+import { exportarBaralhoPDF } from "./pdf-export.js";
 
 const DIFF_LABELS = {
   facil: "FÁCIL",
@@ -64,6 +66,8 @@ const dom = {
   btnIrCruzadas: document.getElementById("btn-ir-cruzadas"),
   telaSimulado: document.getElementById("tela-simulado"),
   btnIrSimulado: document.getElementById("btn-ir-simulado"),
+  telaPdf: document.getElementById("tela-pdf"),
+  btnIrPdf: document.getElementById("btn-ir-pdf"),
   painelDiagnosticoErros: document.getElementById("painel-diagnostico-erros"),
   diagMetricas: document.getElementById("diag-metricas"),
   diagRecomendacao: document.getElementById("diag-recomendacao"),
@@ -292,6 +296,7 @@ const workspace = new AcademicWorkspace({
     carregarCatalogo();
 crossword.inicializar();
 cloze.inicializar();
+pdfLib.inicializar();
 atualizarEstadoPwaUI();
   }
 });
@@ -339,11 +344,22 @@ const exam = new ExamModule({
   onAgendarRevisao: (payload) => workspace.agendarRevisaoEspacada(payload)
 });
 
+const pdfLib = new PdfLibraryModule({
+  mostrarToast,
+  onFicharPagina: (payload) => workspace.adicionarNotaRapidaDaCarta(payload),
+  onEnviarParaLacunas: ({ titulo, disciplina, fonte, texto }) => {
+    selecionarAba("lacunas");
+    cloze.preencherConstrutorComTexto({ titulo, disciplina, fonte, texto });
+    mostrarToast("Texto do PDF carregado em Complete as Lacunas! Agora gere ou marque suas lacunas.");
+  }
+});
+
 const TAB_LABELS = {
   estante: "Estante",
   lacunas: "Lacunas",
   cruzadas: "Cruzadas",
   simulado: "Simulado",
+  pdf: "PDFs",
   anotacoes: "Apontamentos",
   agenda: "Agenda",
   pesquisa: "Pesquisa"
@@ -425,6 +441,7 @@ function selecionarAba(nomeAba) {
   dom.telaLacunas.hidden = nomeAba !== "lacunas";
   dom.telaCruzadas.hidden = nomeAba !== "cruzadas";
   dom.telaSimulado.hidden = nomeAba !== "simulado";
+  dom.telaPdf.hidden = nomeAba !== "pdf";
   if (nomeAba !== "simulado") exam.pararTimerSeAtivo();
   dom.telaAnotacoes.hidden = nomeAba !== "anotacoes";
   dom.telaAgenda.hidden = nomeAba !== "agenda";
@@ -654,7 +671,23 @@ function renderBiblioteca() {
     });
     btnFlash.addEventListener("click", () => abrirBaralho(item, "flashcard", false));
 
-    const acoes = [btnQuiz, btnFlash];
+    const btnPdf = criarElemento("button", {
+      className: "btn btn-ghost btn-sm",
+      text: "PDF",
+      attrs: { type: "button", "aria-label": `Exportar baralho ${item.titulo} em PDF` }
+    });
+    btnPdf.addEventListener("click", async () => {
+      const fullDeck = await carregarBaralhoCompletoPorId(item.id);
+      if (!fullDeck) {
+        mostrarToast("Não foi possível carregar este baralho para exportar em PDF.");
+        return;
+      }
+      if (exportarBaralhoPDF(fullDeck)) {
+        mostrarToast(`Baralho "${item.titulo}" exportado em PDF (.pdf)!`);
+      }
+    });
+
+    const acoes = [btnQuiz, btnFlash, btnPdf];
 
     if (stats.emRevisao > 0) {
       const btnRev = criarElemento("button", {
@@ -678,6 +711,7 @@ function renderBiblioteca() {
         carregarCatalogo();
 crossword.inicializar();
 cloze.inicializar();
+pdfLib.inicializar();
 atualizarEstadoPwaUI();
       });
       acoes.push(btnRemover);
@@ -741,6 +775,7 @@ async function abrirBaralho(item, modo, somenteRevisao) {
   dom.telaLacunas.hidden = true;
   dom.telaCruzadas.hidden = true;
   dom.telaSimulado.hidden = true;
+  dom.telaPdf.hidden = true;
   exam.pararTimerSeAtivo();
   dom.telaAnotacoes.hidden = true;
   dom.telaAgenda.hidden = true;
@@ -1548,6 +1583,7 @@ function inicializarEventosGlobais() {
       await carregarCatalogo();
 crossword.inicializar();
 cloze.inicializar();
+pdfLib.inicializar();
 atualizarEstadoPwaUI();
     } catch {
       mostrarToast("Arquivo inválido. Verifique a sintaxe do JSON.");
@@ -1623,6 +1659,7 @@ atualizarEstadoPwaUI();
 
   dom.btnIrCruzadas.addEventListener("click", () => selecionarAba("cruzadas"));
   dom.btnIrSimulado.addEventListener("click", () => selecionarAba("simulado"));
+  dom.btnIrPdf.addEventListener("click", () => selecionarAba("pdf"));
   dom.btnZerarDiagnostico.addEventListener("click", () => {
     limparErrorLog();
     renderDiagnosticoErros();
@@ -1675,4 +1712,5 @@ registrarServiceWorker();
 carregarCatalogo();
 crossword.inicializar();
 cloze.inicializar();
+pdfLib.inicializar();
 atualizarEstadoPwaUI();

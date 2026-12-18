@@ -1,3 +1,4 @@
+import { exportarApontamentosPDF } from "./pdf-export.js";
 import {
   getNotes,
   saveNotes,
@@ -213,6 +214,7 @@ export class AcademicWorkspace {
       listaNotas: document.getElementById("lista-notas"),
       estadoVazioNotas: document.getElementById("estado-vazio-notas"),
       btnExportarNotasMd: document.getElementById("btn-exportar-notas-md"),
+      btnExportarNotasPdf: document.getElementById("btn-exportar-notas-pdf"),
 
       // Agenda
       btnCalPrev: document.getElementById("btn-cal-prev"),
@@ -446,6 +448,16 @@ export class AcademicWorkspace {
     d.btnCancelarEdicaoNota.addEventListener("click", () => this._limparFormNota());
     d.filtroNotasBusca.addEventListener("input", () => this.renderNotas());
     d.filtroNotasTipo.addEventListener("change", () => this.renderNotas());
+
+    d.btnExportarNotasPdf.addEventListener("click", () => {
+      if (this._notas.length === 0) {
+        this._toast("Ainda não há apontamentos para exportar em PDF.");
+        return;
+      }
+      if (exportarApontamentosPDF(this._notas)) {
+        this._toast("Apontamentos exportados em PDF (.pdf)!");
+      }
+    });
 
     d.btnExportarNotasMd.addEventListener("click", () => {
       if (this._notas.length === 0) {

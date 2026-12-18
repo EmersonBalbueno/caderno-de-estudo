@@ -1,3 +1,4 @@
+import { exportarSimuladoPDF } from "./pdf-export.js";
 import { getDeckProgress, saveCardProgress } from "./storage.js";
 
 function criarEl(tag, { className, text, attrs } = {}, children = []) {
@@ -78,6 +79,7 @@ export class ExamModule {
       revisaoLista: document.getElementById("sim-revisao-lista"),
       btnEnviarErros: document.getElementById("btn-sim-enviar-erros"),
       btnAgendarRev: document.getElementById("btn-sim-agendar-rev"),
+      btnExportarPdf: document.getElementById("btn-sim-exportar-pdf"),
       btnNovoSimulado: document.getElementById("btn-sim-novo")
     };
 
@@ -160,6 +162,13 @@ export class ExamModule {
           : "Revisões já agendadas para estas datas."
       );
     });
+    d.btnExportarPdf.addEventListener("click", () => {
+      if (!this._ultimoResultado) return;
+      if (exportarSimuladoPDF(this._ultimoResultado)) {
+        this._toast("Boletim do simulado exportado em PDF (.pdf)!");
+      }
+    });
+
     d.btnNovoSimulado.addEventListener("click", () => {
       this._mostrarEstado("CONFIG");
       this.atualizarListaBaralhos();
