@@ -164,6 +164,9 @@
       <path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3-6.3-2.2 6.3-2.2L12 2.5z"/>
       <path d="M19 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/>
     </symbol>
+    <symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="url(#gold-icon-grad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20.2s-7-4.5-9.2-8.7A5.3 5.3 0 0 1 12 6.2a5.3 5.3 0 0 1 9.2 5.3c-2.2 4.2-9.2 8.7-9.2 8.7z"/>
+    </symbol>
     <symbol id="ic-pdf" viewBox="0 0 24 24" fill="none" stroke="url(#gold-icon-grad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
       <path d="M14 2.5H6.5A1.5 1.5 0 0 0 5 4v16a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20V8l-5-5.5z"/>
       <path d="M14 2.5V8h5"/>
@@ -230,7 +233,7 @@
         <img class="brand-logo-slim" src="./assets/icons/icon.svg" alt="" width="34" height="34">
         <div>
           <h2 id="drawer-titulo" class="drawer-title">Menu do Caderno</h2>
-          <p class="drawer-subtitle">Emerson Balbueno Teles · v4.3.1</p>
+          <p class="drawer-subtitle">Emerson Balbueno Teles · v4.4.0</p>
         </div>
       </div>
       <button id="btn-fechar-menu" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar menu">✕</button>
@@ -319,6 +322,9 @@
           </button>
           <button id="btn-instalar-drawer" class="btn btn-graphite-gold btn-sm drawer-tool-btn" type="button">
             <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-install"></use></svg> Instalar no PC ou Celular
+          </button>
+          <button id="btn-pix-drawer" class="btn btn-secondary btn-sm drawer-tool-btn" type="button">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-heart"></use></svg> Apoiar o projeto (Pix)
           </button>
           <p id="status-pwa-instalado" class="drawer-pwa-status" hidden>Aplicativo já instalado neste dispositivo ✓</p>
         </div>
@@ -429,7 +435,7 @@
         <div class="filters-grid">
           <div class="field-group">
             <label for="filtro-busca">Buscar por título, disciplina ou tag</label>
-            <input id="filtro-busca" type="search" placeholder="Ex.: serviço de referência, IA, memorização..." autocomplete="off">
+            <input id="filtro-busca" type="search" placeholder="Ex.: memorização, biblioteconomia, método..." autocomplete="off">
           </div>
           <div class="field-group">
             <label for="filtro-disciplina">Disciplina</label>
@@ -617,7 +623,7 @@
             </div>
             <div class="field-group">
               <label for="cloze-input-fonte">Referência / Páginas (opcional)</label>
-              <input id="cloze-input-fonte" type="text" placeholder="Ex.: MEY (2009), p. 42-45">
+              <input id="cloze-input-fonte" type="text" placeholder="Ex.: SOBRENOME (ano), p. 12-18">
             </div>
           </div>
 
@@ -931,16 +937,37 @@
               <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-cloze"></use></svg> Enviar p/ Lacunas
             </button>
             <button id="btn-pdf-abrir-aba" class="btn btn-secondary btn-sm" type="button">
-              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-link"></use></svg> Abrir em nova aba / celular
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-link"></use></svg> Abrir PDF original
             </button>
             <button id="btn-pdf-baixar" class="btn btn-ghost btn-sm" type="button">Baixar</button>
             <button id="btn-pdf-fechar-leitor" class="btn btn-ghost btn-sm" type="button">Fechar</button>
           </div>
         </div>
 
+        <div class="pdf-mode-bar">
+          <div class="segmented-control" role="group" aria-label="Modo de exibição do PDF">
+            <button id="btn-pdf-modo-leitura" class="seg-btn" type="button" aria-pressed="true">Modo Leitura Leve</button>
+            <button id="btn-pdf-modo-visual" class="seg-btn" type="button" aria-pressed="false">PDF Original (PC)</button>
+          </div>
+        </div>
+
         <p id="pdf-aviso-extracao" class="pdf-info-note"></p>
 
-        <div class="pdf-frame-wrap">
+        <!-- MODO LEITURA LEVE (IDEAL PARA CELULAR E MODO NOTURNO, SEM TELA BRANCA BLOQUEADA) -->
+        <div id="pdf-leitura-wrap" class="pdf-reading-wrap">
+          <div class="pdf-reading-tools">
+            <input id="pdf-leitura-busca" type="search" placeholder="Filtrar parágrafos por palavra-chave..." aria-label="Filtrar parágrafos do PDF">
+            <button id="btn-pdf-usar-selecao" class="btn btn-secondary btn-sm" type="button">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-pen"></use></svg> Usar seleção na citação
+            </button>
+          </div>
+          <div id="pdf-leitura-corpo" class="pdf-reading-body"></div>
+          <div id="pdf-leitura-vazio" class="empty-state" hidden>
+            <p>Este PDF parece escaneado (imagem) ou protegido sem texto extraível. Toque em <strong>Abrir PDF original</strong> ou <strong>Baixar</strong> acima para ler no visualizador do seu aparelho.</p>
+          </div>
+        </div>
+
+        <div id="pdf-frame-wrap" class="pdf-frame-wrap" hidden>
           <iframe id="pdf-viewer-iframe" class="pdf-viewer-frame" title="Visualizador de PDF offline"></iframe>
         </div>
 
@@ -1030,7 +1057,7 @@
             <div class="form-row-2">
               <div class="field-group">
                 <label for="nota-referencia">Referência (Autor, ano)</label>
-                <input id="nota-referencia" type="text" placeholder="Ex.: MATTOS; PRUDENCIO (2026)">
+                <input id="nota-referencia" type="text" placeholder="Ex.: SOBRENOME (2026)">
               </div>
               <div class="field-group">
                 <label for="nota-pagina">Página / Seção</label>
@@ -1325,7 +1352,7 @@
           <div id="bloco-nota-carta" class="card-note-drawer" hidden>
             <div class="field-group">
               <label for="input-nota-carta">Apontamento rápido sobre esta carta (salva em Apontamentos já com a fonte do artigo)</label>
-              <textarea id="input-nota-carta" rows="3" placeholder="Ex.: Lembrar da diferença entre 22% no SR e 40% em marketing..."></textarea>
+              <textarea id="input-nota-carta" rows="3" placeholder="Ex.: Anote um ponto-chave, dúvida ou conexão com a prova..."></textarea>
             </div>
             <div class="form-actions">
               <button id="btn-salvar-nota-carta" class="btn btn-primary btn-sm" type="button">Salvar apontamento</button>
@@ -1595,10 +1622,47 @@
     </div>
   </div>
 
+  <!-- MODAL DE APOIO VOLUNTÁRIO (PIX SOLIDÁRIO) -->
+  <div id="modal-pix" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pix-modal-titulo">
+    <div class="modal-card editorial-panel hud-frame pix-modal-card">
+      <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+      <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+      <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+      <span class="corner-ornament corner-br" aria-hidden="true"></span>
+
+      <div class="cb-top-row">
+        <p class="eyebrow">Apoio Voluntário · Projeto Gratuito &amp; Sem Anúncios</p>
+        <button id="btn-fechar-pix" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar janela de apoio">✕ Fechar</button>
+      </div>
+      <h3 id="pix-modal-titulo" class="panel-heading">Apoie o Caderno de Estudo (Pix)</h3>
+      <p id="pix-mensagem" class="editorial-body"></p>
+
+      <div id="pix-bloco-ativo" class="pix-key-box" hidden>
+        <p id="pix-beneficiario" class="pix-meta-line"></p>
+        <div id="pix-qr-wrap" class="pix-qr-wrap" hidden>
+          <img id="pix-qr-img" class="pix-qr-img" src="" alt="QR Code Pix para apoio voluntário" width="190" height="190">
+        </div>
+        <p id="pix-tipo-label" class="eyebrow"></p>
+        <code id="pix-chave-texto" class="pix-code-display"></code>
+        <button id="btn-copiar-pix" class="btn btn-graphite-gold btn-full" type="button">
+          <svg class="ic" aria-hidden="true"><use href="#ic-heart"></use></svg> Copiar chave Pix
+        </button>
+      </div>
+
+      <div id="pix-bloco-pendente" class="pix-pending-box" hidden>
+        <p class="pix-pending-title">Chave Pix em preparação</p>
+        <p class="cw-meta-sub">Este espaço já está reservado para contribuições solidárias. Para ativar, basta inserir a chave desejada no arquivo <code>assets/js/pix-config.js</code>.</p>
+      </div>
+    </div>
+  </div>
+
   <div id="toast-regiao" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <footer class="app-footer">
-    <p><strong>Caderno de Estudo</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.3.1 Edição Pedagógica &amp; PDF Offline · Instalável Offline.</p>
+    <p>
+      <strong>Caderno de Estudo</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.4.0 Edição Aberta Offline ·
+      <button id="btn-pix-rodape" class="btn-footer-link" type="button">Apoiar o projeto (Pix)</button>
+    </p>
   </footer>
 
   <script type="module" src="./assets/js/app.js"></script>

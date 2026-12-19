@@ -20,6 +20,7 @@ import { ClozeModule } from "./cloze-engine.js";
 import { ExamModule } from "./exam-engine.js";
 import { PdfLibraryModule } from "./pdf-module.js";
 import { exportarBaralhoPDF } from "./pdf-export.js";
+import { PIX_CONFIG } from "./pix-config.js";
 
 const DIFF_LABELS = {
   facil: "FÁCIL",
@@ -50,6 +51,19 @@ const dom = {
   pwaModalStatus: document.getElementById("pwa-modal-status"),
   pwaAcaoDireta: document.getElementById("pwa-acao-direta"),
   btnPwaInstalarAgora: document.getElementById("btn-pwa-instalar-agora"),
+  btnPixDrawer: document.getElementById("btn-pix-drawer"),
+  btnPixRodape: document.getElementById("btn-pix-rodape"),
+  modalPix: document.getElementById("modal-pix"),
+  btnFecharPix: document.getElementById("btn-fechar-pix"),
+  pixMensagem: document.getElementById("pix-mensagem"),
+  pixBlocoAtivo: document.getElementById("pix-bloco-ativo"),
+  pixBlocoPendente: document.getElementById("pix-bloco-pendente"),
+  pixBeneficiario: document.getElementById("pix-beneficiario"),
+  pixQrWrap: document.getElementById("pix-qr-wrap"),
+  pixQrImg: document.getElementById("pix-qr-img"),
+  pixTipoLabel: document.getElementById("pix-tipo-label"),
+  pixChaveTexto: document.getElementById("pix-chave-texto"),
+  btnCopiarPix: document.getElementById("btn-copiar-pix"),
   statusRede: document.getElementById("status-rede"),
   btnFontDown: document.getElementById("btn-font-down"),
   btnFontUp: document.getElementById("btn-font-up"),
@@ -402,6 +416,61 @@ function atualizarEstadoPwaUI() {
       ? "Seu navegador suporta instalação em 1 clique! Clique no botão abaixo ou siga o guia para outros aparelhos."
       : "Siga os passos rápidos abaixo para instalar o Caderno de Estudo no seu PC ou celular.";
   }
+}
+
+
+/* --- APOIO VOLUNTÁRIO (PIX SOLIDÁRIO) --- */
+function abrirModalPix() {
+  fecharMenuHamburguer();
+  const chave = String(PIX_CONFIG.chave || "").trim();
+  const qr = String(PIX_CONFIG.qrImagem || "").trim();
+  dom.pixMensagem.textContent = PIX_CONFIG.mensagem || "";
+
+  if (chave) {
+    dom.pixBlocoAtivo.hidden = false;
+    dom.pixBlocoPendente.hidden = true;
+    dom.pixBeneficiario.textContent = `Beneficiário: ${PIX_CONFIG.beneficiario || "Emerson Balbueno Teles"}`;
+    dom.pixTipoLabel.textContent = PIX_CONFIG.tipoChave || "Chave Pix";
+    dom.pixChaveTexto.textContent = chave;
+    if (qr) {
+      dom.pixQrImg.src = qr;
+      dom.pixQrWrap.hidden = false;
+    } else {
+      dom.pixQrWrap.hidden = true;
+    }
+  } else {
+    dom.pixBlocoAtivo.hidden = true;
+    dom.pixBlocoPendente.hidden = false;
+  }
+
+  dom.modalPix.hidden = false;
+  dom.btnFecharPix.focus();
+}
+
+async function copiarChavePix() {
+  const chave = String(PIX_CONFIG.chave || "").trim();
+  if (!chave) return;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(chave);
+      mostrarToast("Chave Pix copiada! Obrigado pelo apoio.");
+      return;
+    }
+  } catch {
+    // Fallback abaixo
+  }
+  const ta = document.createElement("textarea");
+  ta.value = chave;
+  ta.setAttribute("readonly", "");
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    mostrarToast("Chave Pix copiada! Obrigado pelo apoio.");
+  } catch {
+    mostrarToast("Não foi possível copiar automaticamente. Selecione a chave manualmente.");
+  }
+  ta.remove();
 }
 
 async function acionarInstalacaoPwa() {
@@ -1624,6 +1693,15 @@ atualizarEstadoPwaUI();
 
   dom.btnIrLacunas.addEventListener("click", () => selecionarAba("lacunas"));
 
+  dom.btnPixDrawer.addEventListener("click", abrirModalPix);
+  dom.btnPixRodape.addEventListener("click", abrirModalPix);
+  dom.btnCopiarPix.addEventListener("click", copiarChavePix);
+  dom.btnFecharPix.addEventListener("click", () => {
+    dom.modalPix.hidden = true;
+  });
+  dom.modalPix.addEventListener("click", (e) => {
+    if (e.target === dom.modalPix) dom.modalPix.hidden = true;
+  });
   dom.btnInstalarTopo.addEventListener("click", acionarInstalacaoPwa);
   dom.btnInstalarDrawer.addEventListener("click", acionarInstalacaoPwa);
   dom.btnPwaInstalarAgora.addEventListener("click", acionarInstalacaoPwa);
@@ -1650,6 +1728,7 @@ atualizarEstadoPwaUI();
     if (e.key === "Escape") {
       if (!dom.drawerMenu.hidden) fecharMenuHamburguer();
       if (!dom.modalInstalarPwa.hidden) dom.modalInstalarPwa.hidden = true;
+      if (!dom.modalPix.hidden) dom.modalPix.hidden = true;
     } else if (e.altKey && e.key.toLowerCase() === "m") {
       e.preventDefault();
       if (dom.drawerMenu.hidden) abrirMenuHamburguer();

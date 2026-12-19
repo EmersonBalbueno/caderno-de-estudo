@@ -328,6 +328,16 @@ function criarEl(tag, { className, text, attrs } = {}, children = []) {
   return el;
 }
 
+function ehDispositivoMovel() {
+  const ua = navigator.userAgent || "";
+  const mobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+  const touchNarrow =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(pointer: coarse)").matches &&
+    window.innerWidth <= 960;
+  return mobileUA || touchNarrow;
+}
+
 export class PdfLibraryModule {
   constructor({ mostrarToast, onFicharPagina, onEnviarParaLacunas }) {
     this._toast = mostrarToast;
@@ -337,6 +347,7 @@ export class PdfLibraryModule {
     this._pdfs = [];
     this._pdfAtivo = null;
     this._blobUrlAtual = null;
+    this._modoLeitor = ehDispositivoMovel() ? "leitura" : "visual"; // "leitura" | "visual"
 
     this._dom = {
       badgeCount: document.getElementById("badge-count-pdfs"),
@@ -347,6 +358,14 @@ export class PdfLibraryModule {
       painelLeitor: document.getElementById("pdf-painel-leitor"),
       leitorTitulo: document.getElementById("pdf-leitor-titulo"),
       leitorMeta: document.getElementById("pdf-leitor-meta"),
+      btnModoLeitura: document.getElementById("btn-pdf-modo-leitura"),
+      btnModoVisual: document.getElementById("btn-pdf-modo-visual"),
+      leituraWrap: document.getElementById("pdf-leitura-wrap"),
+      leituraBusca: document.getElementById("pdf-leitura-busca"),
+      btnUsarSelecao: document.getElementById("btn-pdf-usar-selecao"),
+      leituraCorpo: document.getElementById("pdf-leitura-corpo"),
+      leituraVazio: document.getElementById("pdf-leitura-vazio"),
+      frameWrap: document.getElementById("pdf-frame-wrap"),
       iframe: document.getElementById("pdf-viewer-iframe"),
       btnAbrirNovaAba: document.getElementById("btn-pdf-abrir-aba"),
       btnBaixar: document.getElementById("btn-pdf-baixar"),
@@ -418,6 +437,65 @@ export class PdfLibraryModule {
     }
   }
 
+  _aplicarModoLeitor(modo) {
+    this._modoLeitor = modo === "visual" ? "visual" : "leitura";
+    const d = this._dom;
+    const emLeitura = this._modoLeitor === "leitura";
+
+    d.btnModoLeitura.setAttribute("aria-pressed", String(emLeitura));
+    d.btnModoVisual.setAttribute("aria-pressed", String(!emLeitura));
+    d.leituraWrap.hidden = !emLeitura;
+    d.frameWrap.hidden = emLeitura;
+
+    if (emLeitura) {
+      d.iframe.removeAttribute("src");
+      this._renderModoLeitura();
+    } else if (this._blobUrlAtual) {
+      d.iframe.src = this._blobUrlAtual;
+    }
+  }
+
+  _renderModoLeitura() {
+    const d = this._dom;
+    d.leituraCorpo.replaceChildren();
+    if (!this._pdfAtivo) return;
+
+    const texto = String(this._pdfAtivo.textoExtraido || "").trim();
+    const filtro = String(d.leituraBusca.value || "").trim().toLowerCase();
+
+    if (texto.length < 30) {
+      d.leituraVazio.hidden = false;
+      d.leituraCorpo.hidden = true;
+      return;
+    }
+
+    d.leituraVazio.hidden = true;
+    d.leituraCorpo.hidden = false;
+
+    const paragrafos = texto
+      .split(/\n{2,}/)
+      .map((p) => p.replace(/\n+/g, " ").replace(/\s{2,}/g, " ").trim())
+      .filter(Boolean);
+
+    const filtrados = filtro
+      ? paragrafos.filter((p) => p.toLowerCase().includes(filtro))
+      : paragrafos;
+
+    if (filtrados.length === 0) {
+      d.leituraCorpo.appendChild(
+        criarEl("p", {
+          className: "cw-meta-sub",
+          text: `Nenhum parágrafo encontrado contendo "${d.leituraBusca.value.trim()}".`
+        })
+      );
+      return;
+    }
+
+    for (const par of filtrados) {
+      d.leituraCorpo.appendChild(criarEl("p", { className: "pdf-reading-p", text: par }));
+    }
+  }
+
   abrirLeitor(item) {
     this._revogarBlobUrl();
     this._pdfAtivo = item;
@@ -427,17 +505,27 @@ export class PdfLibraryModule {
     d.painelLeitor.hidden = false;
     d.leitorTitulo.textContent = item.nome;
     d.leitorMeta.textContent = `${item.disciplina} · ${item.paginasEstimadas} pág. (estim.) · ${formatarTamanho(item.tamanho)}`;
-    d.iframe.src = this._blobUrlAtual;
+    d.leituraBusca.value = "";
 
     const temTexto = Boolean(item.textoExtraido && item.textoExtraido.trim().length >= 30);
     d.btnEnviarLacunas.disabled = !temTexto;
+
+    const isMobile = ehDispositivoMovel();
     if (item.extracaoStatus === "ok") {
-      d.avisoExtracao.textContent = "Texto extraído localmente: você pode enviá-lo em 1 clique para Complete as Lacunas ou fichar qualquer página abaixo.";
+      d.avisoExtracao.textContent = isMobile
+        ? "Modo Leitura Leve ativado automaticamente para celular. Use 'Abrir PDF original' se quiser ver as páginas originais."
+        : "Texto extraído localmente: alterne entre Modo Leitura Leve e PDF Original, envie para Lacunas ou fiche qualquer página abaixo.";
     } else if (item.extracaoStatus === "parcial") {
-      d.avisoExtracao.textContent = "Extração parcial (PDF com codificação complexa): confira o texto ao enviar para Lacunas ou copie diretamente do leitor.";
+      d.avisoExtracao.textContent =
+        "Extração parcial (PDF com codificação complexa): confira o texto no Modo Leitura ou abra o PDF original.";
     } else {
-      d.avisoExtracao.textContent = "Este PDF parece escaneado (imagem) ou protegido sem texto selecionável. Ele continua salvo offline para leitura e fichamento manual.";
+      d.avisoExtracao.textContent =
+        "Este PDF parece escaneado (imagem) ou protegido sem texto selecionável. Ele continua salvo offline — toque em 'Abrir PDF original' ou 'Baixar' para visualizar.";
     }
+
+    // No celular, abre sempre no Modo Leitura Leve para evitar a caixa branca bloqueada do Chrome Android
+    const modoInicial = isMobile ? "leitura" : "visual";
+    this._aplicarModoLeitor(modoInicial);
     d.painelLeitor.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -445,6 +533,7 @@ export class PdfLibraryModule {
     this._revogarBlobUrl();
     this._pdfAtivo = null;
     this._dom.iframe.removeAttribute("src");
+    this._dom.leituraCorpo.replaceChildren();
     this._dom.painelLeitor.hidden = true;
   }
 
@@ -459,6 +548,27 @@ export class PdfLibraryModule {
       for (const f of files) {
         await this.importarArquivoPDF(f, disc);
       }
+    });
+
+    d.btnModoLeitura.addEventListener("click", () => this._aplicarModoLeitor("leitura"));
+    d.btnModoVisual.addEventListener("click", () => {
+      this._aplicarModoLeitor("visual");
+      if (ehDispositivoMovel()) {
+        this._toast("Dica: navegadores de celular podem bloquear PDF embutido. Se ficar em branco, use 'Modo Leitura Leve' ou 'Abrir PDF original'.");
+      }
+    });
+
+    d.leituraBusca.addEventListener("input", () => this._renderModoLeitura());
+
+    d.btnUsarSelecao.addEventListener("click", () => {
+      const sel = window.getSelection ? String(window.getSelection()).trim() : "";
+      if (!sel) {
+        this._toast("Selecione um trecho do texto acima primeiro para enviá-lo à citação.");
+        return;
+      }
+      d.inputTrecho.value = sel;
+      d.inputComentario.focus();
+      this._toast("Trecho copiado para o campo de citação literal!");
     });
 
     d.btnFecharLeitor.addEventListener("click", () => this.fecharLeitor());
