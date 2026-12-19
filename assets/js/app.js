@@ -70,6 +70,24 @@ const dom = {
   btnTema: document.getElementById("btn-tema"),
   btnSom: document.getElementById("btn-som"),
   btnTtsMudo: document.getElementById("btn-tts-mudo"),
+  btnAbrirA11y: document.getElementById("btn-abrir-a11y"),
+  btnDrawerA11y: document.getElementById("btn-drawer-a11y"),
+  dotA11yAtivo: document.getElementById("dot-a11y-ativo"),
+  modalA11y: document.getElementById("modal-a11y"),
+  btnFecharA11y: document.getElementById("btn-fechar-a11y"),
+  btnA11yContrast: document.getElementById("btn-a11y-contrast"),
+  a11yScaleButtons: [...document.querySelectorAll("[data-a11y-scale]")],
+  btnA11yAutoTts: document.getElementById("btn-a11y-autotts"),
+  a11yTtsSupportDesc: document.getElementById("a11y-tts-support-desc"),
+  a11yVoiceControls: document.getElementById("a11y-voice-controls"),
+  btnA11yPreviewVoice: document.getElementById("btn-a11y-preview-voice"),
+  a11yVoiceStatus: document.getElementById("a11y-voice-status"),
+  a11yVStyleButtons: [...document.querySelectorAll("[data-a11y-vstyle]")],
+  selectA11yVoice: document.getElementById("select-a11y-voice"),
+  btnA11yEasyRead: document.getElementById("btn-a11y-easyread"),
+  btnA11yLowSensory: document.getElementById("btn-a11y-lowsensory"),
+  btnA11yReset: document.getElementById("btn-a11y-reset"),
+  btnA11yConcluir: document.getElementById("btn-a11y-concluir"),
   skinButtons: [...document.querySelectorAll("[data-skin-option]")],
   tabButtons: [...document.querySelectorAll("[data-tab]")],
 
@@ -274,6 +292,7 @@ const state = {
   baralhoAtivo: null,
   modo: "quiz",
   somenteRevisao: false,
+  ultimaCartaFaladaId: null,
   embaralhar: false,
   filtros: {
     busca: "",
@@ -550,6 +569,121 @@ function atualizarBotoesHeader() {
 
   dom.btnTtsMudo.setAttribute("aria-pressed", String(prefs.ttsMuted));
   dom.btnTtsMudo.textContent = prefs.ttsMuted ? "Voz: Off" : "Voz: On";
+
+  atualizarPainelA11yUI();
+}
+
+let a11yPreviewAtivo = false;
+let a11yLastOpener = null;
+
+function popularListaVozesA11y() {
+  const select = dom.selectA11yVoice;
+  if (!select) return;
+  const lista = a11y.listarVozesPt();
+  const ativa = a11y.obterVozAtiva();
+  select.replaceChildren();
+
+  const optAuto = document.createElement("option");
+  optAuto.value = "";
+  optAuto.textContent = `Automática · ${ativa ? ativa.name : "Melhor voz disponível (pt-BR)"}`;
+  select.appendChild(optAuto);
+
+  for (const v of lista) {
+    const opt = document.createElement("option");
+    opt.value = v.voiceURI;
+    opt.textContent = `${v.name} (${v.lang})`;
+    select.appendChild(opt);
+  }
+  select.value = prefs.voiceURI || "";
+  if (dom.a11yVoiceStatus) {
+    dom.a11yVoiceStatus.textContent = lista.length > 0
+      ? `${lista.length} voz(es) em português detectada(s)`
+      : "Usando voz padrão do navegador (pt-BR)";
+  }
+}
+
+function atualizarPainelA11yUI() {
+  const highC = prefs.contrast === "high";
+  const easyR = Boolean(prefs.easyRead);
+  const lowS = a11y.isLowSensoryEfetivo();
+  const suportaTts = a11y.suportaTTS();
+  const autoT = suportaTts && Boolean(prefs.autoTts);
+  const scaleAtual = prefs.fontScale || "md";
+  const vStyleAtual = prefs.voiceStyle || "equilibrada";
+
+  dom.btnA11yContrast.setAttribute("aria-checked", String(highC));
+  dom.btnA11yContrast.textContent = highC ? "Ativo" : "Desligado";
+
+  for (const btn of dom.a11yScaleButtons) {
+    const val = btn.getAttribute("data-a11y-scale");
+    btn.setAttribute("aria-pressed", String(scaleAtual === val));
+  }
+
+  dom.btnA11yAutoTts.disabled = !suportaTts;
+  dom.btnA11yAutoTts.setAttribute("aria-checked", String(autoT));
+  dom.btnA11yAutoTts.textContent = autoT ? "Ativo" : "Desligado";
+  dom.a11yVoiceControls.hidden = !suportaTts;
+  if (!suportaTts) {
+    dom.a11yTtsSupportDesc.textContent = "Este navegador não disponibiliza leitura em voz alta.";
+  } else {
+    dom.a11yTtsSupportDesc.textContent = "Lê automaticamente o código, enunciado e alternativas ao abrir cada carta.";
+  }
+
+  for (const btn of dom.a11yVStyleButtons) {
+    const st = btn.getAttribute("data-a11y-vstyle");
+    btn.setAttribute("aria-pressed", String(vStyleAtual === st));
+  }
+
+  dom.btnA11yEasyRead.setAttribute("aria-checked", String(easyR));
+  dom.btnA11yEasyRead.textContent = easyR ? "Ativo" : "Desligado";
+
+  dom.btnA11yLowSensory.setAttribute("aria-checked", String(lowS));
+  dom.btnA11yLowSensory.textContent = lowS ? "Ativo" : "Desligado";
+
+  const ativo = a11y.temAcessibilidadeAtiva();
+  dom.dotA11yAtivo.hidden = !ativo;
+  dom.btnAbrirA11y.setAttribute("aria-expanded", String(!dom.modalA11y.hidden));
+}
+
+function abrirPainelA11y(openerEl) {
+  fecharMenuHamburguer();
+  a11yLastOpener = openerEl || document.activeElement || dom.btnAbrirA11y;
+  popularListaVozesA11y();
+  atualizarPainelA11yUI();
+  dom.modalA11y.hidden = false;
+  dom.btnAbrirA11y.setAttribute("aria-expanded", "true");
+  dom.btnFecharA11y.focus();
+  if (a11y.suportaTTS()) {
+    window.setTimeout(popularListaVozesA11y, 350);
+  }
+}
+
+function fecharPainelA11y() {
+  if (dom.modalA11y.hidden) return;
+  if (a11yPreviewAtivo) {
+    a11y.pararLeitura();
+    a11yPreviewAtivo = false;
+    dom.btnA11yPreviewVoice.setAttribute("aria-pressed", "false");
+    dom.btnA11yPreviewVoice.textContent = "Ouvir prévia da voz";
+  }
+  dom.modalA11y.hidden = true;
+  dom.btnAbrirA11y.setAttribute("aria-expanded", "false");
+  if (a11yLastOpener && typeof a11yLastOpener.focus === "function" && document.body.contains(a11yLastOpener)) {
+    a11yLastOpener.focus();
+  }
+  a11yLastOpener = null;
+}
+
+function montarTextoLeituraCarta(snap) {
+  if (!snap || !snap.cartaAtual) return "";
+  const c = snap.cartaAtual;
+  let texto = `Carta ${c.codigo}. ${c.enunciado}.`;
+  if (snap.modo === "quiz" && snap.estadoCarta === "FRENTE") {
+    texto += ` Alternativa A: ${c.quiz.alternativas.A}. Alternativa B: ${c.quiz.alternativas.B}. Alternativa C: ${c.quiz.alternativas.C}. Alternativa D: ${c.quiz.alternativas.D}.`;
+  } else if (snap.rodadaCarta && snap.rodadaCarta.versoVisivel) {
+    texto += ` Gabarito: ${c.quiz.gabarito}. ${c.verso.justificativaCorreta}`;
+  }
+  return texto;
 }
 
 function atualizarStatusRede() {
@@ -862,6 +996,7 @@ async function abrirBaralho(item, modo, somenteRevisao) {
 function iniciarRodadaAtual() {
   if (!state.baralhoAtivo) return;
   a11y.pararLeitura();
+  state.ultimaCartaFaladaId = null;
   fecharNotaCarta();
   dom.fcFeynmanInput.value = "";
   const progresso = getDeckProgress(state.baralhoAtivo.baralho.id);
@@ -1092,13 +1227,7 @@ function vincularListenersSessao() {
   dom.btnLerCarta.addEventListener("click", () => {
     const snap = engine.getSnapshot();
     if (!snap.cartaAtual) return;
-    const c = snap.cartaAtual;
-    let texto = `Carta ${c.codigo}. ${c.enunciado}.`;
-    if (snap.modo === "quiz" && snap.estadoCarta === "FRENTE") {
-      texto += ` Alternativa A: ${c.quiz.alternativas.A}. Alternativa B: ${c.quiz.alternativas.B}. Alternativa C: ${c.quiz.alternativas.C}. Alternativa D: ${c.quiz.alternativas.D}.`;
-    } else if (snap.rodadaCarta.versoVisivel) {
-      texto += ` Gabarito: ${c.quiz.gabarito}. ${c.verso.justificativaCorreta}`;
-    }
+    const texto = montarTextoLeituraCarta(snap);
     if (!a11y.falar(texto)) {
       mostrarToast("Leitura em voz alta silenciada ou indisponível neste navegador.");
     }
@@ -1229,6 +1358,16 @@ function renderEstudo(snap) {
   dom.containerCarta.setAttribute("data-diff", diffNorm);
   dom.cartaStatusRevisao.hidden = !emRevisao;
   dom.cartaEnunciado.textContent = c.enunciado;
+
+  if (prefs.autoTts && !prefs.ttsMuted && snap.estadoCarta === "FRENTE" && state.ultimaCartaFaladaId !== c.id) {
+    state.ultimaCartaFaladaId = c.id;
+    const txtAuto = montarTextoLeituraCarta(snap);
+    window.setTimeout(() => {
+      if (!dom.telaEstudo.hidden && engine.getSnapshot().cartaAtual?.id === c.id) {
+        a11y.falar(txtAuto);
+      }
+    }, 180);
+  }
 
   const bloqueadoParaAjudas = snap.estadoCarta !== "FRENTE";
   const bloqueadoConfianca = snap.estadoCarta !== "FRENTE" && snap.estadoCarta !== "AVALIACAO";
@@ -1693,6 +1832,138 @@ atualizarEstadoPwaUI();
 
   dom.btnIrLacunas.addEventListener("click", () => selecionarAba("lacunas"));
 
+  dom.btnAbrirA11y.addEventListener("click", () => {
+    if (dom.modalA11y.hidden) abrirPainelA11y(dom.btnAbrirA11y);
+    else fecharPainelA11y();
+  });
+  dom.btnDrawerA11y.addEventListener("click", () => abrirPainelA11y(dom.btnAbrirMenu));
+  dom.btnFecharA11y.addEventListener("click", fecharPainelA11y);
+  dom.btnA11yConcluir.addEventListener("click", fecharPainelA11y);
+  dom.modalA11y.addEventListener("click", (e) => {
+    if (e.target === dom.modalA11y) fecharPainelA11y();
+  });
+
+  dom.btnA11yContrast.addEventListener("click", () => {
+    const next = prefs.contrast === "high" ? "normal" : "high";
+    prefs = savePrefs({ contrast: next });
+    a11y.atualizarPrefs(prefs);
+    atualizarBotoesHeader();
+    mostrarToast(next === "high" ? "Alto contraste WCAG AAA ativado." : "Contraste padrão restaurado.");
+  });
+
+  for (const btn of dom.a11yScaleButtons) {
+    btn.addEventListener("click", () => {
+      const next = btn.getAttribute("data-a11y-scale") || "md";
+      prefs = savePrefs({ fontScale: next });
+      a11y.atualizarPrefs(prefs);
+      atualizarBotoesHeader();
+      const rot = next === "xl" ? "130%" : next === "lg" ? "115%" : "100%";
+      mostrarToast(`Escala de fonte definida para ${rot}.`);
+    });
+  }
+
+  dom.btnA11yAutoTts.addEventListener("click", () => {
+    const next = !prefs.autoTts;
+    prefs = savePrefs({ autoTts: next, ttsMuted: next ? false : prefs.ttsMuted });
+    a11y.atualizarPrefs(prefs);
+    atualizarBotoesHeader();
+    mostrarToast(next ? "Leitura automática ao abrir carta ativada." : "Leitura automática desativada.");
+  });
+
+  dom.btnA11yPreviewVoice.addEventListener("click", () => {
+    if (a11yPreviewAtivo) {
+      a11y.pararLeitura();
+      a11yPreviewAtivo = false;
+      dom.btnA11yPreviewVoice.setAttribute("aria-pressed", "false");
+      dom.btnA11yPreviewVoice.textContent = "Ouvir prévia da voz";
+      return;
+    }
+    const ok = a11y.falar(
+      "Bem-vindo ao Caderno de Estudo. Leitura acessível, revisão ativa e foco em cada questão.",
+      {
+        ignorarMudo: true,
+        onStart: () => {
+          a11yPreviewAtivo = true;
+          dom.btnA11yPreviewVoice.setAttribute("aria-pressed", "true");
+          dom.btnA11yPreviewVoice.textContent = "Parar prévia";
+        },
+        onEnd: () => {
+          a11yPreviewAtivo = false;
+          dom.btnA11yPreviewVoice.setAttribute("aria-pressed", "false");
+          dom.btnA11yPreviewVoice.textContent = "Ouvir prévia da voz";
+        },
+        onError: () => {
+          a11yPreviewAtivo = false;
+          dom.btnA11yPreviewVoice.setAttribute("aria-pressed", "false");
+          dom.btnA11yPreviewVoice.textContent = "Ouvir prévia da voz";
+        }
+      }
+    );
+    if (!ok) {
+      mostrarToast("Prévia de voz indisponível neste navegador.");
+    }
+  });
+
+  for (const btn of dom.a11yVStyleButtons) {
+    btn.addEventListener("click", () => {
+      const next = btn.getAttribute("data-a11y-vstyle") || "equilibrada";
+      prefs = savePrefs({ voiceStyle: next });
+      a11y.atualizarPrefs(prefs);
+      atualizarBotoesHeader();
+    });
+  }
+
+  dom.selectA11yVoice.addEventListener("change", () => {
+    prefs = savePrefs({ voiceURI: dom.selectA11yVoice.value });
+    a11y.atualizarPrefs(prefs);
+  });
+
+  dom.btnA11yEasyRead.addEventListener("click", () => {
+    const next = !prefs.easyRead;
+    prefs = savePrefs({ easyRead: next });
+    a11y.atualizarPrefs(prefs);
+    atualizarBotoesHeader();
+    mostrarToast(next ? "Modo Leitura Facilitada ativado." : "Modo Leitura Facilitada desativado.");
+  });
+
+  dom.btnA11yLowSensory.addEventListener("click", () => {
+    const atual = a11y.isLowSensoryEfetivo();
+    const next = !atual;
+    prefs = savePrefs({
+      lowSensory: next,
+      soundEnabled: next ? false : true
+    });
+    a11y.atualizarPrefs(prefs);
+    atualizarBotoesHeader();
+    mostrarToast(
+      next
+        ? "Baixo estímulo sensorial ativado. Animações reduzidas e sons silenciados."
+        : "Baixo estímulo sensorial desativado."
+    );
+  });
+
+  dom.btnA11yReset.addEventListener("click", () => {
+    a11y.pararLeitura();
+    a11yPreviewAtivo = false;
+    dom.btnA11yPreviewVoice.setAttribute("aria-pressed", "false");
+    dom.btnA11yPreviewVoice.textContent = "Ouvir prévia da voz";
+    prefs = savePrefs({
+      contrast: "normal",
+      fontScale: "md",
+      easyRead: false,
+      lowSensory: false,
+      autoTts: false,
+      ttsMuted: false,
+      soundEnabled: true,
+      voiceStyle: "equilibrada",
+      voiceURI: ""
+    });
+    a11y.atualizarPrefs(prefs);
+    popularListaVozesA11y();
+    atualizarBotoesHeader();
+    mostrarToast("Preferências de acessibilidade restauradas ao padrão.");
+  });
+
   dom.btnPixDrawer.addEventListener("click", abrirModalPix);
   dom.btnPixTopo.addEventListener("click", abrirModalPix);
   dom.btnCopiarPix.addEventListener("click", copiarChavePix);
@@ -1729,6 +2000,7 @@ atualizarEstadoPwaUI();
       if (!dom.drawerMenu.hidden) fecharMenuHamburguer();
       if (!dom.modalInstalarPwa.hidden) dom.modalInstalarPwa.hidden = true;
       if (!dom.modalPix.hidden) dom.modalPix.hidden = true;
+      if (!dom.modalA11y.hidden) fecharPainelA11y();
     } else if (e.altKey && e.key.toLowerCase() === "m") {
       e.preventDefault();
       if (dom.drawerMenu.hidden) abrirMenuHamburguer();

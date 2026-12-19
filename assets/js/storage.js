@@ -14,7 +14,13 @@ const DEFAULT_PREFS = {
   theme: "auto",
   fontScale: "md",
   soundEnabled: true,
-  ttsMuted: false
+  ttsMuted: false,
+  contrast: "normal",
+  easyRead: false,
+  lowSensory: null,
+  autoTts: false,
+  voiceStyle: "equilibrada",
+  voiceURI: ""
 };
 
 export const DEFAULT_RESEARCH_BASES = [
@@ -318,7 +324,7 @@ export function limparErrorLog() {
 /* --- BACKUP PORTÁTIL COMPLETO --- */
 export function exportarBackupCompleto() {
   return {
-    backupVersion: "4.2.0",
+    backupVersion: "4.6.0",
     exportadoEm: new Date().toISOString(),
     app: "Caderno de Estudo",
     prefs: getPrefs(),

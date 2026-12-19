@@ -164,6 +164,31 @@
       <path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3-6.3-2.2 6.3-2.2L12 2.5z"/>
       <path d="M19 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/>
     </symbol>
+    <symbol id="ic-a11y" viewBox="0 0 24 24" fill="none" stroke="url(#gold-icon-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="4.5" r="2"/>
+      <path d="M4.5 9h15"/>
+      <path d="M12 9v5.2"/>
+      <path d="m8.2 20 3.8-5.8 3.8 5.8"/>
+    </symbol>
+    <symbol id="ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/>
+      <circle cx="12" cy="12" r="2.8"/>
+    </symbol>
+    <symbol id="ic-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9.5 4.5a3 3 0 0 0-3 3 3 3 0 0 0-2.5 3c0 1 .5 2 1.2 2.6A3.2 3.2 0 0 0 7 18.8a3 3 0 0 0 5-1.3V6a2.5 2.5 0 0 0-2.5-1.5z"/>
+      <path d="M14.5 4.5a3 3 0 0 1 3 3 3 3 0 0 1 2.5 3c0 1-.5 2-1.2 2.6a3.2 3.2 0 0 1-1.8 5.7 3 3 0 0 1-5-1.3V6a2.5 2.5 0 0 1 2.5-1.5z"/>
+    </symbol>
+    <symbol id="ic-waves" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="2"/>
+      <path d="M16.2 7.8a6 6 0 0 1 0 8.4"/>
+      <path d="M7.8 16.2a6 6 0 0 1 0-8.4"/>
+      <path d="M19.1 4.9a10 10 0 0 1 0 14.2"/>
+      <path d="M4.9 19.1a10 10 0 0 1 0-14.2"/>
+    </symbol>
+    <symbol id="ic-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+      <path d="M3 3v5h5"/>
+    </symbol>
     <symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="url(#gold-icon-grad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 20.2s-7-4.5-9.2-8.7A5.3 5.3 0 0 1 12 6.2a5.3 5.3 0 0 1 9.2 5.3c-2.2 4.2-9.2 8.7-9.2 8.7z"/>
     </symbol>
@@ -225,6 +250,11 @@
           <span class="gold-ic-chip gold-ic-chip-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-install"></use></svg></span>
           <span class="utility-label">Instalar</span>
         </button>
+        <button id="btn-abrir-a11y" class="btn-utility btn-a11y-topo" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="modal-a11y" aria-label="Abrir painel de acessibilidade WCAG">
+          <span class="gold-ic-chip gold-ic-chip-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-a11y"></use></svg></span>
+          <span class="utility-label">Acessibilidade</span>
+          <span id="dot-a11y-ativo" class="a11y-active-dot" hidden aria-hidden="true"></span>
+        </button>
       </div>
     </div>
   </header>
@@ -237,7 +267,7 @@
         <img class="brand-logo-slim" src="./assets/icons/icon.svg" alt="" width="34" height="34">
         <div>
           <h2 id="drawer-titulo" class="drawer-title">Menu do Caderno</h2>
-          <p class="drawer-subtitle">Emerson Balbueno Teles · v4.5.2</p>
+          <p class="drawer-subtitle">Emerson Balbueno Teles · v4.6.0</p>
         </div>
       </div>
       <button id="btn-fechar-menu" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar menu">✕</button>
@@ -313,6 +343,10 @@
           <button id="btn-som" class="btn-header btn-control" type="button" aria-pressed="true" aria-label="Ativar ou silenciar feedback sonoro">Som: On</button>
           <button id="btn-tts-mudo" class="btn-header btn-control" type="button" aria-pressed="false" aria-label="Silenciar leitura em voz alta">Voz: On</button>
         </div>
+        <button id="btn-drawer-a11y" class="btn btn-secondary btn-sm drawer-tool-btn" type="button" aria-haspopup="dialog" aria-controls="modal-a11y">
+          <span class="gold-ic-chip gold-ic-chip-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-a11y"></use></svg></span>
+          <span>Acessibilidade (WCAG 2.1 AA/AAA)</span>
+        </button>
       </div>
 
       <div class="drawer-section">
@@ -1635,7 +1669,129 @@
     </div>
   </div>
 
-  <!-- MODAL DE APOIO VOLUNTÁRIO (PIX SOLIDÁRIO) -->
+  <!-- PAINEL DE ACESSIBILIDADE WCAG 2.1 AA/AAA -->
+  <div id="modal-a11y" class="a11y-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="a11y-dialog-title">
+    <div class="a11y-panel" tabindex="-1">
+      <div class="a11y-head">
+        <div class="a11y-head-brand">
+          <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-a11y"></use></svg></span>
+          <div>
+            <h2 id="a11y-dialog-title" class="a11y-title">Acessibilidade</h2>
+            <p class="a11y-subtitle">Preferências WCAG 2.1 AA/AAA salvas localmente</p>
+          </div>
+        </div>
+        <button id="btn-fechar-a11y" class="a11y-close-btn" type="button" aria-label="Fechar painel de acessibilidade">✕</button>
+      </div>
+
+      <div class="a11y-body">
+        <!-- 1. DEFICIÊNCIA VISUAL -->
+        <section class="a11y-sec a11y-sec-visual" aria-labelledby="a11y-sec-visual-title">
+          <div class="a11y-sec-head">
+            <span class="a11y-sec-icon a11y-ic-visual" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-eye"></use></svg></span>
+            <h3 id="a11y-sec-visual-title" class="a11y-sec-title">Deficiência Visual · Contraste &amp; Fonte</h3>
+          </div>
+          <div class="a11y-row">
+            <div class="a11y-row-text">
+              <p class="a11y-row-label">Alto Contraste (WCAG AAA)</p>
+              <p class="a11y-row-desc">Relação mínima 7:1 em painéis, textos e bordas.</p>
+            </div>
+            <button id="btn-a11y-contrast" class="a11y-switch" type="button" role="switch" aria-checked="false" aria-label="Alternar modo alto contraste WCAG AAA">Desligado</button>
+          </div>
+          <div class="a11y-subblock">
+            <p class="a11y-row-label">Escala de Fonte da Interface</p>
+            <div class="a11y-seg-3" role="group" aria-label="Selecionar escala de fonte da interface">
+              <button class="a11y-scale-btn" type="button" data-a11y-scale="md" aria-pressed="true">100%</button>
+              <button class="a11y-scale-btn" type="button" data-a11y-scale="lg" aria-pressed="false">115%</button>
+              <button class="a11y-scale-btn" type="button" data-a11y-scale="xl" aria-pressed="false">130%</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. ÁUDIO / LEITURA FÁCIL -->
+        <section class="a11y-sec a11y-sec-audio" aria-labelledby="a11y-sec-audio-title">
+          <div class="a11y-sec-head">
+            <span class="a11y-sec-icon a11y-ic-audio" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-volume"></use></svg></span>
+            <h3 id="a11y-sec-audio-title" class="a11y-sec-title">Áudio / Leitura Fácil · Voz (pt-BR)</h3>
+          </div>
+          <div class="a11y-row">
+            <div class="a11y-row-text">
+              <p class="a11y-row-label">Leitura automática ao abrir carta</p>
+              <p id="a11y-tts-support-desc" class="a11y-row-desc">Lê automaticamente o código, enunciado e alternativas ao abrir cada carta.</p>
+            </div>
+            <button id="btn-a11y-autotts" class="a11y-switch" type="button" role="switch" aria-checked="false" aria-label="Alternar leitura automática em voz alta ao abrir carta">Desligado</button>
+          </div>
+          <div id="a11y-voice-controls" class="a11y-subblock">
+            <div class="a11y-voice-preview-row">
+              <button id="btn-a11y-preview-voice" class="a11y-preview-btn" type="button">Ouvir prévia da voz</button>
+              <span id="a11y-voice-status" class="a11y-voice-status">Voz do navegador pronta</span>
+            </div>
+            <div class="a11y-field-block">
+              <p class="a11y-row-label">Estilo da voz</p>
+              <div class="a11y-seg-3" role="group" aria-label="Selecionar estilo da voz">
+                <button class="a11y-vstyle-btn" type="button" data-a11y-vstyle="robusta" aria-pressed="false">Robusta</button>
+                <button class="a11y-vstyle-btn" type="button" data-a11y-vstyle="equilibrada" aria-pressed="true">Natural</button>
+                <button class="a11y-vstyle-btn" type="button" data-a11y-vstyle="pausada" aria-pressed="false">Pausada</button>
+              </div>
+            </div>
+            <div class="a11y-field-block">
+              <label for="select-a11y-voice" class="a11y-row-label">Voz do navegador (pt-BR)</label>
+              <select id="select-a11y-voice" class="a11y-select">
+                <option value="">Automática · Melhor voz disponível (pt-BR)</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. COGNITIVA / DISLEXIA -->
+        <section class="a11y-sec a11y-sec-cogni" aria-labelledby="a11y-sec-cogni-title">
+          <div class="a11y-sec-head">
+            <span class="a11y-sec-icon a11y-ic-cogni" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-brain"></use></svg></span>
+            <h3 id="a11y-sec-cogni-title" class="a11y-sec-title">Cognitiva / Dislexia · Leitura</h3>
+          </div>
+          <div class="a11y-row">
+            <div class="a11y-row-text">
+              <p class="a11y-row-label">Modo Leitura Facilitada</p>
+              <p class="a11y-row-desc">Fonte Verdana aberta, entrelinha 1,75, maior espaçamento, texto à esquerda e botões 44×44px.</p>
+            </div>
+            <button id="btn-a11y-easyread" class="a11y-switch" type="button" role="switch" aria-checked="false" aria-label="Alternar modo leitura facilitada">Desligado</button>
+          </div>
+        </section>
+
+        <!-- 4. NEURODIVERGENTE -->
+        <section class="a11y-sec a11y-sec-neuro" aria-labelledby="a11y-sec-neuro-title">
+          <div class="a11y-sec-head">
+            <span class="a11y-sec-icon a11y-ic-neuro" aria-hidden="true"><svg class="ic ic-sm"><use href="#ic-waves"></use></svg></span>
+            <h3 id="a11y-sec-neuro-title" class="a11y-sec-title">Neurodivergente · Conforto Sensorial</h3>
+          </div>
+          <div class="a11y-row">
+            <div class="a11y-row-text">
+              <p class="a11y-row-label">Baixo Estímulo Sensorial</p>
+              <p class="a11y-row-desc">Remove pulsações e efeitos de movimento, suaviza fundos metálicos e silencia os sons (religável no menu).</p>
+            </div>
+            <button id="btn-a11y-lowsensory" class="a11y-switch" type="button" role="switch" aria-checked="false" aria-label="Alternar modo baixo estímulo sensorial">Desligado</button>
+          </div>
+        </section>
+
+        <!-- 5. ATALHOS DE TECLADO SEGUROS -->
+        <div class="a11y-shortcuts">
+          <p class="a11y-shortcuts-title">Atalhos de Teclado Seguros</p>
+          <p><strong>1–4</strong> ou <strong>A–D</strong>: escolher alternativa no Quiz · <strong>5</strong>: 50/50</p>
+          <p><strong>H</strong>: dica conceitual · <strong>P</strong>: pista do artigo · <strong>Espaço / Enter</strong>: virar Flashcard</p>
+          <p><strong>Enter</strong> ou <strong>→</strong>: próxima carta · <strong>Alt + M</strong>: Menu · <strong>Esc</strong>: fechar janelas</p>
+        </div>
+      </div>
+
+      <div class="a11y-foot">
+        <button id="btn-a11y-reset" class="a11y-btn-reset" type="button" aria-label="Restaurar configurações padrão de acessibilidade">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-reset"></use></svg>
+          <span>Restaurar padrões</span>
+        </button>
+        <button id="btn-a11y-concluir" class="a11y-btn-done" type="button">Concluir</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- MODAL DE APOIO VOLUNTÁRIO (PIX SOLIDÁRIO) -->
   <div id="modal-pix" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pix-modal-titulo">
     <div class="modal-card editorial-panel hud-frame pix-modal-card">
       <span class="corner-ornament corner-tl" aria-hidden="true"></span>
@@ -1673,7 +1829,7 @@
 
   <footer class="app-footer">
     <p>
-      <strong>Caderno de Estudo</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.5.2 Coleção História da Leitura · Offline.
+      <strong>Caderno de Estudo</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.6.0 Coleção História da Leitura · WCAG · Offline.
     </p>
   </footer>
 
