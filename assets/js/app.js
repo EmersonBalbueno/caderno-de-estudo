@@ -52,7 +52,7 @@ const dom = {
   pwaAcaoDireta: document.getElementById("pwa-acao-direta"),
   btnPwaInstalarAgora: document.getElementById("btn-pwa-instalar-agora"),
   btnPixDrawer: document.getElementById("btn-pix-drawer"),
-  btnPixRodape: document.getElementById("btn-pix-rodape"),
+  btnPixTopo: document.getElementById("btn-pix-topo"),
   modalPix: document.getElementById("modal-pix"),
   btnFecharPix: document.getElementById("btn-fechar-pix"),
   pixMensagem: document.getElementById("pix-mensagem"),
@@ -1694,7 +1694,7 @@ atualizarEstadoPwaUI();
   dom.btnIrLacunas.addEventListener("click", () => selecionarAba("lacunas"));
 
   dom.btnPixDrawer.addEventListener("click", abrirModalPix);
-  dom.btnPixRodape.addEventListener("click", abrirModalPix);
+  dom.btnPixTopo.addEventListener("click", abrirModalPix);
   dom.btnCopiarPix.addEventListener("click", copiarChavePix);
   dom.btnFecharPix.addEventListener("click", () => {
     dom.modalPix.hidden = true;
