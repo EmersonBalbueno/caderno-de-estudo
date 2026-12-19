@@ -1757,14 +1757,40 @@ button:disabled { opacity: 0.48; cursor: not-allowed; transform: none !important
   color: var(--gold-light);
 }
 
+@keyframes pixGoldPulse {
+  0%, 100% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 250, 224, 0.85),
+      inset 0 -2px 0 rgba(120, 74, 8, 0.45),
+      0 0 0 0 rgba(220, 165, 52, 0.62),
+      0 2px 10px rgba(212, 152, 32, 0.35);
+    filter: brightness(1);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 252, 235, 0.95),
+      inset 0 -2px 0 rgba(120, 74, 8, 0.45),
+      0 0 0 7px rgba(220, 165, 52, 0),
+      0 0 18px rgba(235, 180, 56, 0.65);
+    filter: brightness(1.07);
+  }
+}
+
 .btn-pix-accent {
-  border-color: var(--gold-mid);
-  box-shadow: inset 0 -2px 0 var(--terracotta-mid);
+  border-color: var(--gold-dark);
+  background: linear-gradient(135deg, #FFF0B8 0%, #E7B33E 52%, #C98E1D 100%);
+  color: #1A1204;
+  font-weight: 800;
+  animation: pixGoldPulse 2.4s ease-in-out infinite;
+  transition: transform var(--transition-fast), filter var(--transition-fast);
 }
 
 .btn-pix-accent:hover {
-  background: var(--accent-surface);
-  border-color: var(--terracotta-mid);
+  background: linear-gradient(135deg, #FFF6CE 0%, #F0BF4E 50%, #D49A26 100%);
+  border-color: #7A4F08;
+  color: #1A1204;
+  transform: translateY(-1px);
+  filter: brightness(1.05);
 }
 
 /* Gaveta Lateral Hambúrguer */
@@ -2674,4 +2700,5 @@ button:disabled { opacity: 0.48; cursor: not-allowed; transform: none !important
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; transform: none !important; }
+  .btn-pix-accent { animation: none !important; }
 }
