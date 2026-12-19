@@ -215,6 +215,7 @@ export class AcademicWorkspace {
       estadoVazioNotas: document.getElementById("estado-vazio-notas"),
       btnExportarNotasMd: document.getElementById("btn-exportar-notas-md"),
       btnExportarNotasPdf: document.getElementById("btn-exportar-notas-pdf"),
+      btnCarregarFichasHlrc: document.getElementById("btn-carregar-fichas-hlrc"),
 
       // Agenda
       btnCalPrev: document.getElementById("btn-cal-prev"),
@@ -233,6 +234,7 @@ export class AcademicWorkspace {
       listaEventos: document.getElementById("lista-eventos"),
       estadoVazioEventos: document.getElementById("estado-vazio-eventos"),
       btnExportarAgendaIcs: document.getElementById("btn-exportar-agenda-ics"),
+      btnRoteiroHlrc: document.getElementById("btn-agenda-roteiro-hlrc"),
 
       // Pesquisa & Bases
       pesquisaQuery: document.getElementById("pesquisa-query"),
@@ -448,6 +450,69 @@ export class AcademicWorkspace {
     d.btnCancelarEdicaoNota.addEventListener("click", () => this._limparFormNota());
     d.filtroNotasBusca.addEventListener("input", () => this.renderNotas());
     d.filtroNotasTipo.addEventListener("change", () => this.renderNotas());
+
+    d.btnCarregarFichasHlrc.addEventListener("click", async () => {
+      try {
+        const resp = await fetch("./estudos/apontamentos-hlrc.json");
+        if (!resp.ok) throw new Error("fetch");
+        const data = await resp.json();
+        const fichas = Array.isArray(data.notas) ? data.notas : [];
+        const idsAtuais = new Set(this._notas.map((n) => n.id));
+        const novas = fichas.filter((f) => !idsAtuais.has(f.id)).map((f) => ({
+          ...f,
+          atualizadaEm: new Date().toISOString()
+        }));
+        if (novas.length === 0) {
+          this._toast("As 6 fichas-base de História da Leitura já estão nos seus Apontamentos!");
+          return;
+        }
+        this._notas = [...novas, ...this._notas];
+        saveNotes(this._notas);
+        this.renderNotas();
+        this.atualizarContadoresEBanner();
+        this._toast(`${novas.length} ficha(s)-base de História da Leitura carregada(s) nos Apontamentos!`);
+      } catch {
+        this._toast("Não foi possível carregar as fichas-base da disciplina.");
+      }
+    });
+
+    d.btnRoteiroHlrc.addEventListener("click", () => {
+      const agora = new Date();
+      const plano = [
+        { d: 0, tipo: "leitura", titulo: "História da Leitura — Unidade I (Oralidade, Escritas e Antiguidade)", baralhoId: "hlrc-u1-antiguidade" },
+        { d: 2, tipo: "leitura", titulo: "História da Leitura — Unidade II (Idade Média, Imprensa e Brasil)", baralhoId: "hlrc-u2-media-imprensa" },
+        { d: 4, tipo: "leitura", titulo: "História da Leitura — Unidade III (Documentação e Era Digital)", baralhoId: "hlrc-u3-modernidade-digital" },
+        { d: 6, tipo: "meta", titulo: "Revisão Integrada: Cruzadas + Complete as Lacunas (HLRC)", baralhoId: "" },
+        { d: 7, tipo: "prova", titulo: "Simulado Geral — História da Leitura e dos Registros (3 Unidades)", baralhoId: "hlrc-u1-antiguidade" }
+      ];
+      let criados = 0;
+      for (const item of plano) {
+        const alvo = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() + item.d);
+        const iso = `${alvo.getFullYear()}-${String(alvo.getMonth() + 1).padStart(2, "0")}-${String(alvo.getDate()).padStart(2, "0")}`;
+        const dup = this._eventos.some((e) => !e.concluido && e.titulo === item.titulo);
+        if (dup) continue;
+        this._eventos.push({
+          id: `ev-hlrc-${Date.now()}-${item.d}-${Math.random().toString(36).slice(2, 5)}`,
+          data: iso,
+          tipo: item.tipo,
+          titulo: item.titulo,
+          disciplina: "História da Leitura e dos Registros do Conhecimento",
+          baralhoId: item.baralhoId,
+          concluido: false
+        });
+        criados += 1;
+      }
+      if (criados > 0) {
+        this._eventos.sort((a, b) => a.data.localeCompare(b.data));
+        saveAgendaEvents(this._eventos);
+        this.renderCalendario();
+        this.renderAgenda();
+        this.atualizarContadoresEBanner();
+        this._toast(`Roteiro de 7 dias (${criados} etapas) adicionado à Agenda!`);
+      } else {
+        this._toast("O roteiro de estudo de História da Leitura já está agendado!");
+      }
+    });
 
     d.btnExportarNotasPdf.addEventListener("click", () => {
       if (this._notas.length === 0) {

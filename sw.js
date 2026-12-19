@@ -1,5 +1,5 @@
-const CACHE_SHELL = "caderno-estudo-shell-v12";
-const CACHE_DATA = "caderno-estudo-data-v12";
+const CACHE_SHELL = "caderno-estudo-shell-v13";
+const CACHE_DATA = "caderno-estudo-data-v13";
 
 const SHELL_ASSETS = [
   "./",
@@ -33,7 +33,11 @@ const SHELL_ASSETS = [
   "./estudos/cruzadas.json",
   "./estudos/lacunas-exemplos.json",
   "./estudos/exemplo-modelo.json",
-  "./estudos/baralho-cartas-brancas-biblio-memoria.json"
+  "./estudos/baralho-cartas-brancas-biblio-memoria.json",
+  "./estudos/baralho-hlrc-u1-antiguidade.json",
+  "./estudos/baralho-hlrc-u2-media-imprensa.json",
+  "./estudos/baralho-hlrc-u3-modernidade-digital.json",
+  "./estudos/apontamentos-hlrc.json"
 ];
 
 self.addEventListener("install", (event) => {

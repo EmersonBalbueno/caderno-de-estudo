@@ -233,7 +233,7 @@
         <img class="brand-logo-slim" src="./assets/icons/icon.svg" alt="" width="34" height="34">
         <div>
           <h2 id="drawer-titulo" class="drawer-title">Menu do Caderno</h2>
-          <p class="drawer-subtitle">Emerson Balbueno Teles · v4.4.0</p>
+          <p class="drawer-subtitle">Emerson Balbueno Teles · v4.5.0</p>
         </div>
       </div>
       <button id="btn-fechar-menu" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar menu">✕</button>
@@ -805,6 +805,8 @@
               <option value="10" selected>10 questões</option>
               <option value="15">15 questões</option>
               <option value="20">20 questões</option>
+              <option value="30">30 questões (Unidade completa)</option>
+              <option value="50">50 questões (Simuladão)</option>
               <option value="0">Todas as questões disponíveis</option>
             </select>
           </div>
@@ -1016,6 +1018,9 @@
           <p class="section-subtitle">Registre apontamentos de aula, citações literais com página e resumos críticos. Tudo pode ser exportado em Markdown (<code>.md</code>).</p>
         </div>
         <div class="actions-bar">
+          <button id="btn-carregar-fichas-hlrc" class="btn btn-primary" type="button">
+            <svg class="ic" aria-hidden="true"><use href="#ic-plus"></use></svg> + Fichas-Base (História da Leitura)
+          </button>
           <button id="btn-exportar-notas-pdf" class="btn btn-graphite-gold" type="button">
             <svg class="ic" aria-hidden="true"><use href="#ic-pdf"></use></svg> Exportar .pdf
           </button>
@@ -1124,6 +1129,9 @@
           <p class="section-subtitle">Vincule provas aos seus baralhos para acompanhar a contagem regressiva junto com as cartas pendentes — e exporte em <code>.ics</code> para o calendário do celular.</p>
         </div>
         <div class="actions-bar">
+          <button id="btn-agenda-roteiro-hlrc" class="btn btn-primary" type="button">
+            <svg class="ic" aria-hidden="true"><use href="#ic-plus"></use></svg> + Roteiro (História da Leitura)
+          </button>
           <button id="btn-exportar-agenda-ics" class="btn btn-graphite-gold" type="button">
             <svg class="ic" aria-hidden="true"><use href="#ic-calendar"></use></svg> Exportar agenda (.ics)
           </button>
@@ -1660,7 +1668,7 @@
 
   <footer class="app-footer">
     <p>
-      <strong>Caderno de Estudo</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.4.0 Edição Aberta Offline ·
+      <strong>Caderno de Estudo</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.5.0 Coleção História da Leitura · Offline ·
       <button id="btn-pix-rodape" class="btn-footer-link" type="button">Apoiar o projeto (Pix)</button>
     </p>
   </footer>

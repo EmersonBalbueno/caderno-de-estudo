@@ -107,6 +107,36 @@ export const DEFAULT_RESEARCH_BASES = [
     searchUrl: "https://brapci.inf.br/index.php/res/?q={q}",
     descricao: "Base de Dados em Ciência da Informação, Biblioteconomia, Arquivologia e Museologia.",
     padrao: true
+  },
+  {
+    id: "base-bndigital",
+    nome: "BNDigital (Biblioteca Nacional)",
+    categoria: "livros",
+    icone: "book",
+    url: "https://bndigital.bn.gov.br/",
+    searchUrl: "https://bndigital.bn.gov.br/?s={q}",
+    descricao: "Acervo histórico digital da Fundação Biblioteca Nacional com obras raras, periódicos e documentos em domínio público.",
+    padrao: true
+  },
+  {
+    id: "base-gallica",
+    nome: "Gallica (BnF)",
+    categoria: "livros",
+    icone: "book",
+    url: "https://gallica.bnf.fr/",
+    searchUrl: "https://gallica.bnf.fr/services/engine/search/sru?operation=searchRetrieve&version=1.2&query=gallica%20all%20%22{q}%22",
+    descricao: "Biblioteca digital da Bibliothèque nationale de France com manuscritos medievais, incunábulos e livros históricos em domínio público.",
+    padrao: true
+  },
+  {
+    id: "base-gutenberg",
+    nome: "Projeto Gutenberg",
+    categoria: "livros",
+    icone: "book",
+    url: "https://www.gutenberg.org/",
+    searchUrl: "https://www.gutenberg.org/ebooks/search/?query={q}",
+    descricao: "Biblioteca digital pioneira (1971) com milhares de obras clássicas gratuitas em domínio público.",
+    padrao: true
   }
 ];
 
@@ -210,7 +240,9 @@ export function saveAgendaEvents(list) {
 export function getResearchBases() {
   const saved = safeReadJSON(KEY_BASES, null);
   if (Array.isArray(saved) && saved.length > 0) {
-    return saved;
+    const existingIds = new Set(saved.map((b) => b.id));
+    const faltantes = DEFAULT_RESEARCH_BASES.filter((b) => !existingIds.has(b.id));
+    return faltantes.length > 0 ? [...saved, ...structuredClone(faltantes)] : saved;
   }
   return structuredClone(DEFAULT_RESEARCH_BASES);
 }
