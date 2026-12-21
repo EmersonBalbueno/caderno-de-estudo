@@ -267,7 +267,7 @@
         <img class="brand-logo-slim" src="./assets/icons/icon.svg" alt="" width="34" height="34">
         <div>
           <h2 id="drawer-titulo" class="drawer-title">Menu do Caderno</h2>
-          <p class="drawer-subtitle">Emerson Balbueno Teles · v4.6.1</p>
+          <p class="drawer-subtitle">Emerson Balbueno Teles · v4.7.0</p>
         </div>
       </div>
       <button id="btn-fechar-menu" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar menu">✕</button>
@@ -312,6 +312,10 @@
           <button id="tab-pesquisa" class="nav-tab drawer-tab" type="button" role="tab" data-tab="pesquisa" aria-selected="false" aria-controls="tela-pesquisa">
             <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-database"></use></svg></span>
             <span>Pesquisa &amp; Bases</span>
+          </button>
+          <button id="tab-guia" class="nav-tab drawer-tab" type="button" role="tab" data-tab="guia" aria-selected="false" aria-controls="tela-guia">
+            <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-book"></use></svg></span>
+            <span>Guia: Como Funciona &amp; Alimentar</span>
           </button>
         </div>
       </div>
@@ -1331,6 +1335,353 @@
     </section>
 
     <!-- ===============================================================
+         ABA 9: GUIA DE FUNCIONAMENTO & COMO ALIMENTAR O CADERNO
+         =============================================================== -->
+    <section id="tela-guia" class="view-section" role="tabpanel" hidden aria-labelledby="titulo-guia">
+      <div class="panel-banner hud-frame">
+        <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+        <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-br" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">Manual Prático Integrado · 100% Offline</p>
+          <h2 id="titulo-guia" class="section-title">Como Funciona &amp; Como Alimentar o Caderno</h2>
+          <p class="section-subtitle">Entenda todos os módulos do <strong>Caderno de Estudo</strong> — baralhos, cruzadas, lacunas, simulado, PDFs, apontamentos, agenda, pesquisa e acessibilidade — e aprenda a abastecer o aplicativo com suas próprias matérias.</p>
+        </div>
+        <div class="segmented-control" role="group" aria-label="Escolher seção do guia">
+          <button id="btn-guia-tab-modulos" class="seg-btn" type="button" data-guia-tab="modulos" aria-pressed="true">Funções do Caderno</button>
+          <button id="btn-guia-tab-alimentar" class="seg-btn" type="button" data-guia-tab="alimentar" aria-pressed="false">Como Alimentar</button>
+          <button id="btn-guia-tab-atalhos" class="seg-btn" type="button" data-guia-tab="atalhos" aria-pressed="false">Atalhos &amp; Atualização</button>
+        </div>
+      </div>
+
+      <!-- SUB-SEÇÃO A: FUNCIONAMENTO DE TODOS OS MÓDULOS -->
+      <div id="guia-painel-modulos" class="guia-panel-group">
+        <article class="editorial-panel hud-panel guia-intro-card">
+          <p class="eyebrow">Visão Geral da Arquitetura</p>
+          <h3 class="guia-card-title">Estudo ativo, privacidade local e funcionamento sem internet</h3>
+          <p class="guia-text">O <strong>Caderno de Estudo</strong> é um aplicativo web instalável (PWA) que funciona <strong>100% offline</strong> depois da primeira abertura, sem exigir login nem servidor externo. Seu progresso, baralhos importados, apontamentos, agenda, lacunas, cruzadas e preferências ficam salvos no <code>localStorage</code> do navegador (~5 MB de cota por dispositivo), enquanto os arquivos da <strong>Biblioteca PDF</strong> ficam no <code>IndexedDB</code> (espaço maior e separado).</p>
+          <div class="guia-pill-row">
+            <span class="hero-pill">Sem login ou mensalidade</span>
+            <span class="hero-pill">Backup portátil em .json</span>
+            <span class="hero-pill">3 Paletas + Claro/Noturno</span>
+            <span class="hero-pill">WCAG 2.1 AA/AAA</span>
+          </div>
+        </article>
+
+        <div class="guia-modules-grid">
+          <article class="editorial-panel hud-panel guia-mod-card">
+            <div class="guia-mod-head">
+              <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-shelf"></use></svg></span>
+              <div>
+                <p class="guia-mod-tag">Módulo 1 · Núcleo de Memorização</p>
+                <h3 class="guia-mod-title">Estante de Baralhos (Quiz, Flashcard &amp; Cartas Brancas)</h3>
+              </div>
+            </div>
+            <ul class="guia-list">
+              <li><strong>Filtros inteligentes:</strong> encontre baralhos por busca textual, disciplina, período ou prova.</li>
+              <li><strong>Modo Quiz (A–D):</strong> teste conhecimentos com <strong>Escala de Confiança</strong> (Certeza, Dúvida ou Chute) e <strong>Ajudas Progressivas</strong> (Dica conceitual, 50/50 e Pista do artigo).</li>
+              <li><strong>Modo Flashcard (Feynman):</strong> explique a resposta com suas próprias palavras antes de virar a carta e avalie se dominou ou precisa revisar.</li>
+              <li><strong>Vide Verso:</strong> mostra a justificativa correta, o motivo do erro de cada alternativa incorreta, a referência bibliográfica e o trecho original do texto.</li>
+              <li><strong>Fila "Revisar antes da prova":</strong> qualquer carta errada ou respondida com ajuda entra automaticamente na fila de revisão e só sai quando você acertar <em>de primeira e sem ajuda</em>.</li>
+              <li><strong>Extras:</strong> <strong>Diagnóstico de Erros</strong> (registra a causa do erro), <strong>Cartas Brancas</strong> (curiosidades e ciência da memória) e <strong>Exportar PDF</strong>.</li>
+            </ul>
+            <div class="guia-mod-actions">
+              <button class="btn btn-secondary btn-sm" type="button" data-guia-go="estante">Abrir Estante →</button>
+            </div>
+          </article>
+
+          <article class="editorial-panel hud-panel guia-mod-card">
+            <div class="guia-mod-head">
+              <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-cloze"></use></svg></span>
+              <div>
+                <p class="guia-mod-tag">Módulo 2 · Evocação em Contexto (Cloze)</p>
+                <h3 class="guia-mod-title">Complete as Lacunas</h3>
+              </div>
+            </div>
+            <ul class="guia-list">
+              <li><strong>Releitura ativa:</strong> em vez de apenas reler um resumo passivamente, você preenche os conceitos-chave ocultos no próprio parágrafo.</li>
+              <li><strong>Pistas progressivas:</strong> cada lacuna suporta até <strong>3 dicas graduais</strong> (<code>+ Dica 1/3</code>), botão de <strong>4 opções</strong>, <strong>Ver formato</strong> (quantidade de letras) e <strong>+1 letra</strong>.</li>
+              <li><strong>Criação rápida:</strong> clique em <code>+ Novo texto / Artigo</code> para colar qualquer texto, gerar lacunas automaticamente ou clicar nas palavras que deseja ocultar.</li>
+              <li><strong>Exportação:</strong> gere uma versão em <code>.pdf</code> pronta para imprimir ou revisar offline.</li>
+            </ul>
+            <div class="guia-mod-actions">
+              <button class="btn btn-secondary btn-sm" type="button" data-guia-go="lacunas">Abrir Complete as Lacunas →</button>
+            </div>
+          </article>
+
+          <article class="editorial-panel hud-panel guia-mod-card">
+            <div class="guia-mod-head">
+              <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-crossword"></use></svg></span>
+              <div>
+                <p class="guia-mod-tag">Módulo 3 · Vocabulário Técnico</p>
+                <h3 class="guia-mod-title">Palavras Cruzadas Acadêmicas</h3>
+              </div>
+            </div>
+            <ul class="guia-list">
+              <li><strong>Grades temáticas prontas:</strong> resolva cruzadas curadas de Biblioteconomia e História da Leitura (grade 15×15 com dicas, fontes e verificação instantânea).</li>
+              <li><strong>Gerador automático por baralho:</strong> selecione qualquer baralho da sua Estante — inclusive os que você importar — para montar uma nova cruzada automaticamente com os termos das cartas.</li>
+              <li><strong>Integração com fichamento:</strong> clique para enviar a definição de um termo direto para seus <strong>Apontamentos</strong>.</li>
+            </ul>
+            <div class="guia-mod-actions">
+              <button class="btn btn-secondary btn-sm" type="button" data-guia-go="cruzadas">Abrir Palavras Cruzadas →</button>
+            </div>
+          </article>
+
+          <article class="editorial-panel hud-panel guia-mod-card">
+            <div class="guia-mod-head">
+              <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-exam"></use></svg></span>
+              <div>
+                <p class="guia-mod-tag">Módulo 4 · Avaliação Cronometrada</p>
+                <h3 class="guia-mod-title">Simulado (Prova Real)</h3>
+              </div>
+            </div>
+            <ul class="guia-list">
+              <li><strong>Multi-baralho:</strong> marque um ou vários baralhos ao mesmo tempo (por exemplo, as 3 unidades de uma disciplina juntas).</li>
+              <li><strong>Treino realista:</strong> escolha 5, 10, 15, 20, 30, 50 ou <strong>Todas</strong> as questões disponíveis e defina o tempo de prova — sem gabarito nem dicas até a entrega.</li>
+              <li><strong>Boletim comentado:</strong> ao finalizar, veja sua nota, o desempenho por tema/disciplina e revise cada questão com o Vide Verso completo.</li>
+            </ul>
+            <div class="guia-mod-actions">
+              <button class="btn btn-secondary btn-sm" type="button" data-guia-go="simulado">Abrir Simulado →</button>
+            </div>
+          </article>
+
+          <article class="editorial-panel hud-panel guia-mod-card">
+            <div class="guia-mod-head">
+              <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-pdf"></use></svg></span>
+              <div>
+                <p class="guia-mod-tag">Módulo 5 · Leitura de Artigos Offline</p>
+                <h3 class="guia-mod-title">Biblioteca &amp; Leitor PDF</h3>
+              </div>
+            </div>
+            <ul class="guia-list">
+              <li><strong>Acervo no aparelho:</strong> importe artigos e apostilas em <code>.pdf</code> para consultar sem internet (salvos em <code>IndexedDB</code>).</li>
+              <li><strong>Modo Leitura Leve:</strong> extrai o texto para leitura fluida e leve — ideal para telas de celular e aparelhos mais simples — sem abrir mão do visualizador padrão.</li>
+              <li><strong>Ponte de estudo:</strong> envie trechos lidos diretamente para <strong>Complete as Lacunas</strong> ou crie uma nota nos <strong>Apontamentos</strong> sem sair do PDF.</li>
+            </ul>
+            <div class="guia-mod-actions">
+              <button class="btn btn-secondary btn-sm" type="button" data-guia-go="pdf">Abrir Biblioteca PDF →</button>
+            </div>
+          </article>
+
+          <article class="editorial-panel hud-panel guia-mod-card">
+            <div class="guia-mod-head">
+              <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-note"></use></svg></span>
+              <div>
+                <p class="guia-mod-tag">Módulo 6 · Caderno Crítico</p>
+                <h3 class="guia-mod-title">Apontamentos &amp; Fichamento</h3>
+              </div>
+            </div>
+            <ul class="guia-list">
+              <li><strong>Organização acadêmica:</strong> salve apontamentos de aula, resumos e fichamentos com citação literal, referência e número de página.</li>
+              <li><strong>Fichas-Base prontas:</strong> use <code>+ Fichas-Base (História da Leitura)</code> para importar quadros comparativos e linhas do tempo sem apagar suas anotações pessoais.</li>
+              <li><strong>Exportação:</strong> baixe suas notas em <code>.md</code> (Markdown) ou <code>.pdf</code>.</li>
+            </ul>
+            <div class="guia-mod-actions">
+              <button class="btn btn-secondary btn-sm" type="button" data-guia-go="anotacoes">Abrir Apontamentos →</button>
+            </div>
+          </article>
+
+          <article class="editorial-panel hud-panel guia-mod-card">
+            <div class="guia-mod-head">
+              <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-calendar"></use></svg></span>
+              <div>
+                <p class="guia-mod-tag">Módulo 7 · Planejamento &amp; Foco</p>
+                <h3 class="guia-mod-title">Calendário, Agenda &amp; Pomodoro</h3>
+              </div>
+            </div>
+            <ul class="guia-list">
+              <li><strong>Contagem regressiva:</strong> cadastre provas, leituras e entregas vinculadas a um baralho para acompanhar os dias restantes direto no topo da Estante.</li>
+              <li><strong>Roteiro em 1 clique:</strong> crie um plano de revisão de 7 dias com <code>+ Roteiro (História da Leitura)</code> e exporte para o calendário do celular em <code>.ics</code>.</li>
+              <li><strong>Cronômetro de Foco (25:00):</strong> acessível na barra superior e no menu, registra automaticamente seus ciclos concluídos no dia.</li>
+            </ul>
+            <div class="guia-mod-actions">
+              <button class="btn btn-secondary btn-sm" type="button" data-guia-go="agenda">Abrir Agenda →</button>
+            </div>
+          </article>
+
+          <article class="editorial-panel hud-panel guia-mod-card">
+            <div class="guia-mod-head">
+              <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-database"></use></svg></span>
+              <div>
+                <p class="guia-mod-tag">Módulo 8 · Fontes Científicas</p>
+                <h3 class="guia-mod-title">Pesquisa &amp; Bases de Dados</h3>
+              </div>
+            </div>
+            <ul class="guia-list">
+              <li><strong>Busca unificada:</strong> digite seus termos uma única vez (inclusive com operadores booleanos <code>AND</code>, <code>OR</code>, aspas) e abra a consulta pronta em portais como CAPES, SciELO, BRAPCI, BDTD, Oasisbr, Crossref, BNDigital, Gallica e Projeto Gutenberg.</li>
+              <li><strong>Bases personalizadas:</strong> cadastre repositórios e bibliotecas digitais da sua própria universidade ou área.</li>
+            </ul>
+            <div class="guia-mod-actions">
+              <button class="btn btn-secondary btn-sm" type="button" data-guia-go="pesquisa">Abrir Pesquisa &amp; Bases →</button>
+            </div>
+          </article>
+
+          <article class="editorial-panel hud-panel guia-mod-card guia-mod-card-wide">
+            <div class="guia-mod-head">
+              <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-a11y"></use></svg></span>
+              <div>
+                <p class="guia-mod-tag">Recursos Transversais · Inclusão &amp; Portabilidade</p>
+                <h3 class="guia-mod-title">Acessibilidade WCAG 2.1 AA/AAA, Backup Portátil, PWA &amp; Apoio Pix</h3>
+              </div>
+            </div>
+            <ul class="guia-list">
+              <li><strong>Acessibilidade (barra superior ou Menu):</strong> ativa <strong>Alto Contraste (WCAG AAA 7:1)</strong>, <strong>Escala de Fonte</strong> (100%, 115%, 130%), <strong>Leitura automática ao abrir carta</strong> com escolha de voz <code>pt-BR</code> e estilo (Robusta, Natural, Pausada), <strong>Modo Leitura Facilitada</strong> (Verdana, entrelinha 1,75, botões 44×44px) e <strong>Baixo Estímulo Sensorial</strong> (remove pulsações e sons).</li>
+              <li><strong>Backup Portátil (.json):</strong> no Menu Hambúrguer, exporte e restaure todo o seu progresso entre computador e celular. <em>Importante:</em> os PDFs da Biblioteca PDF ficam no <code>IndexedDB</code> do aparelho e não entram no <code>.json</code>.</li>
+              <li><strong>Instalar App &amp; Apoio Pix:</strong> instale como aplicativo offline no PC ou celular pelo botão <code>Instalar</code>; contribuições voluntárias podem ser acessadas pelo botão dourado <code>Apoiar (Pix)</code>.</li>
+            </ul>
+            <div class="guia-mod-actions">
+              <button id="btn-guia-abrir-a11y" class="btn btn-secondary btn-sm" type="button">Abrir Acessibilidade →</button>
+              <button id="btn-guia-abrir-backup" class="btn btn-ghost btn-sm" type="button">Abrir Backup Portátil →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- SUB-SEÇÃO B: COMO ALIMENTAR O CADERNO COM SEUS ESTUDOS -->
+      <div id="guia-painel-alimentar" class="guia-panel-group" hidden>
+        <article class="editorial-panel hud-panel guia-feed-card">
+          <p class="eyebrow">Caminho 1 · Baralhos de Cartas (.json)</p>
+          <h3 class="guia-card-title">Como transformar qualquer artigo, PDF ou apostila em um baralho de estudo</h3>
+          <ol class="guia-steps">
+            <li><strong>Copie um dos Prompts Mestres abaixo</strong> (escolha <em>Chat com PDF</em> para Gemini/ChatGPT/Claude ou <em>NotebookLM</em> para cadernos com fontes).</li>
+            <li><strong>Anexe o artigo ou cole o texto</strong> na sua IA preferida junto com o prompt. A IA vai devolver um código JSON no padrão oficial do Caderno (<code>schemaVersion: "1.0.0"</code>), já com gabaritos equilibrados, 50/50, explicação dos erros e bloco <strong>Vide Verso</strong>.</li>
+            <li><strong>Salve o código como arquivo <code>.json</code></strong> no computador ou celular (ex.: <code>catalogacao-aula03.json</code>, sem texto antes ou depois das chaves <code>{ ... }</code>).</li>
+            <li><strong>Importe no Caderno:</strong> vá em <strong>Estante de Baralhos → <code>Importar .json</code></strong> e selecione o arquivo. O aplicativo valida automaticamente todos os campos obrigatórios antes de salvar.</li>
+            <li><strong>Faça a conferência rápida (60 segundos):</strong> abra 2 ou 3 cartas e clique em <strong>Vide Verso</strong> para verificar se páginas, números e citações batem com o artigo original.</li>
+          </ol>
+
+          <div class="guia-prompt-bar">
+            <button id="btn-guia-copiar-prompt-chat" class="btn btn-primary btn-sm" type="button">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-spark"></use></svg> Copiar Prompt (Chat com PDF)
+            </button>
+            <button id="btn-guia-copiar-prompt-nlm" class="btn btn-graphite-gold btn-sm" type="button">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-book"></use></svg> Copiar Prompt (NotebookLM)
+            </button>
+            <button id="btn-guia-baixar-modelo" class="btn btn-secondary btn-sm" type="button">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-backup"></use></svg> Baixar Modelo .json
+            </button>
+            <button id="btn-guia-ver-videverso" class="btn btn-ghost btn-sm" type="button" aria-expanded="false" aria-controls="guia-viewer-wrap">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-eye"></use></svg> Ler Guia Vide Verso
+            </button>
+          </div>
+
+          <div id="guia-viewer-wrap" class="guia-viewer-wrap" hidden>
+            <div class="guia-viewer-head">
+              <strong id="guia-viewer-titulo">Documento de referência</strong>
+              <button id="btn-guia-fechar-viewer" class="btn btn-ghost btn-sm" type="button">Fechar leitura</button>
+            </div>
+            <pre id="guia-viewer-conteudo" class="guia-code-block"></pre>
+          </div>
+
+          <div class="guia-compare-grid">
+            <div class="guia-compare-box">
+              <h4>Opção A — Importar só no seu aparelho</h4>
+              <p>Use o botão <code>Importar .json</code> na Estante. Fica pronto na hora no navegador (<code>localStorage</code>), suportando em média <strong>~1.500 a 2.000 cartas</strong> no total (~5 MB). Ideal para estudos individuais e provas do semestre.</p>
+            </div>
+            <div class="guia-compare-box">
+              <h4>Opção B — Publicar permanente no GitHub Pages</h4>
+              <p>Para disponibilizar baralhos para toda a turma (sem consumir a cota local): salve o arquivo em <code>estudos/meu-baralho.json</code>, registre os dados dele em <code>estudos/index.json</code> e adicione o caminho em <code>sw.js</code> para funcionar offline.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="editorial-panel hud-panel guia-feed-card">
+          <p class="eyebrow">Caminho 2 · Complete as Lacunas (Cloze)</p>
+          <h3 class="guia-card-title">Três formas de alimentar Complete as Lacunas</h3>
+          <ul class="guia-list">
+            <li><strong>1. Automático ou por clique:</strong> abra <strong>Complete as Lacunas → <code>+ Novo texto / Artigo</code></strong>, cole um resumo ou trecho do artigo e clique nas palavras-chave (ou use a seleção automática) e salve.</li>
+            <li><strong>2. Direto da Biblioteca PDF:</strong> importe um artigo em <strong>Biblioteca PDF</strong>, abra o texto extraído e envie o trecho direto para <strong>Complete as Lacunas</strong>.</li>
+            <li><strong>3. Com 3 dicas progressivas (sintaxe nativa):</strong> escreva cada lacuna entre colchetes duplos no formato <code>[[termo|dica 1|dica 2|dica 3]]</code>. Você pode inclusive pedir para uma IA formatar seu resumo exatamente nesse modelo:</li>
+          </ul>
+          <pre id="guia-exemplo-lacuna" class="guia-code-block">Em 1931, S. R. [[Ranganathan|Bibliotecário indiano autor das Cinco Leis|Também criou a Classificação dos Dois Pontos|Sobrenome de 11 letras começando por 'Ranga']] propôs que a biblioteca é um [[organismo|Metáfora viva presente na 5ª Lei|Indica crescimento contínuo do acervo e dos serviços|Substantivo de 9 letras]] em crescimento.</pre>
+          <div class="guia-prompt-bar">
+            <button id="btn-guia-copiar-lacuna" class="btn btn-secondary btn-sm" type="button">Copiar exemplo com 3 dicas</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-guia-go="lacunas">Ir para Complete as Lacunas →</button>
+          </div>
+        </article>
+
+        <article class="editorial-panel hud-panel guia-feed-card">
+          <p class="eyebrow">Caminho 3 · Cruzadas, PDFs, Apontamentos, Agenda, Bases &amp; Pix</p>
+          <h3 class="guia-card-title">Como alimentar os demais módulos do Caderno</h3>
+          <div class="guia-compare-grid">
+            <div class="guia-compare-box">
+              <h4>Palavras Cruzadas</h4>
+              <p>Alimentação automática: todo baralho importado na Estante aparece no seletor <em>"Ou gerar automaticamente de um baralho"</em> na aba <strong>Palavras Cruzadas</strong>. Para grades fixas no site, edite <code>estudos/cruzadas.json</code>.</p>
+            </div>
+            <div class="guia-compare-box">
+              <h4>Biblioteca PDF</h4>
+              <p>Abra <strong>Biblioteca PDF</strong> e selecione arquivos <code>.pdf</code> do PC ou celular. Eles ficam armazenados localmente no <code>IndexedDB</code> (fora do limite de 5 MB do <code>localStorage</code>).</p>
+            </div>
+            <div class="guia-compare-box">
+              <h4>Apontamentos, Agenda &amp; Bases</h4>
+              <p>Cada aba possui formulário próprio para adicionar fichamentos, provas/leituras e novos portais de pesquisa (usando <code>{q}</code> na URL de busca para substituir pelos termos pesquisados).</p>
+            </div>
+            <div class="guia-compare-box">
+              <h4>Ativar chave Pix (gestor do site)</h4>
+              <p>No repositório, abra <code>assets/js/pix-config.js</code> e cole sua <strong>chave aleatória</strong> entre as aspas de <code>chave: ""</code>. O Service Worker já busca esse arquivo atualizado automaticamente quando online.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- SUB-SEÇÃO C: ATALHOS, ATUALIZAÇÃO E BOAS PRÁTICAS -->
+      <div id="guia-painel-atalhos" class="guia-panel-group" hidden>
+        <article class="editorial-panel hud-panel guia-feed-card">
+          <p class="eyebrow">Produtividade &amp; Acessibilidade por Teclado</p>
+          <h3 class="guia-card-title">Atalhos de teclado do Caderno de Estudo</h3>
+          <div class="guia-table-wrap">
+            <table class="guia-table">
+              <thead>
+                <tr>
+                  <th>Tecla / Combinação</th>
+                  <th>Onde funciona</th>
+                  <th>Ação executada</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>1</code>–<code>4</code> ou <code>A</code>–<code>D</code></td><td>Sessão de Quiz (frente da carta)</td><td>Marca a alternativa correspondente</td></tr>
+                <tr><td><code>5</code></td><td>Sessão de Quiz (frente da carta)</td><td>Ativa a ajuda <strong>50/50</strong> (elimina 2 distratoras)</td></tr>
+                <tr><td><code>H</code></td><td>Quiz ou Flashcard (frente)</td><td>Mostra a <strong>Dica conceitual</strong></td></tr>
+                <tr><td><code>P</code></td><td>Quiz ou Flashcard (frente)</td><td>Mostra a <strong>Pista do artigo</strong></td></tr>
+                <tr><td><code>Espaço</code> ou <code>Enter</code></td><td>Flashcard (frente)</td><td>Vira a carta para conferir o verso</td></tr>
+                <tr><td><code>Enter</code> ou <code>→</code></td><td>Carta já respondida</td><td>Avança para a próxima carta</td></tr>
+                <tr><td><code>Alt + M</code></td><td>Qualquer tela</td><td>Abre ou fecha o <strong>Menu Hambúrguer</strong></td></tr>
+                <tr><td><code>Esc</code></td><td>Qualquer tela</td><td>Fecha menu, painel de acessibilidade, Pix ou janelas abertas</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="editorial-panel hud-panel guia-feed-card">
+          <p class="eyebrow">Manutenção de Versões Offline</p>
+          <h3 class="guia-card-title">Como atualizar o Caderno quando sair uma versão nova</h3>
+          <div class="guia-compare-grid">
+            <div class="guia-compare-box">
+              <h4>No computador (PC)</h4>
+              <p>Com internet ligada, pressione <code>Ctrl + F5</code>. Se na primeira vez ainda aparecer a versão antiga (cache do Service Worker trocando em segundo plano), aguarde 5 segundos e pressione <code>Ctrl + F5</code> mais uma vez.</p>
+            </div>
+            <div class="guia-compare-box">
+              <h4>No celular (ícone instalado na tela inicial)</h4>
+              <p>1) Feche o Caderno nos <em>aplicativos recentes</em>; 2) abra o link no navegador (Chrome/Samsung Internet) e recarregue 2 vezes até ver a nova versão no <code>☰ Menu</code>; 3) volte a abrir pelo ícone da tela inicial. <strong>Dica:</strong> faça antes um <em>Backup Portátil (.json)</em> se for limpar cache manualmente.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="editorial-panel hud-panel guia-feed-card">
+          <p class="eyebrow">Rotina Recomendada de Estudo Ativo</p>
+          <h3 class="guia-card-title">Fluxo em 4 passos para render mais antes das provas</h3>
+          <ol class="guia-steps">
+            <li><strong>Leia o artigo uma vez</strong> (na Biblioteca PDF com <em>Modo Leitura Leve</em>) registrando 2 ou 3 ideias centrais nos <strong>Apontamentos</strong>.</li>
+            <li><strong>Pratique evocação ativa:</strong> faça uma rodada do baralho em <strong>Quiz</strong> ou <strong>Flashcard (Feynman)</strong> marcando sua confiança real e consultando o <strong>Vide Verso</strong> nas dúvidas.</li>
+            <li><strong>Fixe vocabulário e contexto:</strong> alterne com <strong>Complete as Lacunas</strong> e <strong>Palavras Cruzadas</strong> nos dias seguintes (revisão espaçada D+1, D+3, D+7 na <strong>Agenda</strong>).</li>
+            <li><strong>Valide antes da prova:</strong> zere a fila <em>Revisar antes da prova</em> e faça um <strong>Simulado Cronometrado</strong> combinando todas as unidades.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===============================================================
          TELA DE ESTUDO (QUIZ / FLASHCARD)
          =============================================================== -->
     <section id="tela-estudo" class="view-section" hidden aria-labelledby="estudo-titulo-baralho">
@@ -1830,7 +2181,7 @@
 
   <footer class="app-footer">
     <p>
-      <strong>Caderno de Estudo</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.6.1 Coleção História da Leitura · WCAG · Offline.
+      <strong>Caderno de Estudo</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.7.0 Coleção História da Leitura · WCAG · Offline.
     </p>
   </footer>
 

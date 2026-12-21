@@ -107,6 +107,24 @@ const dom = {
   telaAnotacoes: document.getElementById("tela-anotacoes"),
   telaAgenda: document.getElementById("tela-agenda"),
   telaPesquisa: document.getElementById("tela-pesquisa"),
+  telaGuia: document.getElementById("tela-guia"),
+  guiaTabButtons: [...document.querySelectorAll("[data-guia-tab]")],
+  guiaPainelModulos: document.getElementById("guia-painel-modulos"),
+  guiaPainelAlimentar: document.getElementById("guia-painel-alimentar"),
+  guiaPainelAtalhos: document.getElementById("guia-painel-atalhos"),
+  guiaGoButtons: [...document.querySelectorAll("[data-guia-go]")],
+  btnGuiaAbrirA11y: document.getElementById("btn-guia-abrir-a11y"),
+  btnGuiaAbrirBackup: document.getElementById("btn-guia-abrir-backup"),
+  btnGuiaCopiarPromptChat: document.getElementById("btn-guia-copiar-prompt-chat"),
+  btnGuiaCopiarPromptNlm: document.getElementById("btn-guia-copiar-prompt-nlm"),
+  btnGuiaBaixarModelo: document.getElementById("btn-guia-baixar-modelo"),
+  btnGuiaVerVideVerso: document.getElementById("btn-guia-ver-videverso"),
+  guiaViewerWrap: document.getElementById("guia-viewer-wrap"),
+  guiaViewerTitulo: document.getElementById("guia-viewer-titulo"),
+  guiaViewerConteudo: document.getElementById("guia-viewer-conteudo"),
+  btnGuiaFecharViewer: document.getElementById("btn-guia-fechar-viewer"),
+  btnGuiaCopiarLacuna: document.getElementById("btn-guia-copiar-lacuna"),
+  guiaExemploLacuna: document.getElementById("guia-exemplo-lacuna"),
 
   statTotalBaralhos: document.getElementById("stat-total-baralhos"),
   statTotalDominadas: document.getElementById("stat-total-dominadas"),
@@ -407,7 +425,8 @@ const TAB_LABELS = {
   pdf: "PDFs",
   anotacoes: "Apontamentos",
   agenda: "Agenda",
-  pesquisa: "Pesquisa"
+  pesquisa: "Pesquisa",
+  guia: "Guia"
 };
 
 function abrirMenuHamburguer() {
@@ -449,6 +468,71 @@ function atualizarEstadoPwaUI() {
   }
 }
 
+
+
+async function copiarTextoSeguro(texto, msgSucesso) {
+  const val = String(texto || "");
+  if (!val) return false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(val);
+      mostrarToast(msgSucesso);
+      return true;
+    }
+  } catch {
+    // Fallback abaixo
+  }
+  const ta = document.createElement("textarea");
+  ta.value = val;
+  ta.setAttribute("readonly", "");
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch {
+    ok = false;
+  }
+  ta.remove();
+  if (ok) {
+    mostrarToast(msgSucesso);
+  } else {
+    mostrarToast("Não foi possível copiar automaticamente. Abra a visualização e copie manualmente.");
+  }
+  return ok;
+}
+
+function selecionarSubAbaGuia(secao) {
+  dom.guiaPainelModulos.hidden = secao !== "modulos";
+  dom.guiaPainelAlimentar.hidden = secao !== "alimentar";
+  dom.guiaPainelAtalhos.hidden = secao !== "atalhos";
+  for (const btn of dom.guiaTabButtons) {
+    btn.setAttribute("aria-pressed", String(btn.getAttribute("data-guia-tab") === secao));
+  }
+}
+
+async function carregarDocumentoGuia(caminho, titulo, copiarDireto) {
+  try {
+    const resp = await fetch(caminho);
+    if (!resp.ok) throw new Error("fetch");
+    const texto = await resp.text();
+    dom.guiaViewerTitulo.textContent = titulo;
+    dom.guiaViewerConteudo.textContent = texto;
+    if (copiarDireto) {
+      const ok = await copiarTextoSeguro(texto, `${titulo} copiado! Cole na sua IA junto com o artigo.`);
+      if (!ok) {
+        dom.guiaViewerWrap.hidden = false;
+        dom.btnGuiaVerVideVerso.setAttribute("aria-expanded", "true");
+      }
+    } else {
+      dom.guiaViewerWrap.hidden = false;
+      dom.btnGuiaVerVideVerso.setAttribute("aria-expanded", "true");
+      dom.guiaViewerWrap.scrollIntoView({ behavior: a11y.isLowSensoryEfetivo() ? "auto" : "smooth", block: "nearest" });
+    }
+  } catch {
+    mostrarToast("Não foi possível carregar este guia agora. Verifique a atualização offline.");
+  }
+}
 
 /* --- APOIO VOLUNTÁRIO (PIX SOLIDÁRIO) --- */
 function abrirModalPix() {
@@ -546,6 +630,7 @@ function selecionarAba(nomeAba) {
   dom.telaAnotacoes.hidden = nomeAba !== "anotacoes";
   dom.telaAgenda.hidden = nomeAba !== "agenda";
   dom.telaPesquisa.hidden = nomeAba !== "pesquisa";
+  dom.telaGuia.hidden = nomeAba !== "guia";
 
   for (const btn of dom.tabButtons) {
     btn.setAttribute("aria-selected", String(btn.getAttribute("data-tab") === nomeAba));
@@ -2022,6 +2107,51 @@ function inicializarEventosGlobais() {
       if (dom.drawerMenu.hidden) abrirMenuHamburguer();
       else fecharMenuHamburguer();
     }
+  });
+
+  for (const btn of dom.guiaTabButtons) {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-guia-tab") || "modulos";
+      selecionarSubAbaGuia(target);
+    });
+  }
+  for (const btn of dom.guiaGoButtons) {
+    btn.addEventListener("click", () => {
+      const destino = btn.getAttribute("data-guia-go");
+      if (destino) selecionarAba(destino);
+    });
+  }
+  dom.btnGuiaAbrirA11y.addEventListener("click", () => abrirPainelA11y(dom.btnGuiaAbrirA11y));
+  dom.btnGuiaAbrirBackup.addEventListener("click", () => {
+    const painelBackup = document.getElementById("painel-backup");
+    if (painelBackup) {
+      painelBackup.hidden = false;
+      painelBackup.scrollIntoView({ behavior: a11y.isLowSensoryEfetivo() ? "auto" : "smooth", block: "start" });
+    }
+  });
+  dom.btnGuiaCopiarPromptChat.addEventListener("click", () => {
+    carregarDocumentoGuia("./prompts/PROMPT-MESTRE-CHAT-PDF.md", "Prompt Mestre (Chat com PDF)", true);
+  });
+  dom.btnGuiaCopiarPromptNlm.addEventListener("click", () => {
+    carregarDocumentoGuia("./prompts/PROMPT-MESTRE-NOTEBOOKLM.md", "Prompt Mestre (NotebookLM)", true);
+  });
+  dom.btnGuiaBaixarModelo.addEventListener("click", () => {
+    dom.btnBaixarModelo.click();
+  });
+  dom.btnGuiaVerVideVerso.addEventListener("click", () => {
+    if (!dom.guiaViewerWrap.hidden && dom.guiaViewerTitulo.textContent === "Guia de Conferência — Vide Verso") {
+      dom.guiaViewerWrap.hidden = true;
+      dom.btnGuiaVerVideVerso.setAttribute("aria-expanded", "false");
+      return;
+    }
+    carregarDocumentoGuia("./prompts/GUIA-CONFERENCIA-VIDE-VERSO.md", "Guia de Conferência — Vide Verso", false);
+  });
+  dom.btnGuiaFecharViewer.addEventListener("click", () => {
+    dom.guiaViewerWrap.hidden = true;
+    dom.btnGuiaVerVideVerso.setAttribute("aria-expanded", "false");
+  });
+  dom.btnGuiaCopiarLacuna.addEventListener("click", () => {
+    copiarTextoSeguro(dom.guiaExemploLacuna.textContent, "Exemplo de lacunas com 3 dicas copiado!");
   });
 
   dom.btnIrCruzadas.addEventListener("click", () => selecionarAba("cruzadas"));
