@@ -1,5 +1,5 @@
-const CACHE_SHELL = "caderno-estudo-shell-v16";
-const CACHE_DATA = "caderno-estudo-data-v16";
+const CACHE_SHELL = "caderno-estudo-shell-v17";
+const CACHE_DATA = "caderno-estudo-data-v17";
 
 const SHELL_ASSETS = [
   "./",
@@ -68,6 +68,27 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Configuração Pix: network-first com revalidação para refletir alterações sem trocar versão do cache
+  if (url.pathname.endsWith("/pix-config.js")) {
+    event.respondWith(
+      fetch(request, { cache: "no-cache" })
+        .then((response) => {
+          if (response && response.ok && response.type === "basic") {
+            const clone = response.clone();
+            caches.open(CACHE_SHELL).then((cache) => cache.put(request, clone));
+          }
+          return response;
+        })
+        .catch(() =>
+          caches.match(request).then(
+            (cached) => cached || new Response("", { status: 503, statusText: "Offline" })
+          )
+        )
+    );
+    return;
+  }
+
+  // Baralhos e arquivos de estudo: stale-while-revalidate com fallback seguro offline
   if (url.pathname.includes("/estudos/") && url.pathname.endsWith(".json")) {
     event.respondWith(
       caches.open(CACHE_DATA).then(async (cache) => {
@@ -86,22 +107,40 @@ self.addEventListener("fetch", (event) => {
           return cached;
         }
         const fresh = await networkPromise;
-        return fresh || caches.match(request);
+        return (
+          fresh ||
+          (await caches.match(request)) ||
+          new Response("{}", {
+            status: 503,
+            statusText: "Offline",
+            headers: { "Content-Type": "application/json; charset=utf-8" }
+          })
+        );
       })
     );
     return;
   }
 
+  // Demais ativos: cache-first com fallback controlado quando offline
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response && response.ok && response.type === "basic") {
-          const clone = response.clone();
-          caches.open(CACHE_SHELL).then((cache) => cache.put(request, clone));
-        }
-        return response;
-      });
+      return fetch(request)
+        .then((response) => {
+          if (response && response.ok && response.type === "basic") {
+            const clone = response.clone();
+            caches.open(CACHE_SHELL).then((cache) => cache.put(request, clone));
+          }
+          return response;
+        })
+        .catch(() => {
+          if (request.mode === "navigate") {
+            return caches.match("./index.html").then(
+              (fallback) => fallback || new Response("Offline", { status: 503, statusText: "Offline" })
+            );
+          }
+          return new Response("", { status: 503, statusText: "Offline" });
+        });
     })
   );
 });

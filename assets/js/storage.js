@@ -162,11 +162,22 @@ function safeReadJSON(key, fallback) {
   }
 }
 
-function safeWriteJSON(key, value) {
+function safeWriteJSON(key, value, { silent = false } = {}) {
   try {
     window.localStorage.setItem(key, JSON.stringify(value));
     return true;
-  } catch {
+  } catch (err) {
+    if (!silent && typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
+      try {
+        window.dispatchEvent(
+          new CustomEvent("caderno:storage-error", {
+            detail: { key, errorName: err?.name || "StorageError" }
+          })
+        );
+      } catch {
+        // Ambiente sem CustomEvent
+      }
+    }
     return false;
   }
 }
@@ -212,7 +223,7 @@ export function getImportedDecksMap() {
 export function saveImportedDeck(deckData) {
   const map = getImportedDecksMap();
   map[deckData.baralho.id] = deckData;
-  return safeWriteJSON(KEY_IMPORTED, map);
+  return safeWriteJSON(KEY_IMPORTED, map, { silent: true });
 }
 
 export function removeImportedDeck(baralhoId) {
@@ -324,7 +335,7 @@ export function limparErrorLog() {
 /* --- BACKUP PORTÁTIL COMPLETO --- */
 export function exportarBackupCompleto() {
   return {
-    backupVersion: "4.6.0",
+    backupVersion: "4.6.1",
     exportadoEm: new Date().toISOString(),
     app: "Caderno de Estudo",
     prefs: getPrefs(),
@@ -348,8 +359,15 @@ export function restaurarBackupCompleto(data) {
     return { ok: false, erro: "Este arquivo não é um backup válido do Caderno de Estudo." };
   }
 
-  if (data.prefs && typeof data.prefs === "object") safeWriteJSON(KEY_PREFS, { ...DEFAULT_PREFS, ...data.prefs });
-  if (data.progresso && typeof data.progresso === "object") safeWriteJSON(KEY_PROGRESS, data.progresso);
+  let falhas = 0;
+  const gravar = (key, val) => {
+    if (!safeWriteJSON(key, val, { silent: true })) {
+      falhas += 1;
+    }
+  };
+
+  if (data.prefs && typeof data.prefs === "object") gravar(KEY_PREFS, { ...DEFAULT_PREFS, ...data.prefs });
+  if (data.progresso && typeof data.progresso === "object") gravar(KEY_PROGRESS, data.progresso);
   if (data.baralhosImportados && typeof data.baralhosImportados === "object") {
     const validos = {};
     for (const [id, deck] of Object.entries(data.baralhosImportados)) {
@@ -357,15 +375,22 @@ export function restaurarBackupCompleto(data) {
         validos[id] = deck;
       }
     }
-    safeWriteJSON(KEY_IMPORTED, validos);
+    gravar(KEY_IMPORTED, validos);
   }
-  if (Array.isArray(data.anotacoes)) safeWriteJSON(KEY_NOTES, data.anotacoes);
-  if (Array.isArray(data.agenda)) safeWriteJSON(KEY_AGENDA, data.agenda);
-  if (Array.isArray(data.basesPesquisa)) safeWriteJSON(KEY_BASES, data.basesPesquisa);
-  if (data.foco && typeof data.foco === "object") safeWriteJSON(KEY_FOCUS, data.foco);
-  if (data.cruzadas && typeof data.cruzadas === "object") safeWriteJSON(KEY_CROSSWORD, data.cruzadas);
-  if (Array.isArray(data.lacunas)) safeWriteJSON(KEY_CLOZE, data.lacunas);
-  if (Array.isArray(data.erros)) safeWriteJSON(KEY_ERRORS, data.erros);
+  if (Array.isArray(data.anotacoes)) gravar(KEY_NOTES, data.anotacoes);
+  if (Array.isArray(data.agenda)) gravar(KEY_AGENDA, data.agenda);
+  if (Array.isArray(data.basesPesquisa)) gravar(KEY_BASES, data.basesPesquisa);
+  if (data.foco && typeof data.foco === "object") gravar(KEY_FOCUS, data.foco);
+  if (data.cruzadas && typeof data.cruzadas === "object") gravar(KEY_CROSSWORD, data.cruzadas);
+  if (Array.isArray(data.lacunas)) gravar(KEY_CLOZE, data.lacunas);
+  if (Array.isArray(data.erros)) gravar(KEY_ERRORS, data.erros);
+
+  if (falhas > 0) {
+    return {
+      ok: false,
+      erro: "Espaço local do navegador insuficiente (~5 MB) para restaurar todo o backup. Remova baralhos importados antigos e tente novamente."
+    };
+  }
 
   return { ok: true };
 }

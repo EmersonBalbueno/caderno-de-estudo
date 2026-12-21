@@ -274,6 +274,18 @@ function criarElemento(tag, { className, text, attrs } = {}, children = []) {
   return node;
 }
 
+let ultimoAvisoStorageEm = 0;
+
+function avisarErroArmazenamento(msgCustom) {
+  const agora = Date.now();
+  if (agora - ultimoAvisoStorageEm < 5000) return;
+  ultimoAvisoStorageEm = agora;
+  mostrarToast(
+    msgCustom ||
+      "Armazenamento local cheio (~5 MB do navegador). Exporte um Backup (.json) e remova baralhos importados antigos."
+  );
+}
+
 function mostrarToast(mensagem) {
   dom.toastRegiao.replaceChildren(
     criarElemento("div", { className: "toast-item", text: mensagem })
@@ -306,7 +318,10 @@ const state = {
 const engine = new StudyEngine({
   onStateChange: (snapshot) => renderEstudo(snapshot),
   onPersistCardProgress: (baralhoId, cartaId, cardProgress) => {
-    saveCardProgress(baralhoId, cartaId, cardProgress);
+    const salvou = saveCardProgress(baralhoId, cartaId, cardProgress);
+    if (!salvou) {
+      avisarErroArmazenamento("Não foi possível salvar o progresso da carta: espaço local do navegador cheio (~5 MB).");
+    }
   }
 });
 
@@ -327,10 +342,7 @@ const workspace = new AcademicWorkspace({
     crossword.recarregarDoStorage();
     cloze.recarregarDoStorage();
     carregarCatalogo();
-crossword.inicializar();
-cloze.inicializar();
-pdfLib.inicializar();
-atualizarEstadoPwaUI();
+    atualizarEstadoPwaUI();
   }
 });
 
@@ -1786,13 +1798,17 @@ function inicializarEventosGlobais() {
         mostrarToast(`Erro na importação: ${validacao.erros[0]}`);
         return;
       }
-      saveImportedDeck(parsed);
+      const salvou = saveImportedDeck(parsed);
+      if (!salvou) {
+        mostrarToast(
+          "Espaço local cheio (~5 MB do navegador). O baralho não pôde ser salvo — remova baralhos importados antigos ou faça backup."
+        );
+        return;
+      }
       mostrarToast(`Baralho "${parsed.baralho.titulo}" importado com sucesso.`);
       await carregarCatalogo();
-crossword.inicializar();
-cloze.inicializar();
-pdfLib.inicializar();
-atualizarEstadoPwaUI();
+      crossword.recarregarDoStorage();
+      cloze.recarregarDoStorage();
     } catch {
       mostrarToast("Arquivo inválido. Verifique a sintaxe do JSON.");
     }
@@ -2042,6 +2058,9 @@ atualizarEstadoPwaUI();
     }
   });
 
+  window.addEventListener("caderno:storage-error", () => {
+    avisarErroArmazenamento();
+  });
   window.addEventListener("online", atualizarStatusRede);
   window.addEventListener("offline", atualizarStatusRede);
 }

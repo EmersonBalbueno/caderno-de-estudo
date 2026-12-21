@@ -3282,6 +3282,25 @@ html[data-contrast="high"] a {
   text-decoration: underline !important;
 }
 
+
+.backup-pdf-note {
+  margin: 8px 0 0;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--gold-border);
+  border-left: 4px solid var(--terracotta-mid);
+  background: var(--accent-warm-bg);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+html[data-contrast="high"] .backup-pdf-note {
+  background: #1A1600 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #FFE600 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; transform: none !important; }
   .btn-pix-accent { animation: none !important; }
