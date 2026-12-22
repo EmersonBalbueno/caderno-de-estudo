@@ -271,7 +271,7 @@
         <img class="brand-logo-slim" src="./assets/icons/icon.svg" alt="" width="34" height="34">
         <div>
           <h2 id="drawer-titulo" class="drawer-title">Menu do Caderno</h2>
-          <p class="drawer-subtitle">Emerson Balbueno Teles · v4.8.0</p>
+          <p class="drawer-subtitle">Emerson Balbueno Teles · v4.9.0</p>
         </div>
       </div>
       <button id="btn-fechar-menu" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar menu">✕</button>
@@ -621,9 +621,12 @@
               <button id="btn-cloze-pista-formato" class="btn btn-hint btn-sm" type="button">
                 <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-bulb"></use></svg> Ver formato
               </button>
-              <button id="btn-cloze-revelar-letra" class="btn btn-hint btn-sm" type="button">
-                +1 letra
-              </button>
+              <div class="reveal-pill-group" role="group" aria-label="Revelar letras da lacuna">
+                <span class="reveal-pill-label">Letras:</span>
+                <button id="btn-cloze-revelar-letra" class="btn btn-hint btn-sm reveal-pill-btn" type="button" aria-label="Revelar mais 1 letra da lacuna">+1</button>
+                <button id="btn-cloze-revelar-2" class="btn btn-hint btn-sm reveal-pill-btn" type="button" aria-label="Revelar mais 2 letras da lacuna">+2</button>
+                <button id="btn-cloze-revelar-3" class="btn btn-hint btn-sm reveal-pill-btn" type="button" aria-label="Revelar mais 3 letras da lacuna">+3</button>
+              </div>
               <button id="btn-cloze-revelar-lacuna" class="btn btn-hint btn-sm" type="button">
                 <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-bookmark"></use></svg> Revelar lacuna
               </button>
@@ -710,6 +713,17 @@
             <button id="btn-cloze-limpar-marcas" class="btn btn-ghost btn-sm" type="button">
               Limpar marcas
             </button>
+          </div>
+
+          <div id="cloze-alerta-extensao" class="content-guard-alert" hidden role="status">
+            <p class="content-guard-title">Atenção à extensão do conteúdo</p>
+            <p id="cloze-alerta-extensao-texto" class="content-guard-text"></p>
+            <div class="content-guard-actions">
+              <button id="btn-cloze-resumir" class="btn btn-primary btn-sm" type="button">Criar resumo extrativo</button>
+              <button id="btn-cloze-dividir-salvar" class="btn btn-graphite-gold btn-sm" type="button">Dividir e salvar em blocos</button>
+              <button id="btn-cloze-parte-1" class="btn btn-secondary btn-sm" type="button">Usar só a Parte 1 agora</button>
+              <button id="btn-cloze-desfazer-resumo" class="btn btn-ghost btn-sm" type="button" hidden>Desfazer</button>
+            </div>
           </div>
 
           <div class="field-group">
@@ -804,6 +818,7 @@
             <span class="corner-ornament corner-tr" aria-hidden="true"></span>
             <span class="corner-ornament corner-bl" aria-hidden="true"></span>
             <span class="corner-ornament corner-br" aria-hidden="true"></span>
+            <p class="cw-grid-legend"><strong>Leitura da grade:</strong> números com <strong>→</strong> iniciam palavras Horizontais e com <strong>↓</strong> iniciam Verticais (<strong>↘</strong> inicia ambas). Quando uma palavra cruza outra, a célula compartilhada usa a mesma letra nas duas direções.</p>
             <div class="cw-grid-scroll">
               <div id="cw-grade" class="cw-grid cw-cols-14" role="application" aria-label="Grade de palavras cruzadas"></div>
             </div>
@@ -813,9 +828,14 @@
             <button id="btn-cw-verificar" class="btn btn-primary btn-sm" type="button">
               <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-check"></use></svg> Verificar grade
             </button>
-            <button id="btn-cw-revelar-letra" class="btn btn-hint btn-sm" type="button">
-              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-bulb"></use></svg> Revelar letra
-            </button>
+            <div class="reveal-pill-group" role="group" aria-label="Revelar letras da palavra ativa">
+              <span class="reveal-pill-label">
+                <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-bulb"></use></svg> Revelar:
+              </span>
+              <button id="btn-cw-revelar-letra" class="btn btn-hint btn-sm reveal-pill-btn" type="button" aria-label="Revelar 1 letra da palavra ativa">+1 letra</button>
+              <button id="btn-cw-revelar-2" class="btn btn-hint btn-sm reveal-pill-btn" type="button" aria-label="Revelar 2 letras da palavra ativa">+2</button>
+              <button id="btn-cw-revelar-3" class="btn btn-hint btn-sm reveal-pill-btn" type="button" aria-label="Revelar 3 letras da palavra ativa">+3</button>
+            </div>
             <button id="btn-cw-revelar-palavra" class="btn btn-hint btn-sm" type="button">
               <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-bookmark"></use></svg> Revelar palavra
             </button>
@@ -1017,6 +1037,22 @@
         </div>
 
         <p id="pdf-aviso-extracao" class="pdf-info-note"></p>
+
+        <div id="pdf-alerta-extensao" class="content-guard-alert" hidden role="status">
+          <p class="content-guard-title">Conteúdo extenso — recomendação de divisão</p>
+          <p id="pdf-alerta-extensao-texto" class="content-guard-text"></p>
+        </div>
+
+        <div id="pdf-prep-bar" class="pdf-prep-bar" hidden>
+          <div class="field-group pdf-prep-select-wrap">
+            <label for="pdf-select-bloco">Parte / Bloco para leitura e envio</label>
+            <select id="pdf-select-bloco"></select>
+          </div>
+          <div class="pdf-prep-actions">
+            <button id="btn-pdf-resumo" class="btn btn-secondary btn-sm" type="button" aria-pressed="false">Resumo extrativo</button>
+            <button id="btn-pdf-copiar-bloco" class="btn btn-ghost btn-sm" type="button">Copiar bloco p/ IA</button>
+          </div>
+        </div>
 
         <!-- MODO LEITURA LEVE (IDEAL PARA CELULAR E MODO NOTURNO, SEM TELA BRANCA BLOQUEADA) -->
         <div id="pdf-leitura-wrap" class="pdf-reading-wrap">
@@ -2044,7 +2080,7 @@
 
   <!-- MODAL: ESCOLHER CONTEÚDO PARA ESTUDAR -->
   <div id="modal-escolher-conteudo" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="seletor-conteudo-titulo">
-    <div class="modal-card hud-frame picker-modal-card">
+    <div class="modal-card editorial-panel hud-frame picker-modal-card">
       <div class="cb-top-row">
         <div>
           <p id="seletor-conteudo-eyebrow" class="eyebrow">Seleção de Conteúdo</p>
@@ -2071,7 +2107,7 @@
 
   <!-- MODAL: NOTA TÉCNICA SOBRE O IDEALIZADOR -->
   <div id="modal-autor" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="autor-modal-titulo">
-    <div class="modal-card hud-frame autor-modal-card">
+    <div class="modal-card editorial-panel hud-frame autor-modal-card">
       <div class="cb-top-row">
         <div class="autor-head-brand">
           <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-user"></use></svg></span>
@@ -2262,7 +2298,7 @@
 
   <footer class="app-footer">
     <p>
-      <strong>Caderno de Estudo</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.8.0 · WCAG · Offline. <button id="btn-autor-footer" class="footer-autor-btn" type="button">Sobre o idealizador</button>
+      <strong>Caderno de Estudo</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.9.0 · WCAG · Offline. <button id="btn-autor-footer" class="footer-autor-btn" type="button">Sobre o idealizador</button>
     </p>
   </footer>
 

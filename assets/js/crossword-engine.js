@@ -1,4 +1,5 @@
 import { getCrosswordState, saveCrosswordState } from "./storage.js";
+import { segmentarFrasesSeguras } from "./text-prep.js";
 
 const STOPWORDS_PT = new Set([
   "PARA", "COMO", "SOBRE", "ENTRE", "MAIS", "MENOS", "PELO", "PELA", "PELOS", "PELAS",
@@ -9,7 +10,24 @@ const STOPWORDS_PT = new Set([
   "PARTE", "MODO", "FORMA", "TIPO", "GERAL", "ARTIGO", "ESTUDO", "PESQUISA", "TEXTO",
   "AUTORES", "AUTORAS", "SISTEMA", "PROCESSO", "USO", "USOS", "DADOS", "BASE", "CARTA",
   "CARTAS", "PROVA", "ATUAL", "TEMPO", "SENDO", "FORAM", "PODE", "PODEM", "DEVE", "DEVEM",
-  "APRESENTA", "DESTACA", "INDICA", "MOSTRA", "REVELA", "DEFINE", "PERMITE", "REALIZA"
+  "APRESENTA", "DESTACA", "INDICA", "MOSTRA", "REVELA", "DEFINE", "PERMITE", "REALIZA",
+  "CONCEITO", "CONCEITOS", "SIGNIFICADO", "SIGNIFICADOS", "ETIMOLOGIA", "ERRO", "ERROS",
+  "PAPEL", "FUNCAO", "FUNCOES", "QUATRO", "TRES", "CINCO", "DOIS", "DUAS", "PRIMEIRA",
+  "SEGUNDA", "TERCEIRA", "ULTIMA", "CASO", "CASOS", "EXEMPLO", "EXEMPLOS", "DIFERENCA",
+  "DEFINICAO", "CARACTERISTICA", "CARACTERISTICAS", "ALTERNATIVA", "ALTERNATIVAS",
+  "OPCAO", "OPCOES", "QUESTAO", "QUESTOES", "PALAVRA", "PALAVRAS", "FRASE", "FRASES",
+  "ORACAO", "ORACOES", "TEXTOS", "SENTIDO", "SENTIDOS", "EXPRESSAO", "EXPRESSOES",
+  "ELEMENTO", "ELEMENTOS", "LINGUAGEM", "LINGUA", "CLASSICO", "CLASSICOS", "BASICA",
+  "BASICAS", "BASICO", "BASICOS", "CENTRAL", "CENTRAIS", "REGRA", "REGRAS", "NORMA",
+  "NORMAS", "PRINCIPAL", "PRINCIPAIS", "CORRETA", "CORRETO", "APOSTILA", "CAPITULO",
+  "PAGINA", "PAGINAS", "LEITOR", "LEITURA", "IDEIA", "IDEIAS", "ASSUNTO", "CONJUNTO",
+  "MEIO", "PONTO", "VISTA", "MUNDO", "PESSOA", "PESSOAS", "ALGUEM", "COISA", "COISAS",
+  "FATOS", "FATO", "NIVEL", "NIVEIS", "USADO", "USADA", "USADOS", "USADAS", "CHAMADO",
+  "CHAMADA", "DESIGNA", "CONSISTE", "REPRESENTA", "OCORRE", "APARECE", "ENVOLVE",
+  "UTILIZA", "EXISTE", "EXISTEM", "TRATA", "POSSUI", "MANTEM", "BUSCA", "TENDO",
+  "ESTRUTURA", "LIMITES", "REPRODUCAO", "SOBRETUDO", "TAMBEM", "ENQUANTO", "POREM",
+  "CONTUDO", "PORTANTO", "ASSIM", "ENTAO", "SEMPRE", "NUNCA", "AQUELE", "AQUELA",
+  "DENTRO", "FORA", "JUNTO", "PROPRIO", "PROPRIA", "SOMENTE", "DEMAIS", "VARIOS", "VARIAS"
 ]);
 
 export function normalizarPalavraCruzada(raw) {
@@ -116,7 +134,15 @@ export function resolverGradeCruzada(termos, maxSize = 15) {
       return { ok: false, score: 0 };
     }
 
-    const score = intersections * 45 - spanH * spanW * 0.45 - Math.abs(spanH - spanW) * 1.5;
+    let startPenalty = 0;
+    if (grid.has(key(r, c))) startPenalty += 12;
+    for (const pPrev of placed) {
+      const distStart = Math.abs(pPrev.row - r) + Math.abs(pPrev.col - c);
+      if (distStart === 1) startPenalty += 22;
+      else if (distStart === 0) startPenalty += 14;
+    }
+
+    const score = intersections * 48 - spanH * spanW * 0.4 - Math.abs(spanH - spanW) * 1.5 - startPenalty;
     return { ok: true, score };
   };
 
@@ -171,6 +197,8 @@ export function resolverGradeCruzada(termos, maxSize = 15) {
       ativo: false,
       solucao: "",
       numero: null,
+      startsH: false,
+      startsV: false,
       palavras: []
     }))
   );
@@ -195,6 +223,8 @@ export function resolverGradeCruzada(termos, maxSize = 15) {
       if (lista && lista.length > 0) {
         for (const p of lista) {
           p.numero = numAtual;
+          if (p.dir === "H") cells[r][c].startsH = true;
+          if (p.dir === "V") cells[r][c].startsV = true;
         }
         cells[r][c].numero = numAtual;
         numAtual += 1;
@@ -239,50 +269,126 @@ export function resolverGradeCruzada(termos, maxSize = 15) {
  * Extrai automaticamente termos + dicas a partir de qualquer baralho JSON importado.
  */
 export function extrairTermosDeBaralho(deckData) {
-  if (!deckData || !Array.isArray(deckData.cartas)) return [];
+  if (!deckData || !Array.isArray(deckData.cartas)) return { termos: [], curada: false };
 
-  // Se o próprio baralho já trouxer um array opcional `cruzadas`, usa direto
   if (Array.isArray(deckData.cruzadas) && deckData.cruzadas.length >= 4) {
-    return deckData.cruzadas;
+    const validos = deckData.cruzadas
+      .filter((item) => item && typeof item.palavra === "string" && typeof item.dica === "string")
+      .map((item) => ({
+        palavra: normalizarPalavraCruzada(item.palavra),
+        exibicao: String(item.exibicao || item.palavra).trim().toUpperCase(),
+        dica: String(item.dica).trim(),
+        fonte: String(item.fonte || deckData.baralho?.titulo || "").trim(),
+        localizacao: String(item.localizacao || "").trim()
+      }))
+      .filter((item) => item.palavra.length >= 3 && item.palavra.length <= 15 && item.dica.length >= 8);
+
+    if (validos.length >= 4) {
+      return { termos: validos, curada: true };
+    }
+  }
+
+  const freqDeck = new Map();
+  for (const c of deckData.cartas) {
+    const uniq = new Set(
+      (String(c.respostaAberta || "").match(/[A-Za-zÀ-ÖØ-öø-ÿ]{5,14}/g) || []).map((w) => normalizarPalavraCruzada(w))
+    );
+    for (const w of uniq) {
+      freqDeck.set(w, (freqDeck.get(w) || 0) + 1);
+    }
   }
 
   const candidatos = [];
   const usados = new Set();
+  const maxFreqIdeal = Math.max(2, Math.floor(deckData.cartas.length / 5));
 
   for (const c of deckData.cartas) {
+    const resp = String(c.respostaAberta || "").trim();
+    const tema = String(c.tema || "").trim();
+    if (resp.length < 24) continue;
+
     const fonte = c.verso?.fonteArtigo?.referencia || deckData.baralho?.titulo || "";
     const localizacao = c.verso?.fonteArtigo?.localizacao || c.codigo || "";
 
-    // Extrai palavras significativas do tema e da respostaAberta
-    const bruto = `${c.tema || ""} ${c.respostaAberta || ""}`;
-    const tokens = bruto.match(/[A-Za-zÀ-ÖØ-öø-ÿ]{4,14}/g) || [];
-    let escolhida = null;
+    const temaNorms = new Set(
+      (tema.match(/[A-Za-zÀ-ÖØ-öø-ÿ]{5,14}/g) || []).map((w) => normalizarPalavraCruzada(w))
+    );
 
-    for (const tk of tokens) {
-      const norm = normalizarPalavraCruzada(tk);
-      if (norm.length >= 5 && norm.length <= 13 && !STOPWORDS_PT.has(norm) && !usados.has(norm)) {
-        escolhida = { original: tk.toUpperCase(), norm };
-        break;
+    const frasesBase = segmentarFrasesSeguras(resp);
+    const clausulas = [];
+    for (const fr of frasesBase) {
+      if (fr.length <= 215) {
+        clausulas.push(fr);
+      } else {
+        const sub = fr
+          .split(/;\s+/)
+          .map((s) => s.trim())
+          .filter((s) => s.length >= 30);
+        if (sub.length > 0) clausulas.push(...sub);
+        else clausulas.push(fr);
       }
     }
 
-    if (escolhida) {
-      usados.add(escolhida.norm);
-      const regexOcultar = new RegExp(escolhida.original.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
-      const baseDica = (c.respostaAberta || c.enunciado || "").replace(regexOcultar, "_____");
-      const dicaCurta = baseDica.length > 155 ? `${baseDica.slice(0, 152).trim()}...` : baseDica;
+    let melhor = null;
+    for (let fIdx = 0; fIdx < clausulas.length; fIdx += 1) {
+      const frase = clausulas[fIdx];
+      const tokens = frase.match(/[A-Za-zÀ-ÖØ-öø-ÿ]{5,13}/g) || [];
+      for (let tIdx = 0; tIdx < tokens.length; tIdx += 1) {
+        const tk = tokens[tIdx];
+        const norm = normalizarPalavraCruzada(tk);
+        if (norm.length < 5 || norm.length > 13) continue;
+        if (STOPWORDS_PT.has(norm) || usados.has(norm)) continue;
+
+        let score = 0;
+        if (temaNorms.has(norm)) score += 55;
+        if (fIdx === 0) score += 12;
+        if (tIdx <= 4) score += 10;
+        if (norm.length >= 6 && norm.length <= 11) score += 10;
+        if ((freqDeck.get(norm) || 1) <= maxFreqIdeal) score += 12;
+        if (frase.length >= 45 && frase.length <= 215) score += 16;
+        else if (frase.length > 260) score -= 18;
+
+        if (!melhor || score > melhor.score) {
+          melhor = { score, original: tk, norm, frase };
+        }
+      }
+    }
+
+    if (melhor) {
+      let fraseLimpa = melhor.frase
+        .replace(/^(?:porque|pois|já\s+que|1\)|2\)|3\)|4\))\s+/i, "")
+        .replace(/[\s;,]+$/, "")
+        .trim();
+      if (!/[.!?]$/.test(fraseLimpa)) fraseLimpa += ".";
+      fraseLimpa = fraseLimpa.charAt(0).toUpperCase() + fraseLimpa.slice(1);
+
+      const alvoNorm = melhor.norm;
+      let ocultou = false;
+      const dicaMascarada = fraseLimpa.replace(/[A-Za-zÀ-ÖØ-öø-ÿ]+/g, (palavra) => {
+        const wn = normalizarPalavraCruzada(palavra);
+        if (wn === alvoNorm || (alvoNorm.length >= 6 && (wn === `${alvoNorm}S` || `${wn}S` === alvoNorm))) {
+          ocultou = true;
+          return "______";
+        }
+        return palavra;
+      });
+
+      if (!ocultou) continue;
+
+      usados.add(alvoNorm);
       candidatos.push({
-        palavra: escolhida.norm,
-        exibicao: escolhida.original,
-        dica: `${c.codigo ? `[${c.codigo}] ` : ""}${dicaCurta}`,
+        palavra: alvoNorm,
+        exibicao: melhor.original.toUpperCase(),
+        dica: `${c.codigo ? `[${c.codigo}] ` : ""}${dicaMascarada}`,
         fonte,
         localizacao
       });
     }
-    if (candidatos.length >= 12) break;
+
+    if (candidatos.length >= 14) break;
   }
 
-  return candidatos;
+  return { termos: candidatos, curada: false };
 }
 
 function criarEl(tag, { className, text, attrs } = {}, children = []) {
@@ -336,6 +442,8 @@ export class CrosswordModule {
       listaVerticais: document.getElementById("cw-lista-v"),
       btnVerificar: document.getElementById("btn-cw-verificar"),
       btnRevelarLetra: document.getElementById("btn-cw-revelar-letra"),
+      btnRevelar2: document.getElementById("btn-cw-revelar-2"),
+      btnRevelar3: document.getElementById("btn-cw-revelar-3"),
       btnRevelarPalavra: document.getElementById("btn-cw-revelar-palavra"),
       btnLimpar: document.getElementById("btn-cw-limpar"),
       bannerConcluida: document.getElementById("cw-banner-concluida"),
@@ -418,7 +526,9 @@ export class CrosswordModule {
     d.btnTrocarDir.addEventListener("click", () => this._alternarDirecao());
 
     d.btnVerificar.addEventListener("click", () => this._verificarGrade());
-    d.btnRevelarLetra.addEventListener("click", () => this._revelarLetraAtiva());
+    d.btnRevelarLetra.addEventListener("click", () => this._revelarLetrasAtivas(1));
+    d.btnRevelar2.addEventListener("click", () => this._revelarLetrasAtivas(2));
+    d.btnRevelar3.addEventListener("click", () => this._revelarLetrasAtivas(3));
     d.btnRevelarPalavra.addEventListener("click", () => this._revelarPalavraAtiva());
     d.btnLimpar.addEventListener("click", () => this._limparGrade());
 
@@ -468,20 +578,26 @@ export class CrosswordModule {
       this._toast("Não foi possível carregar este baralho.");
       return false;
     }
-    const termos = extrairTermosDeBaralho(deckData);
+    const { termos, curada } = extrairTermosDeBaralho(deckData);
     if (termos.length < 3) {
-      this._toast("Este baralho tem poucas cartas para gerar uma grade de cruzadas (mínimo 3).");
+      this._toast("Este baralho tem poucas cartas com termos definíveis para gerar cruzadas (mínimo 3).");
       return false;
     }
     const puzzleDinamico = {
       id: `cw-deck-${deckData.baralho.id}`,
-      titulo: `Cruzada Automática · ${deckData.baralho.titulo}`,
+      titulo: `${curada ? "Cruzada Curada" : "Cruzada Automática"} · ${deckData.baralho.titulo}`,
       disciplina: deckData.baralho.disciplina,
-      nivel: `Gerada do baralho · ${termos.length} termos`,
+      nivel: curada
+        ? `Curada no baralho · ${termos.length} termos`
+        : `Automática (complete ______) · ${termos.length} termos`,
       termos
     };
     this.carregarPuzzle(puzzleDinamico);
-    this._toast("Palavras cruzadas geradas a partir do baralho!");
+    this._toast(
+      curada
+        ? "Cruzada curada do baralho carregada!"
+        : "Cruzada automática gerada! Preencha o termo oculto (______) de cada pista."
+    );
     return true;
   }
 
@@ -683,7 +799,13 @@ export class CrosswordModule {
             attrs: { "data-cell-key": k }
           },
           [
-            cell.numero ? criarEl("span", { className: "cw-num", text: String(cell.numero), attrs: { "aria-hidden": "true" } }) : null,
+            cell.numero
+              ? criarEl("span", {
+                  className: "cw-num",
+                  text: `${cell.numero}${cell.startsH && cell.startsV ? "↘" : cell.startsH ? "→" : "↓"}`,
+                  attrs: { "aria-hidden": "true" }
+                })
+              : null,
             inp
           ]
         );
@@ -860,22 +982,71 @@ export class CrosswordModule {
     );
   }
 
-  _revelarLetraAtiva() {
-    if (!this._grade || !this._celulaAtiva) return;
-    const { r, c } = this._celulaAtiva;
-    const cell = this._grade.cells[r]?.[c];
-    if (!cell || !cell.ativo) return;
-    const k = `${r},${c}`;
-    this._entradas[k] = cell.solucao;
-    this._verificadas[k] = "reveal";
-    this._ajudasUsadas += 1;
-    const inp = this._inputsMap.get(k);
-    if (inp) inp.value = cell.solucao;
+  _revelarLetrasAtivas(qtd = 1) {
+    if (!this._grade) return;
+    const p = this._obterPalavraAtiva();
+    if (!p) {
+      this._toast("Clique em uma palavra ou célula da grade antes de revelar letras.");
+      return;
+    }
+
+    const pendentes = [];
+    for (let i = 0; i < p.coords.length; i += 1) {
+      const { r, c } = p.coords[i];
+      const k = `${r},${c}`;
+      if ((this._entradas[k] || "") !== p.norm[i]) {
+        pendentes.push({ r, c, k, letra: p.norm[i], idx: i });
+      }
+    }
+
+    if (pendentes.length === 0) {
+      this._toast(`A palavra ${p.numero}${p.dir === "H" ? "→" : "↓"} (${p.exibicao}) já está completa!`);
+      return;
+    }
+
+    const ordenadas = [];
+    if (this._celulaAtiva) {
+      const atualIdx = pendentes.findIndex((it) => it.r === this._celulaAtiva.r && it.c === this._celulaAtiva.c);
+      if (atualIdx !== -1) {
+        ordenadas.push(pendentes[atualIdx]);
+        for (let j = atualIdx + 1; j < pendentes.length; j += 1) ordenadas.push(pendentes[j]);
+        for (let j = 0; j < atualIdx; j += 1) ordenadas.push(pendentes[j]);
+      }
+    }
+    const listaFinal = ordenadas.length > 0 ? ordenadas : pendentes;
+    const quantidade = Math.min(Math.max(1, Number(qtd) || 1), listaFinal.length);
+    const reveladas = listaFinal.slice(0, quantidade);
+
+    for (const alvo of reveladas) {
+      this._entradas[alvo.k] = alvo.letra;
+      this._verificadas[alvo.k] = "reveal";
+      const inp = this._inputsMap.get(alvo.k);
+      if (inp) inp.value = alvo.letra;
+    }
+
+    this._ajudasUsadas += quantidade;
     this._persistir();
     this._a11y.tocarFeedback("hint");
-    this._avancarNaPalavra(r, c, 1);
     this._checarConclusaoPalavraEGrade();
+
+    const proximaVazia = p.coords.find(({ r, c }, idx) => (this._entradas[`${r},${c}`] || "") !== p.norm[idx]);
+    if (proximaVazia) {
+      this._celulaAtiva = { r: proximaVazia.r, c: proximaVazia.c };
+      const inpNext = this._inputsMap.get(`${proximaVazia.r},${proximaVazia.c}`);
+      if (inpNext) inpNext.focus({ preventScroll: true });
+    }
+
     this._atualizarDestaquesEProgresso();
+
+    const restantes = pendentes.length - quantidade;
+    const dirSet = p.dir === "H" ? "→" : "↓";
+    if (restantes > 0) {
+      this._toast(
+        `+${quantidade} letra${quantidade > 1 ? "s" : ""} revelada${quantidade > 1 ? "s" : ""} em ${p.numero}${dirSet} (faltam ${restantes} — tente completar!).`
+      );
+    } else {
+      this._toast(`Palavra ${p.numero}${dirSet} concluída com ajuda: ${p.exibicao}.`);
+    }
   }
 
   _revelarPalavraAtiva() {

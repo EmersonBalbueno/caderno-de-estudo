@@ -3,6 +3,8 @@
  * Guarda PDFs completos localmente sem ocupar o limite de 5 MB do localStorage.
  */
 
+import { analisarExtensaoTexto, dividirEmBlocos, gerarResumoExtrativo, limparTextoExtraido } from "./text-prep.js";
+
 const DB_NAME = "caderno_estudo_pdfs_v1";
 const DB_VERSION = 1;
 const STORE_NAME = "pdfs";
@@ -348,6 +350,9 @@ export class PdfLibraryModule {
     this._pdfAtivo = null;
     this._blobUrlAtual = null;
     this._modoLeitor = ehDispositivoMovel() ? "leitura" : "visual"; // "leitura" | "visual"
+    this._blocosAtivos = [];
+    this._blocoSelecionado = "all";
+    this._modoResumoAtivo = false;
 
     this._dom = {
       badgeCount: document.getElementById("badge-count-pdfs"),
@@ -372,6 +377,12 @@ export class PdfLibraryModule {
       btnEnviarLacunas: document.getElementById("btn-pdf-enviar-lacunas"),
       btnFecharLeitor: document.getElementById("btn-pdf-fechar-leitor"),
       avisoExtracao: document.getElementById("pdf-aviso-extracao"),
+      alertaExtensao: document.getElementById("pdf-alerta-extensao"),
+      alertaExtensaoTexto: document.getElementById("pdf-alerta-extensao-texto"),
+      prepBar: document.getElementById("pdf-prep-bar"),
+      selectBloco: document.getElementById("pdf-select-bloco"),
+      btnResumo: document.getElementById("btn-pdf-resumo"),
+      btnCopiarBloco: document.getElementById("btn-pdf-copiar-bloco"),
       formFichar: document.getElementById("form-pdf-fichar"),
       inputPagina: document.getElementById("pdf-fichar-pagina"),
       inputTrecho: document.getElementById("pdf-fichar-trecho"),
@@ -455,15 +466,104 @@ export class PdfLibraryModule {
     }
   }
 
+  _obterTextoPreparadoAtivo() {
+    if (!this._pdfAtivo) return { tituloSufixo: "", texto: "" };
+    const textoBase = limparTextoExtraido(this._pdfAtivo.textoExtraido || "");
+    if (!textoBase) return { tituloSufixo: "", texto: "" };
+
+    let origem = textoBase;
+    let tituloSufixo = "";
+
+    if (this._blocoSelecionado !== "all") {
+      const idx = Number(this._blocoSelecionado);
+      const bloco = this._blocosAtivos[idx];
+      if (bloco) {
+        origem = bloco.texto;
+        tituloSufixo = ` (Parte ${bloco.indice}/${bloco.total})`;
+      }
+    }
+
+    const filtro = String(this._dom.leituraBusca.value || "").trim().toLowerCase();
+    if (filtro) {
+      const filtrados = origem
+        .split(/\n{2,}/)
+        .map((p) => p.replace(/\n+/g, " ").replace(/\s{2,}/g, " ").trim())
+        .filter((p) => p.toLowerCase().includes(filtro));
+      origem = filtrados.join("\n\n");
+      tituloSufixo += ` · Filtro "${this._dom.leituraBusca.value.trim()}"`;
+    }
+
+    if (this._modoResumoAtivo && origem.length >= 120) {
+      const { resumo } = gerarResumoExtrativo(origem, 10);
+      return {
+        tituloSufixo: `${tituloSufixo} — Resumo Extrativo`,
+        texto: resumo
+      };
+    }
+
+    return { tituloSufixo, texto: origem };
+  }
+
+  _prepararBlocosPdf(item) {
+    const d = this._dom;
+    const textoLimpo = limparTextoExtraido(item.textoExtraido || "");
+    const diag = analisarExtensaoTexto(textoLimpo, item.paginasEstimadas || 0);
+
+    this._blocosAtivos = textoLimpo.length >= 30 ? dividirEmBlocos(textoLimpo, 2800) : [];
+    this._modoResumoAtivo = false;
+    d.btnResumo.setAttribute("aria-pressed", "false");
+    d.btnResumo.textContent = "Resumo extrativo";
+
+    d.selectBloco.replaceChildren();
+    if (this._blocosAtivos.length > 1) {
+      this._blocosAtivos.forEach((b, idx) => {
+        d.selectBloco.appendChild(
+          criarEl("option", {
+            text: `Parte ${b.indice}/${b.total} (~${b.words} palavras) — ${b.previa}`,
+            attrs: { value: String(idx) }
+          })
+        );
+      });
+      d.selectBloco.appendChild(
+        criarEl("option", {
+          text: `Texto completo (${diag.words.toLocaleString("pt-BR")} palavras — não recomendado p/ Lacunas)`,
+          attrs: { value: "all" }
+        })
+      );
+      this._blocoSelecionado = "0";
+      d.selectBloco.value = "0";
+    } else {
+      d.selectBloco.appendChild(
+        criarEl("option", {
+          text: `Texto completo (${diag.words.toLocaleString("pt-BR")} palavras)`,
+          attrs: { value: "all" }
+        })
+      );
+      this._blocoSelecionado = "all";
+      d.selectBloco.value = "all";
+    }
+
+    d.prepBar.hidden = textoLimpo.length < 30;
+    if (diag.nivel === "extenso" && textoLimpo.length >= 30) {
+      d.alertaExtensao.hidden = false;
+      d.alertaExtensaoTexto.textContent =
+        `${diag.mensagem} O leitor já dividiu automaticamente este PDF em ${this._blocosAtivos.length} parte(s) no seletor abaixo — selecione a parte desejada ou ative "Resumo extrativo" antes de enviar para Lacunas.`;
+    } else if (item.paginasEstimadas > 15 && textoLimpo.length < 30) {
+      d.alertaExtensao.hidden = false;
+      d.alertaExtensaoTexto.textContent =
+        `PDF extenso (${item.paginasEstimadas} pág. estimadas) sem texto extraível direto. Para gerar baralhos .json com IA (Gemini/NotebookLM), envie em blocos de 15 a 30 páginas usando os Prompts Mestres no Guia.`;
+    } else {
+      d.alertaExtensao.hidden = true;
+    }
+  }
+
   _renderModoLeitura() {
     const d = this._dom;
     d.leituraCorpo.replaceChildren();
     if (!this._pdfAtivo) return;
 
-    const texto = String(this._pdfAtivo.textoExtraido || "").trim();
-    const filtro = String(d.leituraBusca.value || "").trim().toLowerCase();
-
-    if (texto.length < 30) {
+    const textoBruto = String(this._pdfAtivo.textoExtraido || "").trim();
+    if (textoBruto.length < 30) {
       d.leituraVazio.hidden = false;
       d.leituraCorpo.hidden = true;
       return;
@@ -472,16 +572,8 @@ export class PdfLibraryModule {
     d.leituraVazio.hidden = true;
     d.leituraCorpo.hidden = false;
 
-    const paragrafos = texto
-      .split(/\n{2,}/)
-      .map((p) => p.replace(/\n+/g, " ").replace(/\s{2,}/g, " ").trim())
-      .filter(Boolean);
-
-    const filtrados = filtro
-      ? paragrafos.filter((p) => p.toLowerCase().includes(filtro))
-      : paragrafos;
-
-    if (filtrados.length === 0) {
+    const { texto } = this._obterTextoPreparadoAtivo();
+    if (!texto) {
       d.leituraCorpo.appendChild(
         criarEl("p", {
           className: "cw-meta-sub",
@@ -491,7 +583,21 @@ export class PdfLibraryModule {
       return;
     }
 
-    for (const par of filtrados) {
+    if (this._modoResumoAtivo) {
+      d.leituraCorpo.appendChild(
+        criarEl("p", {
+          className: "pdf-summary-banner",
+          text: "Resumo extrativo offline: frases-chave selecionadas diretamente do trecho ativo, sem alterar a autoria original."
+        })
+      );
+    }
+
+    const paragrafos = texto
+      .split(/\n{2,}/)
+      .map((p) => p.replace(/\n+/g, " ").replace(/\s{2,}/g, " ").trim())
+      .filter(Boolean);
+
+    for (const par of paragrafos) {
       d.leituraCorpo.appendChild(criarEl("p", { className: "pdf-reading-p", text: par }));
     }
   }
@@ -506,6 +612,7 @@ export class PdfLibraryModule {
     d.leitorTitulo.textContent = item.nome;
     d.leitorMeta.textContent = `${item.disciplina} · ${item.paginasEstimadas} pág. (estim.) · ${formatarTamanho(item.tamanho)}`;
     d.leituraBusca.value = "";
+    this._prepararBlocosPdf(item);
 
     const temTexto = Boolean(item.textoExtraido && item.textoExtraido.trim().length >= 30);
     d.btnEnviarLacunas.disabled = !temTexto;
@@ -588,17 +695,63 @@ export class PdfLibraryModule {
       a.remove();
     });
 
+    d.selectBloco.addEventListener("change", () => {
+      this._blocoSelecionado = d.selectBloco.value;
+      this._renderModoLeitura();
+    });
+
+    d.btnResumo.addEventListener("click", () => {
+      this._modoResumoAtivo = !this._modoResumoAtivo;
+      d.btnResumo.setAttribute("aria-pressed", String(this._modoResumoAtivo));
+      d.btnResumo.textContent = this._modoResumoAtivo ? "Ver texto integral do bloco" : "Resumo extrativo";
+      this._renderModoLeitura();
+    });
+
+    d.btnCopiarBloco.addEventListener("click", async () => {
+      const { texto } = this._obterTextoPreparadoAtivo();
+      if (!texto) {
+        this._toast("Não há texto disponível neste bloco para copiar.");
+        return;
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(texto);
+          this._toast("Trecho copiado! Cole na sua IA junto com o Prompt Mestre do Guia.");
+          return;
+        }
+      } catch {
+        // Fallback abaixo
+      }
+      const ta = document.createElement("textarea");
+      ta.value = texto;
+      ta.setAttribute("readonly", "");
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        this._toast("Trecho copiado! Cole na sua IA junto com o Prompt Mestre do Guia.");
+      } catch {
+        this._toast("Não foi possível copiar automaticamente.");
+      }
+      ta.remove();
+    });
+
     d.btnEnviarLacunas.addEventListener("click", () => {
       if (!this._pdfAtivo || !this._pdfAtivo.textoExtraido) {
         this._toast("Este PDF não possui texto extraível automaticamente.");
         return;
       }
+      const { tituloSufixo, texto } = this._obterTextoPreparadoAtivo();
+      if (!texto || texto.length < 30) {
+        this._toast("Não há texto suficiente no bloco ou filtro atual para enviar.");
+        return;
+      }
       if (typeof this._onEnviarParaLacunas === "function") {
         this._onEnviarParaLacunas({
-          titulo: this._pdfAtivo.nome.replace(/\.pdf$/i, ""),
+          titulo: `${this._pdfAtivo.nome.replace(/\.pdf$/i, "")}${tituloSufixo}`,
           disciplina: this._pdfAtivo.disciplina,
           fonte: this._pdfAtivo.nome,
-          texto: this._pdfAtivo.textoExtraido
+          texto
         });
       }
     });

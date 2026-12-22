@@ -117,3 +117,27 @@ SAÍDA FINAL
 ## Observações técnicas de uso
 - **Textos muito longos (+30 páginas):** em artigos ou capítulos extensos, gere em **dois lotes** (ex.: Seções 1–3 e Seções 4–6) para evitar truncamento do JSON e depois junte os arrays `cartas`.
 - **Conferência rápida:** ao importar o `.json` no **Caderno de Estudo**, confira o bloco **Vide Verso** em qualquer carta que contenha números, percentuais ou citações antes da prova.
+
+
+---
+
+## Bloco opcional recomendado: Palavras Cruzadas Curadas (`"cruzadas"`)
+Inclua, no nível raiz do JSON (ao lado de `"schemaVersion"`, `"baralho"` e `"cartas"`), um array `"cruzadas"` com **12 a 15 termos técnicos** do texto para que o módulo **Palavras Cruzadas** do Caderno funcione com definições limpas, completas e sem cortes:
+
+```json
+  "cruzadas": [
+    {
+      "palavra": "COESAO",
+      "exibicao": "COESÃO",
+      "dica": "Processo linguístico que articula frases e parágrafos para garantir nexo e textualidade.",
+      "fonte": "Referência abreviada do texto",
+      "localizacao": "Cap. 5, p. 29"
+    }
+  ]
+```
+
+Regras para `"cruzadas"`:
+- `palavra`: **uma única palavra**, de **5 a 13 letras**, sem espaços, sem hífens e sem acentos (ex.: `PARAFRASE`, `COESAO`, `CONATIVA`).
+- `exibicao`: grafia correta em maiúsculas com acentos (ex.: `PARÁFRASE`).
+- `dica`: definição objetiva, completa (1 frase inteira, **sem reticências `...`**) e que **nunca contenha a própria palavra-resposta**.
+- **Arquivos extensos (+25 páginas ou apostilas):** divida o material em **blocos modulares** de 15 a 35 páginas (25 a 40 cartas + 12 a 15 cruzadas por arquivo `.json`) para manter precisão documental e desempenho offline.

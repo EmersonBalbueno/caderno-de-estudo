@@ -1,6 +1,7 @@
 import { getClozeTexts, saveClozeTexts } from "./storage.js";
 import { exportarLacunasPDF } from "./pdf-export.js";
 import { extrairTextoPDF } from "./pdf-module.js";
+import { analisarExtensaoTexto, dividirEmBlocos, gerarResumoExtrativo, limparTextoExtraido } from "./text-prep.js";
 
 const STOPWORDS_CLOZE = new Set([
   "A", "O", "AS", "OS", "UM", "UMA", "UNS", "UMAS", "DE", "DO", "DA", "DOS", "DAS",
@@ -95,7 +96,7 @@ export function removerMarcacoes(textoMarcado) {
 }
 
 export function gerarMarcacoesAutomaticas(textoBruto, densidade = "media") {
-  const limpo = removerMarcacoes(textoBruto);
+  const limpo = limparTextoExtraido(removerMarcacoes(textoBruto));
   const passoMin = densidade === "leve" ? 11 : densidade === "intensa" ? 4 : 7;
   const maxLacunas = densidade === "leve" ? 14 : densidade === "intensa" ? 36 : 24;
 
@@ -195,6 +196,7 @@ export class ClozeModule {
     this._exigirAcentos = false;
     this._inputsMap = new Map();
     this._modoTela = "estudar";
+    this._backupTextoAntesResumo = null;
 
     this._dom = {
       badgeCount: document.getElementById("badge-count-lacunas"),
@@ -220,6 +222,8 @@ export class ClozeModule {
       boxQuatroOpcoes: document.getElementById("cloze-4opcoes-box"),
       btnPistaFormato: document.getElementById("btn-cloze-pista-formato"),
       btnRevelarLetra: document.getElementById("btn-cloze-revelar-letra"),
+      btnRevelar2: document.getElementById("btn-cloze-revelar-2"),
+      btnRevelar3: document.getElementById("btn-cloze-revelar-3"),
       btnRevelarLacuna: document.getElementById("btn-cloze-revelar-lacuna"),
       textoContainer: document.getElementById("cloze-texto-render"),
       bannerConcluido: document.getElementById("cloze-banner-concluido"),
@@ -244,6 +248,12 @@ export class ClozeModule {
       textareaTexto: document.getElementById("cloze-textarea-texto"),
       boxCliquePalavras: document.getElementById("cloze-clique-palavras"),
       previewCount: document.getElementById("cloze-preview-count"),
+      alertaExtensao: document.getElementById("cloze-alerta-extensao"),
+      alertaExtensaoTexto: document.getElementById("cloze-alerta-extensao-texto"),
+      btnResumirTexto: document.getElementById("btn-cloze-resumir"),
+      btnDesfazerResumo: document.getElementById("btn-cloze-desfazer-resumo"),
+      btnUsarParte1: document.getElementById("btn-cloze-parte-1"),
+      btnDividirSalvar: document.getElementById("btn-cloze-dividir-salvar"),
       btnLimparMarcas: document.getElementById("btn-cloze-limpar-marcas"),
       btnCancelarCriar: document.getElementById("btn-cloze-cancelar-criar")
     };
@@ -287,6 +297,8 @@ export class ClozeModule {
     d.inputTitulo.value = titulo;
     d.inputDisciplina.value = disciplina;
     d.inputFonte.value = fonte;
+    this._backupTextoAntesResumo = null;
+    if (d.btnDesfazerResumo) d.btnDesfazerResumo.hidden = true;
     d.textareaTexto.value = texto;
     this._atualizarContagemConstrutor();
     this._alternarSubModo("criar");
@@ -426,7 +438,9 @@ export class ClozeModule {
       this._a11y.tocarFeedback("hint");
     });
 
-    d.btnRevelarLetra.addEventListener("click", () => this._revelarProximaLetra());
+    d.btnRevelarLetra.addEventListener("click", () => this._revelarProximaLetra(1));
+    d.btnRevelar2.addEventListener("click", () => this._revelarProximaLetra(2));
+    d.btnRevelar3.addEventListener("click", () => this._revelarProximaLetra(3));
     d.btnRevelarLacuna.addEventListener("click", () => this._revelarLacunaInteira());
     d.btnVerificar.addEventListener("click", () => this._verificarTodas());
     d.btnRefazerErradas.addEventListener("click", () => this._refazerPendentes());
@@ -556,6 +570,93 @@ export class ClozeModule {
       } else {
         this._fecharModoClique();
       }
+    });
+
+    d.btnResumirTexto.addEventListener("click", () => {
+      const bruto = removerMarcacoes(d.textareaTexto.value).trim();
+      if (bruto.length < 200) {
+        this._toast("O texto já é curto; não precisa de resumo.");
+        return;
+      }
+      this._backupTextoAntesResumo = d.textareaTexto.value;
+      const { resumo, selecionadas, totalFrases } = gerarResumoExtrativo(bruto, 12);
+      d.textareaTexto.value = resumo;
+      d.btnDesfazerResumo.hidden = false;
+      this._fecharModoClique();
+      this._atualizarContagemConstrutor();
+      this._toast(`Resumo extrativo gerado (${selecionadas} frases-chave de ${totalFrases}). Agora clique em "Gerar lacunas automaticamente".`);
+    });
+
+    d.btnDesfazerResumo.addEventListener("click", () => {
+      if (!this._backupTextoAntesResumo) return;
+      d.textareaTexto.value = this._backupTextoAntesResumo;
+      this._backupTextoAntesResumo = null;
+      d.btnDesfazerResumo.hidden = true;
+      this._atualizarContagemConstrutor();
+      this._toast("Texto original restaurado.");
+    });
+
+    d.btnUsarParte1.addEventListener("click", () => {
+      const bruto = removerMarcacoes(d.textareaTexto.value).trim();
+      const blocos = dividirEmBlocos(bruto, 2800);
+      if (blocos.length <= 1) {
+        this._toast("Este texto já cabe em uma única parte.");
+        return;
+      }
+      this._backupTextoAntesResumo = d.textareaTexto.value;
+      d.textareaTexto.value = blocos[0].texto;
+      d.btnDesfazerResumo.hidden = false;
+      if (d.inputTitulo.value.trim() && !/Parte 1\//i.test(d.inputTitulo.value)) {
+        d.inputTitulo.value = `${d.inputTitulo.value.trim()} — Parte 1/${blocos.length}`;
+      }
+      this._fecharModoClique();
+      this._atualizarContagemConstrutor();
+      this._toast(`Carregada a Parte 1 de ${blocos.length} (~${blocos[0].words} palavras). Gere as lacunas e salve.`);
+    });
+
+    d.btnDividirSalvar.addEventListener("click", () => {
+      const tituloBase = d.inputTitulo.value.trim() || "Texto de Estudo";
+      const disciplina = d.inputDisciplina.value.trim() || "Estudo Geral";
+      const fonte = d.inputFonte.value.trim();
+      const bruto = removerMarcacoes(d.textareaTexto.value).trim();
+      const blocos = dividirEmBlocos(bruto, 2800);
+
+      if (blocos.length <= 1) {
+        this._toast("Este texto já é curto o suficiente para salvar em uma única parte.");
+        return;
+      }
+
+      const maxPartes = Math.min(blocos.length, 10);
+      const novos = [];
+      for (let i = 0; i < maxPartes; i += 1) {
+        const b = blocos[i];
+        const { textoMarcado } = gerarMarcacoesAutomaticas(b.texto, d.selectDensidade.value);
+        novos.push({
+          id: `cloze-${Date.now()}-${i + 1}`,
+          titulo: `${tituloBase} — Parte ${b.indice}/${blocos.length}`,
+          disciplina,
+          fonte,
+          textoMarcado,
+          padrao: false,
+          atualizadoEm: new Date().toISOString()
+        });
+      }
+
+      const copiaSalvos = [...novos.reverse(), ...this._salvos];
+      if (!saveClozeTexts(copiaSalvos)) {
+        this._toast("Espaço local insuficiente (~5 MB) para salvar todos os blocos. Tente resumir ou salvar menos partes.");
+        return;
+      }
+      this._salvos = copiaSalvos;
+      this._popularSeletor();
+      this._alternarSubModo("estudar");
+      const primeiroCriado = novos[novos.length - 1];
+      if (primeiroCriado) this.abrirTexto(primeiroCriado);
+      this._toast(
+        blocos.length > maxPartes
+          ? `Primeiras ${maxPartes} partes (de ${blocos.length}) criadas com lacunas prontas! Use a Biblioteca PDF para as demais partes.`
+          : `Conteúdo dividido em ${maxPartes} blocos prontos com lacunas!`
+      );
     });
 
     d.btnLimparMarcas.addEventListener("click", () => {
@@ -717,11 +818,26 @@ export class ClozeModule {
   }
 
   _atualizarContagemConstrutor() {
-    const { lacunas } = parseTextoMarcado(this._dom.textareaTexto.value);
-    this._dom.previewCount.textContent =
-      lacunas.length === 0
-        ? "Nenhuma lacuna marcada ainda (clique em Gerar Lacunas ou Escolha clicando)."
-        : `${lacunas.length} lacuna(s) pronta(s) neste texto.`;
+    const d = this._dom;
+    const raw = d.textareaTexto.value || "";
+    const parsed = parseTextoMarcado(raw);
+    const limpo = removerMarcacoes(raw);
+    const diag = analisarExtensaoTexto(limpo);
+    d.previewCount.textContent = `${parsed.lacunas.length} lacuna(s) marcada(s) · ${diag.words.toLocaleString("pt-BR")} palavras (${diag.chars.toLocaleString("pt-BR")} caracteres).`;
+
+    if (d.alertaExtensao) {
+      if (diag.nivel === "extenso") {
+        d.alertaExtensao.hidden = false;
+        d.alertaExtensao.setAttribute("data-nivel", "extenso");
+        d.alertaExtensaoTexto.textContent = diag.mensagem;
+      } else if (diag.nivel === "atencao") {
+        d.alertaExtensao.hidden = false;
+        d.alertaExtensao.setAttribute("data-nivel", "atencao");
+        d.alertaExtensaoTexto.textContent = diag.mensagem;
+      } else {
+        d.alertaExtensao.hidden = true;
+      }
+    }
   }
 
   abrirTexto(item) {
@@ -1029,11 +1145,15 @@ export class ClozeModule {
     );
   }
 
-  _revelarProximaLetra() {
+  _revelarProximaLetra(qtd = 1) {
     const lac = this._parsed?.lacunas.find((l) => l.id === this._lacunaAtivaId);
-    if (!lac) return;
+    if (!lac) {
+      this._toast("Clique em uma lacuna do texto antes de revelar letras.");
+      return;
+    }
     const atual = Number(this._letrasReveladas[lac.id]) || 0;
-    const prox = Math.min(lac.resposta.length, atual + 1);
+    const passo = Math.max(1, Number(qtd) || 1);
+    const prox = Math.min(lac.resposta.length, atual + passo);
     this._letrasReveladas[lac.id] = prox;
     const prefixo = lac.resposta.slice(0, prox);
     const inp = this._inputsMap.get(lac.id);
@@ -1041,9 +1161,18 @@ export class ClozeModule {
       inp.value = prefixo;
       this._respostas[lac.id] = prefixo;
       inp.focus();
+      try {
+        inp.setSelectionRange(prefixo.length, prefixo.length);
+      } catch {
+        // Campo não suporta seleção
+      }
     }
     if (prox >= lac.resposta.length) {
       this._status[lac.id] = "hint";
+      this._toast(`Lacuna #${lac.numero} concluída com ajuda: "${lac.resposta}".`);
+    } else {
+      const faltam = lac.resposta.length - prox;
+      this._toast(`Lacuna #${lac.numero}: ${prox} de ${lac.resposta.length} caracteres revelados (faltam ${faltam} — tente completar!).`);
     }
     this._atualizarDestaqueInputs();
     this._atualizarProgresso();

@@ -335,7 +335,7 @@ export function limparErrorLog() {
 /* --- BACKUP PORTÁTIL COMPLETO --- */
 export function exportarBackupCompleto() {
   return {
-    backupVersion: "4.8.0",
+    backupVersion: "4.9.0",
     exportadoEm: new Date().toISOString(),
     app: "Caderno de Estudo",
     prefs: getPrefs(),
@@ -483,6 +483,18 @@ export function validarBaralhoJSON(data) {
         erros.push(`${prefix}: 'verso.fontesComplementares', quando presente, deve ser um array.`);
       }
     });
+  }
+
+  if (data.cruzadas != null) {
+    if (!Array.isArray(data.cruzadas)) {
+      erros.push("Campo opcional 'cruzadas', quando presente, deve ser um array.");
+    } else {
+      data.cruzadas.forEach((item, idx) => {
+        if (!item || typeof item !== "object" || typeof item.palavra !== "string" || !item.palavra.trim() || typeof item.dica !== "string" || !item.dica.trim()) {
+          erros.push(`Cruzada #${idx + 1}: informe 'palavra' e 'dica' válidos.`);
+        }
+      });
+    }
   }
 
   return { valido: erros.length === 0, erros };

@@ -78,3 +78,27 @@ Regras obrigatórias de empacotamento:
 ## Limitações conhecidas do NotebookLM a observar
 - **Cobertura de PDFs extensos:** se o artigo tiver mais de 20–25 páginas, faça a Etapa 1 em dois comandos separados (ex.: *parte 1: Introdução, Metodologia e Revisão*; *parte 2: Resultados, Discussão e Considerações Finais*).
 - **Tabelas e gráficos em imagem:** o NotebookLM pode ignorar números presos dentro de figuras/gráficos sem texto embutido; confira visualmente qualquer questão baseada em tabela ou gráfico.
+
+
+---
+
+## Bloco opcional recomendado: Palavras Cruzadas Curadas (`"cruzadas"`)
+Inclua, no nível raiz do JSON (ao lado de `"schemaVersion"`, `"baralho"` e `"cartas"`), um array `"cruzadas"` com **12 a 15 termos técnicos** do texto para que o módulo **Palavras Cruzadas** do Caderno funcione com definições limpas, completas e sem cortes:
+
+```json
+  "cruzadas": [
+    {
+      "palavra": "COESAO",
+      "exibicao": "COESÃO",
+      "dica": "Processo linguístico que articula frases e parágrafos para garantir nexo e textualidade.",
+      "fonte": "Referência abreviada do texto",
+      "localizacao": "Cap. 5, p. 29"
+    }
+  ]
+```
+
+Regras para `"cruzadas"`:
+- `palavra`: **uma única palavra**, de **5 a 13 letras**, sem espaços, sem hífens e sem acentos (ex.: `PARAFRASE`, `COESAO`, `CONATIVA`).
+- `exibicao`: grafia correta em maiúsculas com acentos (ex.: `PARÁFRASE`).
+- `dica`: definição objetiva, completa (1 frase inteira, **sem reticências `...`**) e que **nunca contenha a própria palavra-resposta**.
+- **Arquivos extensos (+25 páginas ou apostilas):** divida o material em **blocos modulares** de 15 a 35 páginas (25 a 40 cartas + 12 a 15 cruzadas por arquivo `.json`) para manter precisão documental e desempenho offline.

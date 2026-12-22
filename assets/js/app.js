@@ -2300,7 +2300,19 @@ function inicializarEventosGlobais() {
         );
         return;
       }
-      mostrarToast(`Baralho "${parsed.baralho.titulo}" importado com sucesso.`);
+      const totalC = Array.isArray(parsed.cartas) ? parsed.cartas.length : 0;
+      const temCruzadaCurada = Array.isArray(parsed.cruzadas) && parsed.cruzadas.length >= 4;
+      if (totalC > 55 || texto.length > 350000) {
+        mostrarToast(
+          `Baralho "${parsed.baralho.titulo}" importado (${totalC} cartas). Dica: para revisão mais ágil e economia de espaço local, prefira dividir apostilas longas em blocos de 25 a 40 cartas.`
+        );
+      } else if (temCruzadaCurada) {
+        mostrarToast(
+          `Baralho "${parsed.baralho.titulo}" importado com ${totalC} cartas + cruzada curada pronta!`
+        );
+      } else {
+        mostrarToast(`Baralho "${parsed.baralho.titulo}" importado com sucesso (${totalC} cartas).`);
+      }
       await carregarCatalogo();
       crossword.recarregarDoStorage();
       cloze.recarregarDoStorage();
