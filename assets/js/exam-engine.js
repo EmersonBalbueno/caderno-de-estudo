@@ -118,6 +118,16 @@ export class ExamModule {
     });
   }
 
+  selecionarBaralhos(idsSelecionados) {
+    this.atualizarListaBaralhos();
+    const alvo = new Set(Array.isArray(idsSelecionados) ? idsSelecionados : []);
+    const checks = this._dom.listaBaralhos.querySelectorAll('input[type="checkbox"]');
+    for (const chk of checks) {
+      chk.checked = alvo.has(chk.value);
+    }
+    this._mostrarEstado("config");
+  }
+
   pararTimerSeAtivo() {
     if (this._timerId !== null) {
       window.clearInterval(this._timerId);

@@ -21,6 +21,7 @@ import { ExamModule } from "./exam-engine.js";
 import { PdfLibraryModule } from "./pdf-module.js";
 import { exportarBaralhoPDF } from "./pdf-export.js";
 import { PIX_CONFIG } from "./pix-config.js";
+import { AUTOR_CONFIG } from "./autor-config.js";
 
 const DIFF_LABELS = {
   facil: "FÁCIL",
@@ -51,6 +52,34 @@ const dom = {
   pwaModalStatus: document.getElementById("pwa-modal-status"),
   pwaAcaoDireta: document.getElementById("pwa-acao-direta"),
   btnPwaInstalarAgora: document.getElementById("btn-pwa-instalar-agora"),
+  btnAutorDrawer: document.getElementById("btn-autor-drawer"),
+  btnAutorFooter: document.getElementById("btn-autor-footer"),
+  btnGuiaAbrirAutor: document.getElementById("btn-guia-abrir-autor"),
+  modalAutor: document.getElementById("modal-autor"),
+  btnFecharAutor: document.getElementById("btn-fechar-autor"),
+  btnAutorConcluir: document.getElementById("btn-autor-concluir"),
+  autorModalEyebrow: document.getElementById("autor-modal-eyebrow"),
+  autorModalTitulo: document.getElementById("autor-modal-titulo"),
+  autorModalSubtitulo: document.getElementById("autor-modal-subtitulo"),
+  autorModalNota: document.getElementById("autor-modal-nota"),
+  autorModalPrincipiosWrap: document.getElementById("autor-modal-principios-wrap"),
+  autorModalPrincipios: document.getElementById("autor-modal-principios"),
+  autorModalProjetosWrap: document.getElementById("autor-modal-projetos-wrap"),
+  autorModalProjetos: document.getElementById("autor-modal-projetos"),
+  btnEscolherBaralho: document.getElementById("btn-escolher-baralho"),
+  btnLacunasTrocarConteudo: document.getElementById("btn-lacunas-trocar-conteudo"),
+  btnCruzadasTrocarConteudo: document.getElementById("btn-cruzadas-trocar-conteudo"),
+  btnSimuladoTrocarConteudo: document.getElementById("btn-simulado-trocar-conteudo"),
+  btnEstudoTrocarConteudo: document.getElementById("btn-estudo-trocar-conteudo"),
+  modalEscolherConteudo: document.getElementById("modal-escolher-conteudo"),
+  btnFecharSeletorConteudo: document.getElementById("btn-fechar-seletor-conteudo"),
+  seletorConteudoEyebrow: document.getElementById("seletor-conteudo-eyebrow"),
+  seletorConteudoTitulo: document.getElementById("seletor-conteudo-titulo"),
+  seletorConteudoDesc: document.getElementById("seletor-conteudo-desc"),
+  seletorConteudoModoBaralho: document.getElementById("seletor-conteudo-modo-baralho"),
+  pickerStudyModeButtons: [...document.querySelectorAll("[data-picker-study-mode]")],
+  seletorConteudoCorpo: document.getElementById("seletor-conteudo-corpo"),
+  seletorConteudoRodape: document.getElementById("seletor-conteudo-rodape"),
   btnPixDrawer: document.getElementById("btn-pix-drawer"),
   btnPixTopo: document.getElementById("btn-pix-topo"),
   modalPix: document.getElementById("modal-pix"),
@@ -411,7 +440,7 @@ const pdfLib = new PdfLibraryModule({
   mostrarToast,
   onFicharPagina: (payload) => workspace.adicionarNotaRapidaDaCarta(payload),
   onEnviarParaLacunas: ({ titulo, disciplina, fonte, texto }) => {
-    selecionarAba("lacunas");
+    selecionarAba("lacunas", { pularSeletor: true });
     cloze.preencherConstrutorComTexto({ titulo, disciplina, fonte, texto });
     mostrarToast("Texto do PDF carregado em Complete as Lacunas! Agora gere ou marque suas lacunas.");
   }
@@ -534,6 +563,383 @@ async function carregarDocumentoGuia(caminho, titulo, copiarDireto) {
   }
 }
 
+
+/* --- SELETOR DE CONTEÚDO ("QUAL CONTEÚDO VOCÊ QUER UTILIZAR?") --- */
+let pickerStudyMode = "quiz";
+let pickerLastOpener = null;
+let autorLastOpener = null;
+
+function criarBotaoOpcaoSeletor({ titulo, meta, badge, local = false, onClick }) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "picker-item-btn";
+
+  const copy = document.createElement("span");
+  copy.className = "picker-item-copy";
+
+  const t = document.createElement("span");
+  t.className = "picker-item-title";
+  t.textContent = titulo;
+  copy.appendChild(t);
+
+  if (meta) {
+    const m = document.createElement("span");
+    m.className = "picker-item-meta";
+    m.textContent = meta;
+    copy.appendChild(m);
+  }
+  btn.appendChild(copy);
+
+  if (badge) {
+    const b = document.createElement("span");
+    b.className = local ? "picker-item-badge picker-item-badge-local" : "picker-item-badge";
+    b.textContent = badge;
+    btn.appendChild(b);
+  }
+
+  btn.addEventListener("click", onClick);
+  return btn;
+}
+
+function criarGrupoSeletor(tituloGrupo, elementos) {
+  const sec = document.createElement("section");
+  sec.className = "picker-group";
+  const h = document.createElement("h3");
+  h.className = "picker-group-title";
+  h.textContent = tituloGrupo;
+  sec.appendChild(h);
+
+  const list = document.createElement("div");
+  list.className = "picker-list";
+  for (const el of elementos) {
+    list.appendChild(el);
+  }
+  sec.appendChild(list);
+  return sec;
+}
+
+function ordenarCatalogoLocalPrimeiro() {
+  return [...state.catalogo].sort((a, b) => {
+    const la = a.origem === "local" ? 0 : 1;
+    const lb = b.origem === "local" ? 0 : 1;
+    if (la !== lb) return la - lb;
+    return String(a.titulo || "").localeCompare(String(b.titulo || ""), "pt-BR");
+  });
+}
+
+function atualizarBotoesModoSeletor() {
+  for (const btn of dom.pickerStudyModeButtons) {
+    btn.setAttribute("aria-pressed", String(btn.getAttribute("data-picker-study-mode") === pickerStudyMode));
+  }
+}
+
+function fecharSeletorConteudo() {
+  if (dom.modalEscolherConteudo.hidden) return;
+  dom.modalEscolherConteudo.hidden = true;
+  if (pickerLastOpener && typeof pickerLastOpener.focus === "function" && document.body.contains(pickerLastOpener)) {
+    pickerLastOpener.focus();
+  }
+  pickerLastOpener = null;
+}
+
+function abrirSeletorConteudo(modulo, openerEl) {
+  pickerLastOpener = openerEl || document.activeElement || null;
+  dom.seletorConteudoCorpo.replaceChildren();
+  dom.seletorConteudoRodape.replaceChildren();
+  dom.seletorConteudoModoBaralho.hidden = modulo !== "baralho";
+
+  const btnAgoraNao = document.createElement("button");
+  btnAgoraNao.type = "button";
+  btnAgoraNao.className = "btn btn-ghost btn-sm";
+  btnAgoraNao.textContent = "Agora não";
+  btnAgoraNao.addEventListener("click", fecharSeletorConteudo);
+
+  if (modulo === "baralho") {
+    dom.seletorConteudoEyebrow.textContent = "Estante · Quiz & Flashcards";
+    dom.seletorConteudoTitulo.textContent = "Qual baralho você quer estudar?";
+    dom.seletorConteudoDesc.textContent = "Selecione o modo de estudo e clique no conteúdo desejado. Baralhos importados por você aparecem primeiro.";
+    atualizarBotoesModoSeletor();
+
+    const ordenados = ordenarCatalogoLocalPrimeiro();
+    const locais = ordenados.filter((i) => i.origem === "local");
+    const integrados = ordenados.filter((i) => i.origem !== "local");
+
+    const montarBotaoDeck = (item) =>
+      criarBotaoOpcaoSeletor({
+        titulo: item.titulo,
+        meta: `${item.disciplina} · ${item.totalCartas || 0} cartas`,
+        badge: item.origem === "local" ? "Importado" : "Integrado",
+        local: item.origem === "local",
+        onClick: () => {
+          fecharSeletorConteudo();
+          const modoReal = pickerStudyMode === "flashcard" ? "flashcard" : "quiz";
+          const soRev = pickerStudyMode === "revisao";
+          abrirBaralho(item, modoReal, soRev);
+        }
+      });
+
+    if (locais.length > 0) {
+      dom.seletorConteudoCorpo.appendChild(
+        criarGrupoSeletor("Meus baralhos importados (.json)", locais.map(montarBotaoDeck))
+      );
+    }
+    if (integrados.length > 0) {
+      dom.seletorConteudoCorpo.appendChild(
+        criarGrupoSeletor("Baralhos integrados no Caderno", integrados.map(montarBotaoDeck))
+      );
+    }
+
+    const btnImp = document.createElement("button");
+    btnImp.type = "button";
+    btnImp.className = "btn btn-graphite-gold btn-sm";
+    btnImp.textContent = "Importar novo .json";
+    btnImp.addEventListener("click", () => {
+      fecharSeletorConteudo();
+      dom.inputImportarJson.click();
+    });
+    dom.seletorConteudoRodape.append(btnImp, btnAgoraNao);
+  } else if (modulo === "lacunas") {
+    dom.seletorConteudoEyebrow.textContent = "Complete as Lacunas (Cloze)";
+    dom.seletorConteudoTitulo.textContent = "Qual texto você quer usar nas Lacunas?";
+    dom.seletorConteudoDesc.textContent = "Escolha um texto salvo, um exemplo integrado ou crie/traga um novo texto agora.";
+
+    const todos = cloze.listarConteudos();
+    const meus = todos.filter((t) => t.origem === "local");
+    const exemplos = todos.filter((t) => t.origem !== "local");
+
+    const montarBotaoTexto = (item) =>
+      criarBotaoOpcaoSeletor({
+        titulo: item.titulo,
+        meta: item.disciplina,
+        badge: item.origem === "local" ? "Meu texto" : "Integrado",
+        local: item.origem === "local",
+        onClick: () => {
+          cloze.selecionarPorId(item.id);
+          fecharSeletorConteudo();
+        }
+      });
+
+    if (meus.length > 0) {
+      dom.seletorConteudoCorpo.appendChild(
+        criarGrupoSeletor("Meus textos salvos", meus.map(montarBotaoTexto))
+      );
+    }
+    if (exemplos.length > 0) {
+      dom.seletorConteudoCorpo.appendChild(
+        criarGrupoSeletor("Textos prontos integrados", exemplos.map(montarBotaoTexto))
+      );
+    }
+
+    const btnNovo = document.createElement("button");
+    btnNovo.type = "button";
+    btnNovo.className = "btn btn-primary btn-sm";
+    btnNovo.textContent = "+ Colar / Criar novo texto";
+    btnNovo.addEventListener("click", () => {
+      fecharSeletorConteudo();
+      cloze.abrirCriadorNovo();
+    });
+
+    const btnPdf = document.createElement("button");
+    btnPdf.type = "button";
+    btnPdf.className = "btn btn-secondary btn-sm";
+    btnPdf.textContent = "Trazer de um PDF";
+    btnPdf.addEventListener("click", () => {
+      fecharSeletorConteudo();
+      selecionarAba("pdf");
+    });
+
+    dom.seletorConteudoRodape.append(btnNovo, btnPdf, btnAgoraNao);
+  } else if (modulo === "cruzadas") {
+    dom.seletorConteudoEyebrow.textContent = "Palavras Cruzadas Acadêmicas";
+    dom.seletorConteudoTitulo.textContent = "Qual conteúdo você quer nas Cruzadas?";
+    dom.seletorConteudoDesc.textContent = "Gere uma grade automática a partir de qualquer baralho da Estante ou escolha uma cruzada temática pronta.";
+
+    const baralhos = ordenarCatalogoLocalPrimeiro();
+    if (baralhos.length > 0) {
+      dom.seletorConteudoCorpo.appendChild(
+        criarGrupoSeletor(
+          "Gerar automaticamente de um baralho",
+          baralhos.map((item) =>
+            criarBotaoOpcaoSeletor({
+              titulo: item.titulo,
+              meta: `${item.disciplina} · ${item.totalCartas || 0} cartas`,
+              badge: item.origem === "local" ? "Importado" : "Baralho",
+              local: item.origem === "local",
+              onClick: async () => {
+                fecharSeletorConteudo();
+                await crossword.gerarDeBaralhoPorId(item.id);
+              }
+            })
+          )
+        )
+      );
+    }
+
+    const curadas = crossword.listarCuradas();
+    if (curadas.length > 0) {
+      dom.seletorConteudoCorpo.appendChild(
+        criarGrupoSeletor(
+          "Cruzadas temáticas prontas",
+          curadas.map((p) =>
+            criarBotaoOpcaoSeletor({
+              titulo: p.titulo,
+              meta: `${p.disciplina}${p.totalPalavras ? ` · ${p.totalPalavras} termos` : ""}`,
+              badge: "Pronta",
+              onClick: () => {
+                crossword.selecionarCuradaPorId(p.id);
+                fecharSeletorConteudo();
+              }
+            })
+          )
+        )
+      );
+    }
+
+    dom.seletorConteudoRodape.append(btnAgoraNao);
+  } else if (modulo === "simulado") {
+    dom.seletorConteudoEyebrow.textContent = "Simulado (Prova Real)";
+    dom.seletorConteudoTitulo.textContent = "Quais conteúdos entram neste Simulado?";
+    dom.seletorConteudoDesc.textContent = "Marque um ou mais baralhos abaixo para montar sua prova cronometrada.";
+
+    const baralhos = ordenarCatalogoLocalPrimeiro();
+    const checkboxes = [];
+
+    const quickBar = document.createElement("div");
+    quickBar.className = "picker-quick-bar";
+
+    const hasLocal = baralhos.some((b) => b.origem === "local");
+    if (hasLocal) {
+      const btnSoLocais = document.createElement("button");
+      btnSoLocais.type = "button";
+      btnSoLocais.className = "btn btn-secondary btn-sm";
+      btnSoLocais.textContent = "Só meus importados";
+      btnSoLocais.addEventListener("click", () => {
+        for (const item of checkboxes) item.chk.checked = item.local;
+      });
+      quickBar.appendChild(btnSoLocais);
+    }
+
+    const btnTodos = document.createElement("button");
+    btnTodos.type = "button";
+    btnTodos.className = "btn btn-ghost btn-sm";
+    btnTodos.textContent = "Marcar todos";
+    btnTodos.addEventListener("click", () => {
+      for (const item of checkboxes) item.chk.checked = true;
+    });
+
+    const btnLimpar = document.createElement("button");
+    btnLimpar.type = "button";
+    btnLimpar.className = "btn btn-ghost btn-sm";
+    btnLimpar.textContent = "Limpar";
+    btnLimpar.addEventListener("click", () => {
+      for (const item of checkboxes) item.chk.checked = false;
+    });
+
+    quickBar.append(btnTodos, btnLimpar);
+    dom.seletorConteudoCorpo.appendChild(quickBar);
+
+    const listWrap = document.createElement("div");
+    listWrap.className = "picker-list";
+
+    baralhos.forEach((b, idx) => {
+      const row = document.createElement("label");
+      row.className = "picker-check-row";
+      const chk = document.createElement("input");
+      chk.type = "checkbox";
+      chk.value = b.id;
+      chk.checked = hasLocal ? b.origem === "local" : idx === 0;
+      checkboxes.push({ chk, local: b.origem === "local" });
+
+      const copy = document.createElement("span");
+      copy.className = "picker-item-copy";
+      const t = document.createElement("span");
+      t.className = "picker-item-title";
+      t.textContent = b.titulo;
+      const m = document.createElement("span");
+      m.className = "picker-item-meta";
+      m.textContent = `${b.disciplina} · ${b.totalCartas || 0} cartas · ${b.origem === "local" ? "Importado" : "Integrado"}`;
+      copy.append(t, m);
+
+      row.append(chk, copy);
+      listWrap.appendChild(row);
+    });
+    dom.seletorConteudoCorpo.appendChild(listWrap);
+
+    const btnAplicar = document.createElement("button");
+    btnAplicar.type = "button";
+    btnAplicar.className = "btn btn-primary btn-sm";
+    btnAplicar.textContent = "Aplicar no Simulado";
+    btnAplicar.addEventListener("click", () => {
+      const selecionados = checkboxes.filter((x) => x.chk.checked).map((x) => x.chk.value);
+      if (selecionados.length === 0) {
+        mostrarToast("Marque pelo menos um baralho para montar o Simulado.");
+        return;
+      }
+      exam.selecionarBaralhos(selecionados);
+      fecharSeletorConteudo();
+      mostrarToast(`${selecionados.length} baralho(s) selecionado(s) para o Simulado.`);
+    });
+
+    dom.seletorConteudoRodape.append(btnAplicar, btnAgoraNao);
+  }
+
+  dom.modalEscolherConteudo.hidden = false;
+  dom.btnFecharSeletorConteudo.focus();
+}
+
+/* --- NOTA TÉCNICA SOBRE O IDEALIZADOR --- */
+function abrirModalAutor(openerEl) {
+  fecharMenuHamburguer();
+  autorLastOpener = openerEl || document.activeElement || null;
+
+  dom.autorModalEyebrow.textContent = AUTOR_CONFIG.titulo || "Nota Técnica sobre o Idealizador";
+  dom.autorModalTitulo.textContent = AUTOR_CONFIG.nome || "Emerson Balbueno Teles";
+  dom.autorModalSubtitulo.textContent = AUTOR_CONFIG.formacao || "Graduando em Biblioteconomia";
+  dom.autorModalNota.textContent = AUTOR_CONFIG.notaTecnica || "";
+
+  dom.autorModalPrincipios.replaceChildren();
+  const principios = Array.isArray(AUTOR_CONFIG.principios) ? AUTOR_CONFIG.principios : [];
+  dom.autorModalPrincipiosWrap.hidden = principios.length === 0;
+  for (const item of principios) {
+    const li = document.createElement("li");
+    li.textContent = item;
+    dom.autorModalPrincipios.appendChild(li);
+  }
+
+  dom.autorModalProjetos.replaceChildren();
+  const projetos = Array.isArray(AUTOR_CONFIG.projetosRelacionados) ? AUTOR_CONFIG.projetosRelacionados : [];
+  dom.autorModalProjetosWrap.hidden = projetos.length === 0;
+  for (const proj of projetos) {
+    const li = document.createElement("li");
+    if (proj.url && /^https?:\/\//i.test(proj.url)) {
+      const a = document.createElement("a");
+      a.href = proj.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = proj.nome || proj.url;
+      li.appendChild(a);
+      if (proj.descricao) {
+        li.appendChild(document.createTextNode(` — ${proj.descricao}`));
+      }
+    } else {
+      li.textContent = proj.descricao ? `${proj.nome} — ${proj.descricao}` : String(proj.nome || "");
+    }
+    dom.autorModalProjetos.appendChild(li);
+  }
+
+  dom.modalAutor.hidden = false;
+  dom.btnFecharAutor.focus();
+}
+
+function fecharModalAutor() {
+  if (dom.modalAutor.hidden) return;
+  dom.modalAutor.hidden = true;
+  if (autorLastOpener && typeof autorLastOpener.focus === "function" && document.body.contains(autorLastOpener)) {
+    autorLastOpener.focus();
+  }
+  autorLastOpener = null;
+}
+
 /* --- APOIO VOLUNTÁRIO (PIX SOLIDÁRIO) --- */
 function abrirModalPix() {
   fecharMenuHamburguer();
@@ -609,7 +1015,7 @@ async function acionarInstalacaoPwa() {
   dom.modalInstalarPwa.hidden = false;
 }
 
-function selecionarAba(nomeAba) {
+function selecionarAba(nomeAba, { pularSeletor = false } = {}) {
   if (state.baralhoAtivo) {
     limparSessaoAtiva();
     engine.destruir();
@@ -638,10 +1044,14 @@ function selecionarAba(nomeAba) {
 
   if (nomeAba === "estante") {
     renderBiblioteca();
+  } else if (nomeAba === "lacunas") {
+    if (!pularSeletor) abrirSeletorConteudo("lacunas");
   } else if (nomeAba === "cruzadas") {
     crossword.atualizarListaBaralhos();
+    if (!pularSeletor) abrirSeletorConteudo("cruzadas");
   } else if (nomeAba === "simulado") {
     exam.atualizarListaBaralhos();
+    if (!pularSeletor) abrirSeletorConteudo("simulado");
   } else if (nomeAba === "agenda") {
     workspace.renderCalendario();
     workspace.renderAgenda();
@@ -2065,6 +2475,31 @@ function inicializarEventosGlobais() {
     mostrarToast("Preferências de acessibilidade restauradas ao padrão.");
   });
 
+  dom.btnEscolherBaralho.addEventListener("click", () => abrirSeletorConteudo("baralho", dom.btnEscolherBaralho));
+  dom.btnEstudoTrocarConteudo.addEventListener("click", () => abrirSeletorConteudo("baralho", dom.btnEstudoTrocarConteudo));
+  dom.btnLacunasTrocarConteudo.addEventListener("click", () => abrirSeletorConteudo("lacunas", dom.btnLacunasTrocarConteudo));
+  dom.btnCruzadasTrocarConteudo.addEventListener("click", () => abrirSeletorConteudo("cruzadas", dom.btnCruzadasTrocarConteudo));
+  dom.btnSimuladoTrocarConteudo.addEventListener("click", () => abrirSeletorConteudo("simulado", dom.btnSimuladoTrocarConteudo));
+  dom.btnFecharSeletorConteudo.addEventListener("click", fecharSeletorConteudo);
+  dom.modalEscolherConteudo.addEventListener("click", (e) => {
+    if (e.target === dom.modalEscolherConteudo) fecharSeletorConteudo();
+  });
+  for (const btn of dom.pickerStudyModeButtons) {
+    btn.addEventListener("click", () => {
+      pickerStudyMode = btn.getAttribute("data-picker-study-mode") || "quiz";
+      atualizarBotoesModoSeletor();
+    });
+  }
+
+  dom.btnAutorDrawer.addEventListener("click", () => abrirModalAutor(dom.btnAbrirMenu));
+  dom.btnAutorFooter.addEventListener("click", () => abrirModalAutor(dom.btnAutorFooter));
+  dom.btnGuiaAbrirAutor.addEventListener("click", () => abrirModalAutor(dom.btnGuiaAbrirAutor));
+  dom.btnFecharAutor.addEventListener("click", fecharModalAutor);
+  dom.btnAutorConcluir.addEventListener("click", fecharModalAutor);
+  dom.modalAutor.addEventListener("click", (e) => {
+    if (e.target === dom.modalAutor) fecharModalAutor();
+  });
+
   dom.btnPixDrawer.addEventListener("click", abrirModalPix);
   dom.btnPixTopo.addEventListener("click", abrirModalPix);
   dom.btnCopiarPix.addEventListener("click", copiarChavePix);
@@ -2102,6 +2537,8 @@ function inicializarEventosGlobais() {
       if (!dom.modalInstalarPwa.hidden) dom.modalInstalarPwa.hidden = true;
       if (!dom.modalPix.hidden) dom.modalPix.hidden = true;
       if (!dom.modalA11y.hidden) fecharPainelA11y();
+      if (!dom.modalEscolherConteudo.hidden) fecharSeletorConteudo();
+      if (!dom.modalAutor.hidden) fecharModalAutor();
     } else if (e.altKey && e.key.toLowerCase() === "m") {
       e.preventDefault();
       if (dom.drawerMenu.hidden) abrirMenuHamburguer();

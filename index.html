@@ -43,16 +43,20 @@
   <!-- SPRITE VETORIAL METÁLICO EM OURO PURO -->
   <svg class="svg-defs-hidden" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="gold-icon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#FFF2B8"/>
-        <stop offset="48%" stop-color="#E4AC34"/>
-        <stop offset="100%" stop-color="#A67112"/>
+      <linearGradient id="gold-icon-grad" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0%" stop-color="#FFF7CE"/>
+        <stop offset="50%" stop-color="#F2BE42"/>
+        <stop offset="100%" stop-color="#D99F26"/>
       </linearGradient>
     </defs>
-    <symbol id="ic-menu" viewBox="0 0 24 24" fill="none" stroke="url(#gold-icon-grad)" stroke-width="2.2" stroke-linecap="round">
-      <path d="M4 6.5h16"/>
-      <path d="M4 12h16"/>
-      <path d="M4 17.5h16"/>
+    <symbol id="ic-menu" viewBox="0 0 24 24" fill="none" stroke="url(#gold-icon-grad)" stroke-width="2.5" stroke-linecap="round">
+      <path d="M3.5 6.5h17"/>
+      <path d="M3.5 12h17"/>
+      <path d="M3.5 17.5h17"/>
+    </symbol>
+    <symbol id="ic-user" viewBox="0 0 24 24" fill="none" stroke="url(#gold-icon-grad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="4"/>
+      <path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
     </symbol>
     <symbol id="ic-install" viewBox="0 0 24 24" fill="none" stroke="url(#gold-icon-grad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
       <rect x="4" y="3" width="16" height="12" rx="2"/>
@@ -267,7 +271,7 @@
         <img class="brand-logo-slim" src="./assets/icons/icon.svg" alt="" width="34" height="34">
         <div>
           <h2 id="drawer-titulo" class="drawer-title">Menu do Caderno</h2>
-          <p class="drawer-subtitle">Emerson Balbueno Teles · v4.7.0</p>
+          <p class="drawer-subtitle">Emerson Balbueno Teles · v4.8.0</p>
         </div>
       </div>
       <button id="btn-fechar-menu" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar menu">✕</button>
@@ -365,6 +369,9 @@
           <button id="btn-instalar-drawer" class="btn btn-graphite-gold btn-sm drawer-tool-btn" type="button">
             <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-install"></use></svg> Instalar no PC ou Celular
           </button>
+          <button id="btn-autor-drawer" class="btn btn-secondary btn-sm drawer-tool-btn" type="button" aria-haspopup="dialog" aria-controls="modal-autor">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-user"></use></svg> Sobre o Idealizador
+          </button>
           <button id="btn-pix-drawer" class="btn btn-sm drawer-tool-btn btn-pix-accent" type="button">
             <span class="gold-ic-chip gold-ic-chip-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-heart"></use></svg></span>
             <span>Apoiar o projeto (Pix)</span>
@@ -445,6 +452,9 @@
             </span>
           </div>
           <div class="actions-bar hero-actions-row">
+            <button id="btn-escolher-baralho" class="btn btn-primary" type="button" aria-haspopup="dialog" aria-controls="modal-escolher-conteudo">
+              <svg class="ic" aria-hidden="true"><use href="#ic-shelf"></use></svg> Escolher conteúdo (Quiz/Flashcards)
+            </button>
             <label class="btn btn-graphite-gold file-trigger" for="input-importar-json">
               <svg class="ic" aria-hidden="true"><use href="#ic-upload"></use></svg> Importar .json
             </label>
@@ -542,9 +552,12 @@
           <h2 id="titulo-lacunas" class="section-title">Complete as Lacunas</h2>
           <p class="section-subtitle">Cole o artigo ou trecho que acabou de ler, crie lacunas automaticamente ou clicando nas palavras-chave e releia completando de memória com pistas progressivas.</p>
         </div>
-        <div class="segmented-control" role="group" aria-label="Alternar entre estudar e criar texto com lacunas">
+        <div class="banner-right-actions">
+          <button id="btn-lacunas-trocar-conteudo" class="btn btn-secondary btn-sm" type="button" aria-haspopup="dialog" aria-controls="modal-escolher-conteudo">Trocar conteúdo</button>
+          <div class="segmented-control" role="group" aria-label="Alternar entre estudar e criar texto com lacunas">
           <button id="btn-cloze-modo-estudar" class="seg-btn" type="button" aria-pressed="true">Estudar texto</button>
           <button id="btn-cloze-modo-criar" class="seg-btn" type="button" aria-pressed="false">+ Novo texto / Artigo</button>
+          </div>
         </div>
       </div>
 
@@ -730,6 +743,9 @@
           <h2 id="titulo-cruzadas" class="section-title">Palavras Cruzadas Acadêmicas</h2>
           <p class="section-subtitle">Consolide vocabulário técnico e conceitos de prova cruzando termos reais dos artigos — ou gere uma grade automática a partir de qualquer baralho da sua Estante.</p>
         </div>
+        <div class="banner-right-actions">
+          <button id="btn-cruzadas-trocar-conteudo" class="btn btn-secondary btn-sm" type="button" aria-haspopup="dialog" aria-controls="modal-escolher-conteudo">Escolher conteúdo</button>
+        </div>
       </div>
 
       <section class="filters-panel hud-panel cw-selector-bar" aria-label="Selecionar ou gerar palavras cruzadas">
@@ -833,6 +849,9 @@
           <p class="eyebrow">Modo Prova Real · Sem Gabarito até a Entrega</p>
           <h2 id="titulo-simulado" class="section-title">Simulado Cronometrado</h2>
           <p class="section-subtitle">Combine um ou mais baralhos da Estante, defina o número de questões e o tempo de prova, e receba um boletim completo por disciplina com revisão comentada.</p>
+        </div>
+        <div class="banner-right-actions">
+          <button id="btn-simulado-trocar-conteudo" class="btn btn-secondary btn-sm" type="button" aria-haspopup="dialog" aria-controls="modal-escolher-conteudo">Escolher conteúdo</button>
         </div>
       </div>
 
@@ -1533,6 +1552,7 @@
             <div class="guia-mod-actions">
               <button id="btn-guia-abrir-a11y" class="btn btn-secondary btn-sm" type="button">Abrir Acessibilidade →</button>
               <button id="btn-guia-abrir-backup" class="btn btn-ghost btn-sm" type="button">Abrir Backup Portátil →</button>
+              <button id="btn-guia-abrir-autor" class="btn btn-ghost btn-sm" type="button">Sobre o Idealizador →</button>
             </div>
           </article>
         </div>
@@ -1692,6 +1712,7 @@
         </div>
 
         <div class="study-options" role="group" aria-label="Configurações da sessão">
+          <button id="btn-estudo-trocar-conteudo" class="btn btn-secondary btn-sm" type="button" aria-haspopup="dialog" aria-controls="modal-escolher-conteudo">Trocar conteúdo</button>
           <div class="segmented-control" role="group" aria-label="Modo de estudo">
             <button id="btn-modo-quiz" class="seg-btn" type="button" aria-pressed="true">Modo Quiz</button>
             <button id="btn-modo-flashcard" class="seg-btn" type="button" aria-pressed="false">Modo Flashcard</button>
@@ -2021,7 +2042,67 @@
     </div>
   </div>
 
-  <!-- PAINEL DE ACESSIBILIDADE WCAG 2.1 AA/AAA -->
+  <!-- MODAL: ESCOLHER CONTEÚDO PARA ESTUDAR -->
+  <div id="modal-escolher-conteudo" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="seletor-conteudo-titulo">
+    <div class="modal-card hud-frame picker-modal-card">
+      <div class="cb-top-row">
+        <div>
+          <p id="seletor-conteudo-eyebrow" class="eyebrow">Seleção de Conteúdo</p>
+          <h2 id="seletor-conteudo-titulo" class="section-title">Qual conteúdo você quer utilizar?</h2>
+        </div>
+        <button id="btn-fechar-seletor-conteudo" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar seleção de conteúdo">✕</button>
+      </div>
+      <p id="seletor-conteudo-desc" class="drawer-desc">Escolha abaixo o material que deseja abrir agora ou importe/crie um novo conteúdo.</p>
+
+      <div id="seletor-conteudo-modo-baralho" class="picker-mode-bar" hidden>
+        <span class="picker-mode-label">Modo de estudo:</span>
+        <div class="segmented-control" role="group" aria-label="Escolher modo de estudo do baralho">
+          <button class="seg-btn" type="button" data-picker-study-mode="quiz" aria-pressed="true">Quiz (A–D)</button>
+          <button class="seg-btn" type="button" data-picker-study-mode="flashcard" aria-pressed="false">Flashcards</button>
+          <button class="seg-btn" type="button" data-picker-study-mode="revisao" aria-pressed="false">Só Revisão</button>
+        </div>
+      </div>
+
+      <div id="seletor-conteudo-corpo" class="picker-body"></div>
+
+      <div id="seletor-conteudo-rodape" class="picker-footer"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: NOTA TÉCNICA SOBRE O IDEALIZADOR -->
+  <div id="modal-autor" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="autor-modal-titulo">
+    <div class="modal-card hud-frame autor-modal-card">
+      <div class="cb-top-row">
+        <div class="autor-head-brand">
+          <span class="gold-ic-chip"><svg class="ic" aria-hidden="true"><use href="#ic-user"></use></svg></span>
+          <div>
+            <p id="autor-modal-eyebrow" class="eyebrow">Nota Técnica sobre o Idealizador</p>
+            <h2 id="autor-modal-titulo" class="section-title">Emerson Balbueno Teles</h2>
+          </div>
+        </div>
+        <button id="btn-fechar-autor" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar nota sobre o idealizador">✕</button>
+      </div>
+
+      <p id="autor-modal-subtitulo" class="autor-subtitle"></p>
+      <p id="autor-modal-nota" class="autor-bio-text"></p>
+
+      <div id="autor-modal-principios-wrap" class="autor-box">
+        <h3 class="autor-box-title">Diretrizes técnicas do projeto</h3>
+        <ul id="autor-modal-principios" class="autor-list"></ul>
+      </div>
+
+      <div id="autor-modal-projetos-wrap" class="autor-box" hidden>
+        <h3 class="autor-box-title">Iniciativas educacionais relacionadas</h3>
+        <ul id="autor-modal-projetos" class="autor-list"></ul>
+      </div>
+
+      <div class="picker-footer">
+        <button id="btn-autor-concluir" class="btn btn-primary btn-sm" type="button">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- PAINEL DE ACESSIBILIDADE WCAG 2.1 AA/AAA -->
   <div id="modal-a11y" class="a11y-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="a11y-dialog-title">
     <div class="a11y-panel" tabindex="-1">
       <div class="a11y-head">
@@ -2181,7 +2262,7 @@
 
   <footer class="app-footer">
     <p>
-      <strong>Caderno de Estudo</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.7.0 · WCAG · Offline.
+      <strong>Caderno de Estudo</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.8.0 · WCAG · Offline. <button id="btn-autor-footer" class="footer-autor-btn" type="button">Sobre o idealizador</button>
     </p>
   </footer>
 

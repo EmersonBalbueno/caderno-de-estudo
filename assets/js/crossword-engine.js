@@ -412,30 +412,7 @@ export class CrosswordModule {
     });
 
     d.btnGerarDeck.addEventListener("click", async () => {
-      const deckId = d.selectDeckGen.value;
-      if (!deckId) {
-        this._toast("Selecione um baralho da Estante para gerar a cruzada.");
-        return;
-      }
-      const deckData = await this._carregarBaralhoCompleto(deckId);
-      if (!deckData) {
-        this._toast("Não foi possível carregar este baralho.");
-        return;
-      }
-      const termos = extrairTermosDeBaralho(deckData);
-      if (termos.length < 3) {
-        this._toast("Este baralho tem poucas cartas para gerar uma grade de cruzadas (mínimo 3).");
-        return;
-      }
-      const puzzleDinamico = {
-        id: `cw-deck-${deckData.baralho.id}`,
-        titulo: `Cruzada Automática · ${deckData.baralho.titulo}`,
-        disciplina: deckData.baralho.disciplina,
-        nivel: `Gerada do baralho · ${termos.length} termos`,
-        termos
-      };
-      this.carregarPuzzle(puzzleDinamico);
-      this._toast("Palavras cruzadas geradas a partir do baralho!");
+      await this.gerarDeBaralhoPorId(d.selectDeckGen.value);
     });
 
     d.btnTrocarDir.addEventListener("click", () => this._alternarDirecao());
@@ -460,6 +437,52 @@ export class CrosswordModule {
         this._toast(`Termo "${p.exibicao}" salvo na aba Apontamentos!`);
       }
     });
+  }
+
+  listarCuradas() {
+    return this._curadas.map((p) => ({
+      id: p.id,
+      titulo: p.titulo || "Cruzada",
+      disciplina: p.disciplina || "Geral",
+      nivel: p.nivel || "",
+      totalPalavras: Array.isArray(p.termos) ? p.termos.length : 0
+    }));
+  }
+
+  selecionarCuradaPorId(id) {
+    const alvo = this._curadas.find((p) => p.id === id);
+    if (!alvo) return false;
+    this._dom.selectPuzzle.value = alvo.id;
+    this.carregarPuzzle(alvo);
+    return true;
+  }
+
+  async gerarDeBaralhoPorId(deckId) {
+    if (!deckId) {
+      this._toast("Selecione um baralho da Estante para gerar a cruzada.");
+      return false;
+    }
+    this._dom.selectDeckGen.value = deckId;
+    const deckData = await this._carregarBaralhoCompleto(deckId);
+    if (!deckData) {
+      this._toast("Não foi possível carregar este baralho.");
+      return false;
+    }
+    const termos = extrairTermosDeBaralho(deckData);
+    if (termos.length < 3) {
+      this._toast("Este baralho tem poucas cartas para gerar uma grade de cruzadas (mínimo 3).");
+      return false;
+    }
+    const puzzleDinamico = {
+      id: `cw-deck-${deckData.baralho.id}`,
+      titulo: `Cruzada Automática · ${deckData.baralho.titulo}`,
+      disciplina: deckData.baralho.disciplina,
+      nivel: `Gerada do baralho · ${termos.length} termos`,
+      termos
+    };
+    this.carregarPuzzle(puzzleDinamico);
+    this._toast("Palavras cruzadas geradas a partir do baralho!");
+    return true;
   }
 
   carregarPuzzle(puzzle) {

@@ -293,6 +293,29 @@ export class ClozeModule {
     d.textareaTexto.focus();
   }
 
+  listarConteudos() {
+    return this._obterTodos().map((item) => ({
+      id: item.id,
+      titulo: item.titulo || "Texto sem título",
+      disciplina: item.disciplina || "Estudo Geral",
+      origem: item.padrao ? "integrado" : "local"
+    }));
+  }
+
+  selecionarPorId(id) {
+    const alvo = this._obterTodos().find((t) => t.id === id);
+    if (!alvo) return false;
+    this._alternarSubModo("estudar");
+    this._dom.selectTexto.value = alvo.id;
+    this.abrirTexto(alvo);
+    return true;
+  }
+
+  abrirCriadorNovo() {
+    this._alternarSubModo("criar");
+    this._dom.inputTitulo?.focus();
+  }
+
   _obterTodos() {
     return [...this._salvos, ...this._exemplos];
   }

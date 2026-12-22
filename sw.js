@@ -1,5 +1,5 @@
-const CACHE_SHELL = "caderno-estudo-shell-v20";
-const CACHE_DATA = "caderno-estudo-data-v20";
+const CACHE_SHELL = "caderno-estudo-shell-v21";
+const CACHE_DATA = "caderno-estudo-data-v21";
 
 const SHELL_ASSETS = [
   "./",
@@ -15,6 +15,7 @@ const SHELL_ASSETS = [
   "./assets/js/pdf-export.js",
   "./assets/js/pdf-module.js",
   "./assets/js/pix-config.js",
+  "./assets/js/autor-config.js",
   "./assets/js/a11y-tts.js",
   "./assets/js/workspace.js",
   "./assets/js/app.js",
@@ -72,7 +73,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   // Configuração Pix: network-first com revalidação para refletir alterações sem trocar versão do cache
-  if (url.pathname.endsWith("/pix-config.js")) {
+  if (url.pathname.endsWith("/pix-config.js") || url.pathname.endsWith("/autor-config.js")) {
     event.respondWith(
       fetch(request, { cache: "no-cache" })
         .then((response) => {
