@@ -1,0 +1,1051 @@
+{
+  "schemaVersion": "1.0.0",
+  "baralho": {
+    "id": "pt-carranza-bloco1-interpretacao-v1",
+    "titulo": "Língua Portuguesa — Bloco 1: Interpretação, Funções, Tipologia & Coesão (Caps. 1–5)",
+    "disciplina": "Língua Portuguesa (Concursos)",
+    "periodo": "Carranza Cursos · Prof. Arnaldo Filho",
+    "prova": "Bloco 1 (p. 3–31)",
+    "artigoBase": {
+      "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p., Capítulos 1 a 5, p. 3–31).",
+      "observacao": "Bloco 1 de 5 da apostila completa (uso pessoal local via Importar .json no Caderno de Estudo). Cobre Leitura, Compreensão, Interpretação, Paráfrase/Perífrase/Síntese, Erros Clássicos, Funções da Linguagem, Tipologia Textual, Coesão e Linguagem Verbal/Não-Verbal."
+    },
+    "tags": [
+      "língua portuguesa",
+      "bloco 1",
+      "interpretação",
+      "funções da linguagem",
+      "tipologia textual",
+      "coesão",
+      "paráfrase"
+    ],
+    "atualizadoEm": "2026-12-21"
+  },
+  "cartas": [
+    {
+      "id": "pt-b1-001",
+      "codigo": "PT1-01",
+      "tema": "Etimologia e Conceito de Texto",
+      "dificuldade": "facil",
+      "enunciado": "De acordo com o Capítulo 1 (p. 3), qual é a origem latina da palavra 'texto' e como a apostila define esse conceito?",
+      "respostaAberta": "Vem do latim 'textus' (tecido, particípio de 'texere' — tecer, urdir, entrelaçar) e designa uma ideia ou conjunto de ideias expressas por frases, orações, períodos e parágrafos, com estilo e estrutura próprios escritos por um sujeito.",
+      "quiz": {
+        "alternativas": {
+          "A": "Vem do latim 'textus' (tecido, de 'texere', entrelaçar) e designa uma ideia ou conjunto de ideias articuladas em frases, orações, períodos e parágrafos, com estilo e estrutura próprios.",
+          "B": "Vem do grego 'tekhné' (técnica) e designa apenas livros impressos com mais de dez capítulos.",
+          "C": "Designa exclusivamente frases isoladas sem conexão entre si e sem autoria definida.",
+          "D": "Refere-se apenas a registros numéricos e gráficos, excluindo a linguagem escrita."
+        },
+        "gabarito": "A",
+        "eliminarNo5050": [
+          "B",
+          "D"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Lembre da metáfora do 'tecido' (entrelaçamento de fios/ideias).",
+        "pistaArtigo": "Cap. 1 — Ler, Interpretar e Compreender Textos, p. 3."
+      },
+      "verso": {
+        "justificativaCorreta": "Na p. 3, a apostila registra que 'texto' deriva do latim textus (tecido, de texere: tecer, urdir, entrelaçar, compor) e consiste em uma ideia ou conjunto de ideias expressas em frases, orações, períodos e parágrafos por um sujeito.",
+        "errosDasDemais": {
+          "B": "A etimologia indicada na apostila é latina (textus/texere), não grega, e não se limita a livros longos.",
+          "C": "Ao contrário, o texto pressupõe entrelaçamento de ideias com estilo e estrutura de um sujeito.",
+          "D": "O conceito engloba justamente ideias expressas por frases, orações, períodos e parágrafos."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 1, p. 3",
+          "trechoOriginal": "Texto (do latim textus, a, um, tecido, particípio passado de texere, tecer, urdir, entrelaçar, compor) é uma ideia ou um conjunto de ideias expressas através de frases, orações, períodos e parágrafos; com um estilo e estrutura próprios escritas por um sujeito.",
+          "tipoTrecho": "literal"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-002",
+      "codigo": "PT1-02",
+      "tema": "Conceito de Ler e Intermediação da Realidade",
+      "dificuldade": "facil",
+      "enunciado": "Na página 3, como a apostila define o ato de LER e qual ideia central traz a citação de Leffa (1996, p. 10)?",
+      "respostaAberta": "Ler é extrair o significado implícito e explícito do texto escrito; segundo Leffa (1996, p. 10), a leitura não ocorre por acesso direto à realidade, mas por intermediação de outros elementos da realidade.",
+      "quiz": {
+        "alternativas": {
+          "A": "Ler é apenas pronunciar letras em voz alta, sem buscar significados implícitos.",
+          "B": "Ler é extrair o significado implícito e explícito do texto escrito; para Leffa (1996), a leitura se dá por intermediação de outros elementos da realidade, não por acesso direto.",
+          "C": "Para Leffa, a leitura dispensa qualquer intermediação simbólica e dá acesso físico imediato aos objetos.",
+          "D": "Ler restringe-se a identificar informações explícitas, proibindo a percepção de sentidos implícitos."
+        },
+        "gabarito": "B",
+        "eliminarNo5050": [
+          "A",
+          "C"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Lembre dos dois planos de sentido ('explícito' e 'implícito') e da palavra-chave 'intermediação'.",
+        "pistaArtigo": "Cap. 1 — Ler, Interpretar e Compreender Textos, p. 3."
+      },
+      "verso": {
+        "justificativaCorreta": "A p. 3 define 'LER é extrair o significado, o implícito e o explícito do texto escrito' e cita Leffa (1996, p. 10): 'A leitura não se dá por acesso direto à realidade, mas por intermediação de outros elementos da realidade'.",
+        "errosDasDemais": {
+          "A": "Pronunciar letras sem extrair sentido reduz a leitura à mera decodificação mecânica.",
+          "C": "Afirma exatamente o oposto do que diz a citação de Leffa na p. 3.",
+          "D": "A definição da apostila inclui expressamente tanto o explícito quanto o implícito."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 1, p. 3",
+          "trechoOriginal": "LER é extrair o significado, o implícito e o explícito do texto escrito. “A leitura não se dá por acesso direto à realidade, mas por intermediação de outros elementos da realidade”. (Leffa.1996.p10)",
+          "tipoTrecho": "literal"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-003",
+      "codigo": "PT1-03",
+      "tema": "Texto Literário vs. Texto Não-Literário",
+      "dificuldade": "facil",
+      "enunciado": "Qual alternativa distingue corretamente as duas estruturas textuais apresentadas nas páginas 3 e 5: literária e não-literária?",
+      "respostaAberta": "A estrutura literária é plurissignificativa, conotativa, ficcional, subjetiva e marcada por figuras de linguagem; a não-literária transmite a mensagem de forma clara e objetiva, com denotação, transparência e informação.",
+      "quiz": {
+        "alternativas": {
+          "A": "O texto literário caracteriza-se por denotação e transparência; o não-literário por subjetividade e ficção.",
+          "B": "Ambos são exclusivamente denotativos, mudando apenas o tamanho dos parágrafos.",
+          "C": "O texto literário é conotativo, plurissignificativo, subjetivo e rico em figuras de linguagem; o não-literário prioriza denotação, transparência, objetividade e informação.",
+          "D": "O texto literário evita figuras de linguagem para não confundir o leitor."
+        },
+        "gabarito": "C",
+        "eliminarNo5050": [
+          "A",
+          "D"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Associe literário a conotação/plurissignificação e não-literário a denotação/objetividade.",
+        "pistaArtigo": "Cap. 1, p. 3 e p. 5."
+      },
+      "verso": {
+        "justificativaCorreta": "Na p. 3, a apostila opõe texto literário (conotação, figuras, ficção, subjetividade, pessoalidade) a não-literário (denotação, transparência, objetividade, informação), acrescentando na p. 5 que o texto literário é, por excelência, plurissignificativo.",
+        "errosDasDemais": {
+          "A": "Inverte completamente os atributos das duas estruturas.",
+          "B": "O texto literário é figurado/conotativo e plurissignificativo, não meramente denotativo.",
+          "D": "Pelo contrário, na p. 5 a apostila afirma que para entender o texto literário é preciso decodificar figuras de linguagem."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 1, p. 3 e 5",
+          "trechoOriginal": "Texto literário: conotação, figuras de linguagem, ficção, subjetividade, pessoalidade e plurissignificação. Texto não-literário: mensagem clara e objetiva — denotação, transparência, objetividade e informação.",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-004",
+      "codigo": "PT1-04",
+      "tema": "Etimologia e Significado de Compreender",
+      "dificuldade": "facil",
+      "enunciado": "Segundo a página 4, qual é a etimologia latina do termo 'COMPREENDER' e qual posição ele ocupa no processo de leitura?",
+      "respostaAberta": "Vem de 'cum' (junto) + 'prehendere' (pegar), significando 'pegar junto' (entender, alcançar com inteligência); representa a união da decodificação com a interpretação, sendo a última etapa e consequência da leitura.",
+      "quiz": {
+        "alternativas": {
+          "A": "Vem de 'interpes' e constitui a etapa anterior à decodificação das letras.",
+          "B": "Significa apenas decorar o texto palavra por palavra sem considerar a intenção do autor.",
+          "C": "Indica uma leitura superficial feita apenas pelo título, dispensando o corpo do texto.",
+          "D": "Deriva de 'cum' (junto) + 'prehendere' (pegar) e representa a união da decodificação com a interpretação, sendo a última etapa e consequência da leitura."
+        },
+        "gabarito": "D",
+        "eliminarNo5050": [
+          "A",
+          "C"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Pense no sentido literal de 'pegar junto' os vários aspectos (moral, social, econômico) ligados à intenção do autor.",
+        "pistaArtigo": "Cap. 1, p. 4."
+      },
+      "verso": {
+        "justificativaCorreta": "A p. 4 explica que compreender vem de cum (junto) + prehendere (pegar), equivale a entender/alcançar com inteligência e resulta da união entre decodificação e interpretação como última etapa do processo de leitura.",
+        "errosDasDemais": {
+          "A": "'Interpes' é a etimologia atribuída na apostila ao termo 'interpretar', não a 'compreender'.",
+          "B": "A apostila destaca que compreender envolve perceber os aspectos morais, sociais e econômicos ligados à intenção do autor.",
+          "C": "A compreensão exige apreender o texto integralmente e sua estrutura interna."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 1, p. 4",
+          "trechoOriginal": "COMPREENDER vem do latim 'cum' (junto) e 'prehendere' (pegar) — é obter resultado da união da decodificação com a interpretação, sendo a última etapa e consequência da leitura.",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-005",
+      "codigo": "PT1-05",
+      "tema": "Denotação vs. Conotação no Contexto",
+      "dificuldade": "facil",
+      "enunciado": "Como a apostila diferencia sentido denotativo e sentido conotativo ao orientar a leitura de um vocábulo na página 6?",
+      "respostaAberta": "Sentido denotativo é o sentido real, literal da palavra; sentido conotativo é o sentido figurado ou literário assumido pelo vocábulo naquele contexto específico.",
+      "quiz": {
+        "alternativas": {
+          "A": "Denotativo é o sentido real/literal do vocábulo; conotativo é o sentido figurado ou literário que ele assume no contexto.",
+          "B": "Denotativo é o sentido figurado usado em poemas; conotativo é o sentido literal de dicionário.",
+          "C": "Denotativo aplica-se apenas a verbos e conotativo apenas a substantivos próprios.",
+          "D": "Um vocábulo nunca muda do sentido denotativo para o conotativo dentro de uma frase."
+        },
+        "gabarito": "A",
+        "eliminarNo5050": [
+          "B",
+          "C"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Dica mnemônica clássica: Denotação começa com D de Dicionário (literal).",
+        "pistaArtigo": "Cap. 1 — Como fazer isso?, p. 6."
+      },
+      "verso": {
+        "justificativaCorreta": "Na p. 6, a apostila orienta verificar primeiro se o vocábulo foi empregado em sentido denotativo (real, literal) ou se assumiu no contexto sentido conotativo (figurado ou literário), relacionando-o às palavras vizinhas como um quebra-cabeça.",
+        "errosDasDemais": {
+          "B": "Inverte exatamente as duas definições.",
+          "C": "Tanto denotação quanto conotação podem ocorrer com diversas classes gramaticais.",
+          "D": "O contexto da frase é justamente o que permite a um vocábulo assumir valor conotativo."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 1, p. 6",
+          "trechoOriginal": "Sentido denotativo: real, literal. Sentido conotativo: figurado ou literário assumido naquele contexto, relacionado aos demais vocábulos da frase como na montagem de um quebra-cabeça.",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-006",
+      "codigo": "PT1-06",
+      "tema": "Perífrase (Circunlóquio)",
+      "dificuldade": "facil",
+      "enunciado": "No exemplo da página 6 — 'O povo lusitano foi bastante satirizado por Gil Vicente' —, por que a expressão 'povo lusitano' (no lugar de 'os portugueses') é classificada como perífrase?",
+      "respostaAberta": "Porque perífrase é a substituição de um nome comum ou próprio por uma expressão que o caracteriza, funcionando como um circunlóquio (rodeio de palavras).",
+      "quiz": {
+        "alternativas": {
+          "A": "Porque resume todo um livro em uma única frase curta.",
+          "B": "Porque substitui um nome comum ou próprio por uma expressão caracterizadora (circunlóquio ou rodeio de palavras).",
+          "C": "Porque contradiz diretamente o sentido histórico da frase original.",
+          "D": "Porque traduz uma palavra do português para outra língua estrangeira."
+        },
+        "gabarito": "B",
+        "eliminarNo5050": [
+          "A",
+          "D"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "A apostila usa como sinônimo direto de perífrase o termo 'circunlóquio' (rodeio de palavras).",
+        "pistaArtigo": "Cap. 2 — Perífrase, p. 6."
+      },
+      "verso": {
+        "justificativaCorreta": "Na p. 6, a perífrase é definida como 'a substituição de um nome comum ou próprio por uma expressão que a caracterize. Nada mais é do que um circunlóquio, isto é, um rodeio de palavras'.",
+        "errosDasDemais": {
+          "A": "Reproduzir em poucas palavras apenas o essencial é definição de síntese, não de perífrase.",
+          "C": "Inverter o sentido caracteriza o erro de contradição (p. 7).",
+          "D": "Não se trata de tradução entre idiomas, mas de substituição caracterizadora dentro do idioma."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 2, p. 6",
+          "trechoOriginal": "Perífrase é a substituição de um nome comum ou próprio por uma expressão que a caracterize. Nada mais é do que um circunlóquio, isto é, um rodeio de palavras. (Ex.: 'povo lusitano' por 'os portugueses'.)",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-007",
+      "codigo": "PT1-07",
+      "tema": "Os Três Erros Clássicos de Compreensão",
+      "dificuldade": "facil",
+      "enunciado": "No Capítulo 3 (p. 7), quais são os três erros clássicos de compreensão textual e como cada um se caracteriza?",
+      "respostaAberta": "Extrapolação (ir além dos limites do texto), Redução (ater-se apenas a uma parte, isolando-a do contexto) e Contradição (chegar a uma conclusão contrária à do texto, invertendo seu sentido).",
+      "quiz": {
+        "alternativas": {
+          "A": "Paráfrase, perífrase e síntese.",
+          "B": "Denotação, conotação e intertextualidade.",
+          "C": "Extrapolação (ir além dos limites do texto), Redução (ater-se apenas a uma parte isolada do contexto) e Contradição (inverter o sentido do texto).",
+          "D": "Narração, descrição e injunção."
+        },
+        "gabarito": "C",
+        "eliminarNo5050": [
+          "A",
+          "D"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Um erro acrescenta o que não existe no texto; outro recorta só uma parte; o terceiro diz o oposto do autor.",
+        "pistaArtigo": "Cap. 3 — Erros Clássicos de Compreensão do Texto, p. 7."
+      },
+      "verso": {
+        "justificativaCorreta": "A p. 7 lista exatamente os três erros clássicos: 1. Extrapolação (ir além dos limites do texto); 2. Redução (ater-se apenas a uma parte, quebrando o conjunto); 3. Contradição (conclusão contrária, invertendo o sentido).",
+        "errosDasDemais": {
+          "A": "São procedimentos de reescrita e resumo do Cap. 2, não erros de compreensão.",
+          "B": "São conceitos semânticos e textuais, não a tríade de erros de compreensão.",
+          "D": "São modalidades da tipologia textual (Cap. 4)."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 3, p. 7",
+          "trechoOriginal": "1. Extrapolação: ir além dos limites do texto. 2. Redução: ater-se apenas a uma parte do texto, quebrar o conjunto, isolar do contexto. 3. Contradição: chegar a uma conclusão contrária à do texto, invertendo o seu sentido.",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-008",
+      "codigo": "PT1-08",
+      "tema": "Funções Referencial e Emotiva da Linguagem",
+      "dificuldade": "facil",
+      "enunciado": "De acordo com a página 8, qual é a diferença central entre a Função Referencial e a Função Emotiva da linguagem?",
+      "respostaAberta": "A Função Referencial (denotativa/representativa) centra-se no assunto, com caráter informativo e objetivo; a Função Emotiva (subjetiva/expressiva) centra-se no emissor, exteriorizando suas emoções e sentimentos (1ª pessoa, exclamações e interjeições).",
+      "quiz": {
+        "alternativas": {
+          "A": "A Referencial centra-se no canal de comunicação e a Emotiva centra-se no destinatário.",
+          "B": "A Referencial aparece apenas em poesias rimadas e a Emotiva apenas em textos científicos.",
+          "C": "Ambas se centram no código linguístico explicando definições de dicionário.",
+          "D": "A Referencial (denotativa/representativa) centra-se no assunto, com objetividade e informação; a Emotiva (expressiva/subjetiva) centra-se no emissor, com 1ª pessoa, exclamações e interjeições."
+        },
+        "gabarito": "D",
+        "eliminarNo5050": [
+          "A",
+          "C"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Associe 'Referencial' ao referente/assunto (jornalismo, ciência) e 'Emotiva' ao emissor ('eu', emoções).",
+        "pistaArtigo": "Cap. 3 — Funções da Linguagem, p. 8."
+      },
+      "verso": {
+        "justificativaCorreta": "A p. 8 destaca que a função referencial (denotativa ou representativa) foca o assunto em linguagem técnica, didática e jornalística, enquanto a função emotiva (subjetiva ou expressiva) foca o emissor por meio de 1ª pessoa, exclamações e interjeições.",
+        "errosDasDemais": {
+          "A": "Canal corresponde à função fática; destinatário corresponde à função conativa.",
+          "B": "Inverte os gêneros: ciência é referencial; poesia costuma mobilizar função poética/emotiva.",
+          "C": "Explicar o próprio código corresponde à função metalinguística."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 3, p. 8",
+          "trechoOriginal": "Função referencial/denotativa/representativa: centrada no assunto, informativa e objetiva (linguagem técnica, científica, didática, jornalística). Função emotiva/subjetiva/expressiva: centrada no emissor (exclamações, interjeições, 1ª pessoa).",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-009",
+      "codigo": "PT1-09",
+      "tema": "Tipologia Textual — Injunção, Predição e Dialogal",
+      "dificuldade": "facil",
+      "enunciado": "No Capítulo 4 (p. 21–22), a quais gêneros predominantes a apostila associa respectivamente as modalidades Injunção, Predição e Dialogal/Conversacional?",
+      "respostaAberta": "Injunção: receitas culinárias, manuais, leis e regras; Predição: previsões astrológicas, meteorológicas e escatológicas/apocalípticas; Dialogal/Conversacional: entrevista, conversa telefônica e chat.",
+      "quiz": {
+        "alternativas": {
+          "A": "Injunção → receitas, manuais e leis; Predição → horóscopos e previsões meteorológicas; Dialogal → entrevista, conversa telefônica e chat.",
+          "B": "Injunção → contos e novelas; Predição → relatórios científicos; Dialogal → receitas culinárias.",
+          "C": "Injunção → previsões astrológicas; Predição → entrevistas; Dialogal → artigos enciclopédicos.",
+          "D": "As três modalidades aplicam-se unicamente a poemas líricos em versos."
+        },
+        "gabarito": "A",
+        "eliminarNo5050": [
+          "B",
+          "D"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Relacione 'prescrever ação' (injunção), 'antecipar futuro' (predição) e 'diálogo entre interlocutores' (dialogal).",
+        "pistaArtigo": "Cap. 4 — Tipologia Textual (itens 4, 5 e 6), p. 21–22."
+      },
+      "verso": {
+        "justificativaCorreta": "As p. 21–22 vinculam injunção a receitas, manuais, leis e regras; predição a previsões astrológicas, meteorológicas e escatológicas; e dialogal/conversacional a entrevista, conversa telefônica e chat.",
+        "errosDasDemais": {
+          "B": "Contos e novelas são exemplos de narração; relatórios são exemplos de dissertação expositiva.",
+          "C": "Troca os exemplos entre as modalidades.",
+          "D": "Os exemplos da apostila são gêneros práticos, jornalísticos, instrucionais e interativos."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 4, p. 21–22",
+          "trechoOriginal": "Injunção: receitas culinárias, manuais, leis, convenções, regras. Predição: previsões astrológicas, meteorológicas, escatológicas/apocalípticas. Dialogal/Conversacional: entrevista, conversa telefônica, chat.",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-010",
+      "codigo": "PT1-10",
+      "tema": "Etimologia e Papel de Interpretar e do Intérprete",
+      "dificuldade": "media",
+      "enunciado": "Como a página 4 caracteriza o termo 'INTERPRETAR' (em contraste com 'COMPREENDER') e a figura do 'intérprete'?",
+      "respostaAberta": "Relaciona 'interpretar' ao latim 'interpes' (quem examinava entranhas para prever o futuro), definindo-o como extrair um sentido do interior do texto (desvendar sentidos); o intérprete é quem se coloca entre duas pessoas de línguas diferentes para traduzir mensagens.",
+      "quiz": {
+        "alternativas": {
+          "A": "Define interpretar como apenas copiar trechos literais sem extrair sentidos internos.",
+          "B": "Relaciona interpretar ao latim 'interpes', definindo-o como extrair/desvendar um sentido do interior do texto; o intérprete media e traduz mensagens entre pessoas de línguas diferentes.",
+          "C": "Afirma que interpretar significa eliminar qualquer subjetividade e ignorar inferências.",
+          "D": "Atribui a 'interpretar' a origem latina 'cum + prehendere' ('pegar junto')."
+        },
+        "gabarito": "B",
+        "eliminarNo5050": [
+          "A",
+          "D"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Lembre da imagem trazida na p. 4: 'extrair um sentido do interior do texto', como alguém que desvenda sentidos ocultos.",
+        "pistaArtigo": "Cap. 1, p. 4."
+      },
+      "verso": {
+        "justificativaCorreta": "Na p. 4, a apostila liga 'interpretar' ao latim 'interpes' (extrair sentido do interior do texto, desvendar sentidos) e define 'intérprete' como quem se coloca entre duas pessoas de línguas diferentes para traduzir mensagens.",
+        "errosDasDemais": {
+          "A": "Cópia literal não é interpretação; interpretar envolve desvendar sentidos no interior do texto.",
+          "C": "Na mesma página, a apostila mostra que o leitor interage com o texto fazendo inferências e buscando o objetivo do autor.",
+          "D": "'Cum + prehendere' é a etimologia de 'compreender', não de 'interpretar'."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 1, p. 4",
+          "trechoOriginal": "INTERPRETAR (do latim 'interpes'): extrair um sentido do interior do texto, desvendar sentidos. Intérprete: aquele que se coloca entre duas pessoas de línguas diferentes para traduzir mensagens.",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-011",
+      "codigo": "PT1-11",
+      "tema": "As Quatro Competências da Compreensão",
+      "dificuldade": "media",
+      "enunciado": "Segundo a página 4, quais são as 4 competências envolvidas na compreensão de um texto?",
+      "respostaAberta": "1) Tradução do código (decodificação de linguagem verbal, não verbal e mista); 2) Evocação de saber escolar; 3) Repertório cultural (assunto, ideologia, gênero, tipologia, suporte); 4) Planejamento estratégico (gerenciamento da leitura).",
+      "quiz": {
+        "alternativas": {
+          "A": "1) Leitura rápida sem releitura; 2) Memorização mecânica; 3) Cópia literal; 4) Recitação oral obrigatória.",
+          "B": "1) Extrapolação; 2) Redução; 3) Contradição; 4) Perífrase.",
+          "C": "1) Tradução do código (decodificação); 2) Evocação de saber escolar; 3) Repertório cultural; 4) Planejamento estratégico (gerenciamento da leitura).",
+          "D": "1) Função fática; 2) Função poética; 3) Função conativa; 4) Função referencial."
+        },
+        "gabarito": "C",
+        "eliminarNo5050": [
+          "B",
+          "D"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Vão do domínio do código (1) e regras escolares (2) ao repertório cultural (3) e ao gerenciamento estratégico da leitura (4).",
+        "pistaArtigo": "Cap. 1 — A compreensão envolve 4 competências, p. 4."
+      },
+      "verso": {
+        "justificativaCorreta": "A p. 4 lista explicitamente as quatro competências: Tradução do código, Evocação de saber escolar, Repertório cultural (incluindo gênero, tipologia e suporte impresso ou digital) e Planejamento estratégico (leitura lenta, releitura, paráfrases etc.).",
+        "errosDasDemais": {
+          "A": "Pelo contrário, o planejamento estratégico inclui leitura lenta, releitura e construção de paráfrases.",
+          "B": "Extrapolação, redução e contradição são erros clássicos de compreensão (p. 7).",
+          "D": "São funções da linguagem (p. 8–9), não as quatro competências de compreensão."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 1, p. 4",
+          "trechoOriginal": "As 4 competências da compreensão: 1. Tradução do código (decodificação); 2. Evocação de saber escolar; 3. Repertório cultural (assunto, ideologia, gênero, tipologia, suporte); 4. Planejamento estratégico (gerenciamento da leitura).",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-012",
+      "codigo": "PT1-12",
+      "tema": "Ideias Básicas vs. Ideias Acessórias no Texto",
+      "dificuldade": "media",
+      "enunciado": "Conforme a página 4, como se distribuem as ideias básicas e as ideias acessórias na estrutura interna de um texto?",
+      "respostaAberta": "As ideias básicas são percebidas no tópico frasal, explanadas em cadeia; já as ideias acessórias aparecem no desdobramento da ideia básica nos parágrafos subsequentes para discutir e aprofundar o assunto.",
+      "quiz": {
+        "alternativas": {
+          "A": "As ideias básicas ficam escondidas apenas nas notas de rodapé e as acessórias ocupam o título.",
+          "B": "Ideias básicas e acessórias não se relacionam entre si dentro do texto.",
+          "C": "As ideias acessórias vêm sempre no tópico frasal e as básicas servem apenas para enfeitar.",
+          "D": "As ideias básicas aparecem no tópico frasal (em cadeia), enquanto as ideias acessórias surgem no desdobramento da ideia básica nos parágrafos seguintes para discutir e aprofundar o assunto."
+        },
+        "gabarito": "D",
+        "eliminarNo5050": [
+          "A",
+          "B"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Pense no tópico frasal como a espinha dorsal (ideia básica) e no desenvolvimento posterior como aprofundamento (acessórias).",
+        "pistaArtigo": "Cap. 1, p. 4."
+      },
+      "verso": {
+        "justificativaCorreta": "A p. 4 explica que, para compreender um texto, é preciso perceber sua estrutura interna: ideias básicas no tópico frasal em cadeia e ideias acessórias no desdobramento subsequente para discutir e aprofundar o assunto.",
+        "errosDasDemais": {
+          "A": "Notas de rodapé não constituem o tópico frasal das ideias básicas.",
+          "B": "As ideias acessórias desdobram e aprofundam justamente a ideia básica.",
+          "C": "Inverte os papéis: o tópico frasal carrega a ideia básica."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 1, p. 4",
+          "trechoOriginal": "Estrutura interna do texto: ideias básicas são percebidas no tópico frasal em cadeia; ideias acessórias aparecem no desdobramento da ideia básica nos parágrafos subsequentes para discutir e aprofundar o assunto.",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-013",
+      "codigo": "PT1-13",
+      "tema": "Dicas de Compreensão em Provas de Múltipla Escolha",
+      "dificuldade": "media",
+      "enunciado": "Nas Dicas de Compreensão da página 5, quais cuidados práticos a apostila recomenda ao enfrentar questões de múltipla escolha?",
+      "respostaAberta": "Manter fidelidade aos elementos internos do texto (sem 'viajar'), identificar com exatidão o que o enunciado pede (compreensão vs. interpretação; texto todo vs. parte), certificar-se de que nenhuma outra opção é aceitável e ficar atento até a uma vírgula que pode mudar todo o sentido.",
+      "quiz": {
+        "alternativas": {
+          "A": "Manter fidelidade aos elementos internos do texto, conferir se o enunciado pede compreensão ou interpretação (e texto todo ou parte), checar se outra opção caberia e notar que uma vírgula pode mudar todo o sentido.",
+          "B": "Ler o texto apenas uma vez em silêncio absoluto e marcar logo a primeira opção que coincidir com a opinião pessoal do candidato.",
+          "C": "Ignorar sinais de pontuação como vírgulas, pois eles não interferem no sentido de questões de interpretação.",
+          "D": "Acreditar que, se sobrarem duas opções, o candidato errou todo o raciocínio desde o início."
+        },
+        "gabarito": "A",
+        "eliminarNo5050": [
+          "B",
+          "C"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "A apostila até tranquiliza quem fica entre duas opções — e dá um alerta clássico sobre a vírgula!",
+        "pistaArtigo": "Cap. 1 — Dicas de Compreensão (itens 1 a 4), p. 5."
+      },
+      "verso": {
+        "justificativaCorreta": "A p. 5 destaca fidelidade aos elementos internos, leitura atenta do enunciado (compreensão vs. interpretação; todo vs. parte), revisão isenta das alternativas e o alerta de que 'às vezes, uma vírgula é suficiente para modificar completamente a significação de uma frase'.",
+        "errosDasDemais": {
+          "B": "A p. 5 afirma que a leitura pode ser repetida (não precisa ser silenciosa) e a p. 7 proíbe impor opinião própria sobre a do autor.",
+          "C": "Contradiz frontalmente o item 4 da p. 5 sobre o impacto da vírgula no sentido.",
+          "D": "Na nota do item 3 (p. 5), a apostila diz que chegar a duas opções (com a certa entre elas) mostra que o candidato estava no caminho certo, faltando atenção às minúcias."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 1, p. 5",
+          "trechoOriginal": "Manter fidelidade aos elementos internos do texto, identificar exatamente se o enunciado pede compreensão ou interpretação (todo ou parte), certificar a escolha de modo isento e lembrar que uma vírgula pode mudar completamente o sentido da frase.",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-014",
+      "codigo": "PT1-14",
+      "tema": "Paráfrase — Finalidade e Limite",
+      "dificuldade": "media",
+      "enunciado": "De acordo com o Capítulo 2 (p. 6), o que caracteriza uma paráfrase e qual benefício ela traz como exercício de escrita?",
+      "respostaAberta": "É a reprodução explicativa de um texto (ou parte dele) em novas palavras — mais longa ou mais curta — conservando basicamente as ideias do original, podendo incluir comentários/esclarecimentos; desenvolve poder de síntese, clareza, precisão vocabular e diálogo intertextual.",
+      "quiz": {
+        "alternativas": {
+          "A": "É a cópia idêntica do texto-base sem alterar nenhuma palavra, proibindo qualquer explicação.",
+          "B": "É a reescrita explicativa com novas palavras conservando as ideias centrais do original (podendo ser mais longa ou mais curta), útil para desenvolver clareza, precisão vocabular e diálogo intertextual.",
+          "C": "Consiste em inventar um tema completamente diferente sem relação com o texto-base.",
+          "D": "Só existe quando o novo texto tem exatamente o mesmo número de palavras que o original."
+        },
+        "gabarito": "B",
+        "eliminarNo5050": [
+          "A",
+          "C"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Pense no exemplo citado na apostila: o professor comentando um texto em aula para torná-lo mais didático.",
+        "pistaArtigo": "Cap. 2 — Paráfrase, p. 6."
+      },
+      "verso": {
+        "justificativaCorreta": "Na p. 6, a apostila define paráfrase como reprodução explicativa (mais longa ou mais curta) que conserva basicamente as ideias do texto original, destacando seu valor para síntese, clareza, precisão vocabular e diálogo intertextual.",
+        "errosDasDemais": {
+          "A": "Cópia idêntica não é paráfrase; parafrasear exige transcrever com novas palavras.",
+          "C": "A paráfrase repousa sobre o texto-base e conserva basicamente suas ideias centrais.",
+          "D": "A p. 6 explicita que a paráfrase pode usar linguagem mais longa ou mais curta."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 2, p. 6",
+          "trechoOriginal": "Paráfrase é a reprodução explicativa de um texto ou unidade de texto, em linguagem mais longa ou mais curta, conservando basicamente as ideias do original; desenvolve poder de síntese, clareza, precisão vocabular e diálogo intertextual.",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-015",
+      "codigo": "PT1-15",
+      "tema": "Pressupostos vs. Intertextualidade",
+      "dificuldade": "media",
+      "enunciado": "Na página 7, como a apostila define 'pressupostos' e 'intertextualidade'?",
+      "respostaAberta": "Pressupostos são ideias não expressas de modo explícito, mas percebidas por meio de palavras e expressões contidas no próprio texto; intertextualidade é a relação entre dois textos quando um faz referência a palavras já existentes no outro.",
+      "quiz": {
+        "alternativas": {
+          "A": "Pressupostos são erros de gramática; intertextualidade é a separação de sílabas entre linhas.",
+          "B": "Pressupostos só existem em textos não-verbais; intertextualidade ocorre apenas dentro de um único parágrafo isolado.",
+          "C": "Pressupostos são ideias implícitas perceptíveis por palavras/expressões presentes no texto; intertextualidade é a relação entre dois textos em que um remete a palavras já existentes no outro.",
+          "D": "Pressupostos são opiniões externas do leitor sem apoio no texto; intertextualidade é sinônimo de contradição."
+        },
+        "gabarito": "C",
+        "eliminarNo5050": [
+          "A",
+          "D"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Um conceito olha para pistas linguísticas implícitas dentro do texto; o outro olha para o diálogo entre dois textos.",
+        "pistaArtigo": "Cap. 3 — Pressupostos e Intertextualidade, p. 7."
+      },
+      "verso": {
+        "justificativaCorreta": "A p. 7 traz definições diretas: pressupostos são ideias não explícitas mas sustentadas por expressões e palavras do texto; intertextualidade é o diálogo/referência estabelecido entre dois textos.",
+        "errosDasDemais": {
+          "A": "Nenhum dos conceitos refere-se a erro gramatical ou translineação.",
+          "B": "Pressupostos apoiam-se em expressões linguísticas do texto e intertextualidade envolve ao menos dois textos.",
+          "D": "Opiniões sem apoio no texto configuram extrapolação, não pressuposto."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 3, p. 7",
+          "trechoOriginal": "Pressupostos: ideias não expressas de maneira explícita, mas percebidas através de expressões e palavras contidas no texto. Intertextualidade: relação entre dois textos quando um faz referência a palavras já existentes no outro.",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-016",
+      "codigo": "PT1-16",
+      "tema": "Função Conativa (Apelativa) vs. Função Fática",
+      "dificuldade": "media",
+      "enunciado": "Qual alternativa diferencia corretamente a Função Conativa da Função Fática segundo as páginas 8 e 9?",
+      "respostaAberta": "A Conativa (apelativa) centra-se no destinatário buscando convencê-lo ou orientá-lo (imperativo, vocativos, propagandas); a Fática centra-se no contato pelo canal de comunicação para iniciar, prolongar ou encerrar a interação (acompanhada de outra função).",
+      "quiz": {
+        "alternativas": {
+          "A": "A Fática usa principalmente o verbo no imperativo para vender produtos e a Conativa testa o microfone.",
+          "B": "A Conativa centra-se no emissor e a Fática centra-se na rima dos poemas.",
+          "C": "A Função Fática nunca aparece acompanhada de outra função da linguagem.",
+          "D": "A Conativa centra-se no destinatário (apelo, imperativo, vocativos, 2ª pessoa, propagandas); a Fática centra-se no contato pelo canal (iniciar, prolongar ou encerrar a comunicação, acompanhada de outra função)."
+        },
+        "gabarito": "D",
+        "eliminarNo5050": [
+          "A",
+          "B"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Pense em 'Alô? Está me ouvindo?' (canal/contato = fática) versus 'Compre já!' (destinatário/imperativo = conativa).",
+        "pistaArtigo": "Cap. 3 — Funções da Linguagem, p. 8–9."
+      },
+      "verso": {
+        "justificativaCorreta": "Nas p. 8–9, a função conativa foca o destinatário (com imperativo, interrogativas, vocativos e 2ª pessoa) e a função fática foca o contato pelo canal para abrir, manter ou fechar a comunicação, vindo acompanhada de outra(s) função(ões).",
+        "errosDasDemais": {
+          "A": "Inverte os exemplos: vender com imperativo é conativa; testar canal/contato é fática.",
+          "B": "Emissor é emotiva; rima/forma da mensagem é poética.",
+          "C": "A p. 9 afirma expressamente que a função fática 'é acompanhada de outra, ou outras funções'."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 3, p. 8–9",
+          "trechoOriginal": "Função conativa (apelativa): centrada no destinatário (interrogativas, imperativas, vocativos, 2ª pessoa, propagandas). Função fática: centrada no contato pelo canal (iniciar, prolongar ou encerrar a comunicação), acompanhada de outra(s) função(ões).",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-017",
+      "codigo": "PT1-17",
+      "tema": "Tipologia Textual — Narração e Descrição",
+      "dificuldade": "media",
+      "enunciado": "Com base no Capítulo 4 (p. 20–21, ancorado em Jean-Michel Adam, 1992), quais traços definem a Narração e a Descrição?",
+      "respostaAberta": "A Narração conta um fato (fictício ou não) em determinado tempo e lugar envolvendo personagens, com predomínio do passado; a Descrição faz um retrato por escrito usando o adjetivo como ferramenta principal e raramente predomina num texto inteiro (aparece inserida em narrações e dissertações).",
+      "quiz": {
+        "alternativas": {
+          "A": "A Narração relata fatos em tempo/lugar com personagens e passado predominante; a Descrição cria um retrato por escrito com papel central do adjetivo e costuma aparecer inserida em narrações e dissertações.",
+          "B": "A Descrição é sempre a tipologia única e predominante de qualquer texto jornalístico, sem usar adjetivos.",
+          "C": "A Narração proíbe personagens fictícios e emprega exclusivamente o tempo futuro do subjuntivo.",
+          "D": "A Descrição não pode retratar sensações ou sentimentos, apenas objetos materiais."
+        },
+        "gabarito": "A",
+        "eliminarNo5050": [
+          "B",
+          "C"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Lembre da observação da p. 21: 'Tem no adjetivo a ferramenta mais importante... Dificilmente essa tipologia será predominante em um texto'.",
+        "pistaArtigo": "Cap. 4 — Narração e Descrição, p. 20–21."
+      },
+      "verso": {
+        "justificativaCorreta": "Nas p. 20–21, a apostila cita Jean-Michel Adam (1992) e caracteriza a narração pelo relato de fatos em tempo/lugar com personagens e passado predominante, e a descrição como retrato por escrito (inclusive de sensações/sentimentos) apoiado no adjetivo e geralmente inserido em outros tipos.",
+        "errosDasDemais": {
+          "B": "O adjetivo é justamente sua ferramenta principal, e ela raramente predomina em todo o texto.",
+          "C": "A narração envolve fatos fictícios ou reais e tem o passado como tempo verbal predominante.",
+          "D": "A p. 21 diz explicitamente: 'Pode-se descrever sensações ou sentimentos'."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 4, p. 20–21",
+          "trechoOriginal": "Narração: conta fato (fictício ou não) em determinado tempo e lugar com personagens (passado predominante). Descrição: retrato por escrito (inclusive sensações/sentimentos), tendo no adjetivo a ferramenta mais importante; costuma integrar narrações e dissertações.",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-018",
+      "codigo": "PT1-18",
+      "tema": "Leitura como Processo Interativo e Coautoria (Texto C)",
+      "dificuldade": "dificil",
+      "enunciado": "No Texto C ('A Importância da Leitura', p. 10), como se articulam as contribuições de Angela Kleiman, dos três conhecimentos prévios e da visão de Leonardo Boff sobre a leitura?",
+      "respostaAberta": "Para Kleiman, ler não é mera decodificação sem compreensão semântica; o processamento textual integra três conhecimentos prévios (linguísticos, textuais e de mundo), configurando um processo interativo; e, segundo Boff ('cada um lê com os olhos que tem'), o conhecimento de mundo confere subjetividade e faz de cada leitor um coautor.",
+      "quiz": {
+        "alternativas": {
+          "A": "Kleiman defende que basta decodificar sinais gráficos sem compreender o sentido semântico; Boff nega qualquer influência da visão de mundo do leitor.",
+          "B": "Kleiman afirma que ler exige apreender o sentido semântico (não mera decodificação), interagindo conhecimentos prévios linguísticos, textuais e de mundo; Boff destaca a subjetividade do ponto de vista ('cada um lê com os olhos que tem'), tornando o leitor coautor.",
+          "C": "Os únicos conhecimentos prévios citados no texto são fórmulas matemáticas, descartando vocabulário e noções textuais.",
+          "D": "O texto afirma que o leitor deve manter postura totalmente passiva para não interferir na obra."
+        },
+        "gabarito": "B",
+        "eliminarNo5050": [
+          "A",
+          "C"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Atenção aos 3 conhecimentos prévios (linguísticos, textuais, de mundo) e à postura crítica/coautoral do leitor.",
+        "pistaArtigo": "Cap. 3 — Texto C ('A Importância da Leitura', Maria Carolina), p. 10."
+      },
+      "verso": {
+        "justificativaCorreta": "Na p. 10, o Texto C cita Angela Kleiman (apreensão de sentido além da decifração), enumera os três conhecimentos prévios em interação (linguísticos, textuais e de mundo) e cita Leonardo Boff para mostrar o caráter subjetivo que torna cada leitor coautor (exigindo postura crítica, não passiva).",
+        "errosDasDemais": {
+          "A": "Inverte exatamente as posições atribuídas a Kleiman e a Boff na p. 10.",
+          "C": "Os três conhecimentos prévios citados são linguísticos, textuais e de mundo.",
+          "D": "A p. 10 afirma o contrário: o leitor 'precisa manter um posicionamento crítico sobre o que lê, não apenas passivo'."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 3 (Texto C), p. 10",
+          "trechoOriginal": "Kleiman: leitura exige compreensão semântica, não mera decifração. Conhecimentos prévios em interação: linguísticos, textuais e de mundo (processo interativo). Boff: 'cada um lê com os olhos que tem' — caráter subjetivo em que cada leitor é coautor.",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-019",
+      "codigo": "PT1-19",
+      "tema": "Síntese vs. Tópico Frasal e as 3 Fases de Construção",
+      "dificuldade": "dificil",
+      "enunciado": "De acordo com o Capítulo 2 (p. 6–7), como se define 'tópico frasal' e qual é a sequência correta das 3 fases para chegar a ele?",
+      "respostaAberta": "Tópico frasal é a menor expressão de palavras que resume de forma mais abrangente possível a ideia do parágrafo; chega-se a ele em 3 fases: 1) eliminar partes redundantes ou secundárias; 2) generalizar as ideias para chegar ao tema do assunto; 3) selecionar os subtópicos do texto final.",
+      "quiz": {
+        "alternativas": {
+          "A": "É a frase mais longa do parágrafo, obtida copiando todos os exemplos e citações secundárias.",
+          "B": "É sinônimo de perífrase, obtido substituindo cada substantivo por um circunlóquio.",
+          "C": "É a menor expressão que resume de forma abrangente a ideia do parágrafo, alcançada em 3 fases: eliminar redundâncias, generalizar ideias até o tema do assunto e selecionar os subtópicos finais.",
+          "D": "É a conclusão pessoal do leitor, elaborada antes mesmo de ler o parágrafo."
+        },
+        "gabarito": "C",
+        "eliminarNo5050": [
+          "A",
+          "D"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Pense no movimento de enxugar → generalizar (tema) → montar os subtópicos essenciais.",
+        "pistaArtigo": "Cap. 2 — Síntese e Tópico Frasal, p. 6–7."
+      },
+      "verso": {
+        "justificativaCorreta": "Nas p. 6–7, a apostila define síntese (reproduzir em poucas palavras apenas ideias essenciais) e tópico frasal (menor expressão que resume abrangentemente a ideia do parágrafo), detalhando suas 3 fases: eliminar redundâncias, generalizar até o tema e selecionar subtópicos.",
+        "errosDasDemais": {
+          "A": "Justamente o oposto: deve-se eliminar redundâncias e partes sem importância para o essencial.",
+          "B": "Perífrase é rodeio de palavras para substituir um nome, não resumo de parágrafo.",
+          "D": "As três fases exigem partir do texto lido para depurar suas ideias centrais."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 2, p. 6–7",
+          "trechoOriginal": "Tópico frasal: menor expressão de palavras que resume de forma abrangente a ideia do parágrafo. Fases: 1. eliminar partes redundantes/sem importância; 2. generalizar ideias para chegar ao tema; 3. selecionar subtópicos do texto final.",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-020",
+      "codigo": "PT1-20",
+      "tema": "Estratégia de Leitura em Provas — Lembretes 01 a 18",
+      "dificuldade": "dificil",
+      "enunciado": "Entre os 18 lembretes de compreensão textual das páginas 7 e 8, qual conjunto de orientações reproduz fielmente a estratégia recomendada pela apostila para resolver provas?",
+      "respostaAberta": "Não interromper a leitura em palavras desconhecidas (o contexto ajuda); não deixar opiniões pessoais prevalecerem sobre as do autor; ler sempre o título; buscar o tema na introdução/conclusão e os argumentos do autor no desenvolvimento.",
+      "quiz": {
+        "alternativas": {
+          "A": "Parar imediatamente a leitura a cada palavra desconhecida e descartar o título por ser irrelevante.",
+          "B": "Priorizar a opinião pessoal do candidato acima do texto e procurar os argumentos do autor apenas no título.",
+          "C": "Procurar sempre a 'verdade absoluta' fora do texto, mesmo quando ela contradiz o contexto lido.",
+          "D": "Não interromper em palavras desconhecidas, não sobrepor opinião pessoal à do autor, valorizar o título, localizar a ideia central na introdução/conclusão e buscar os argumentos no desenvolvimento."
+        },
+        "gabarito": "D",
+        "eliminarNo5050": [
+          "A",
+          "B"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Lembre onde costumam ficar o tema (início/fim) e os argumentos (meio/corpo do texto), além do papel do título.",
+        "pistaArtigo": "Cap. 3 — Lembrete (itens 02, 05, 09, 11, 17 e 18), p. 7–8."
+      },
+      "verso": {
+        "justificativaCorreta": "Os lembretes das p. 7–8 recomendam seguir até o fim sem travar em termos desconhecidos (02), não impor opinião própria (05), buscar a opção mais fiel ao contexto lido (09), nunca desprezar o título (11), procurar o tema na introdução/conclusão (17) e os argumentos no desenvolvimento (18).",
+        "errosDasDemais": {
+          "A": "Contradiz os itens 02 (não interrompa a leitura) e 11 (o título não deve ser desprezado em nenhuma circunstância).",
+          "B": "Contradiz os itens 05 (não deixe suas opiniões prevalecerem) e 18 (argumentos estão no desenvolvimento).",
+          "C": "Contradiz o item 09: 'Não procure, na resposta, a verdade exata dentro daquela resposta, mas a opção que melhor se enquadre no contexto do texto lido'."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 3, p. 7–8",
+          "trechoOriginal": "Lembretes: não interromper em palavras desconhecidas (02); não sobrepor opinião própria à do autor (05); nunca desprezar o título (11); ideia central na introdução ou conclusão (17); argumentos no desenvolvimento (18).",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-021",
+      "codigo": "PT1-21",
+      "tema": "Função Poética vs. Função Metalinguística (Detalhe de Prova)",
+      "dificuldade": "dificil",
+      "enunciado": "De acordo com a página 9, qual traço diferencia a Função Poética da Função Metalinguística — incluindo a observação especial da apostila sobre dúvidas acerca do código?",
+      "respostaAberta": "A Poética centra-se na forma como a mensagem é transmitida (seleção vocabular, conotação, figuras, rimas na poesia e ritmo na prosa); a Metalinguística centra-se no próprio código que se explica/comenta — ocorrendo também quando há dúvida sobre o código e se indaga a respeito dele.",
+      "quiz": {
+        "alternativas": {
+          "A": "A Poética centra-se na forma da mensagem (vocabulário, conotação, figuras, rimas e ritmo na prosa); a Metalinguística centra-se no código que se explica/comenta, ocorrendo também quando se indaga ou há dúvida sobre o código.",
+          "B": "A Função Poética existe apenas em versos rimados (nunca em prosa) e a Metalinguística ocorre apenas em propagandas comerciais.",
+          "C": "Quando há dúvida ou pergunta sobre o significado de uma palavra do código, ocorre exclusivamente função fática.",
+          "D": "A Função Metalinguística centra-se nas emoções do emissor e a Poética na objetividade jornalística."
+        },
+        "gabarito": "A",
+        "eliminarNo5050": [
+          "B",
+          "D"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Note dois detalhes preciosos da p. 9: a poética também ocorre no 'ritmo (na prosa)' e a metalinguística alcança dúvidas/indagações sobre o código.",
+        "pistaArtigo": "Cap. 3 — Funções da Linguagem (Poética e Metalinguística), p. 9."
+      },
+      "verso": {
+        "justificativaCorreta": "Na p. 9, a apostila registra que a função poética abrange rimas (poesia) e ritmo (prosa), enquanto a metalinguística engloba o código explicando o código — acrescentando que 'quando há dúvida sobre o código e quando se indagar a respeito dele, também ocorrerá Função Metalinguística'.",
+        "errosDasDemais": {
+          "B": "A apostila cita expressamente 'ritmo (na prosa)' na função poética, e propagandas são típicas da função conativa.",
+          "C": "A observação da p. 9 enquadra a dúvida/indagação sobre o código como função metalinguística.",
+          "D": "Emoções do emissor são função emotiva; objetividade jornalística é função referencial."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 3, p. 9",
+          "trechoOriginal": "Função poética: centrada na forma da mensagem (seleção vocabular, conotação, figuras, rimas na poesia, ritmo na prosa). Função metalinguística: centrada no código que se explica/comenta, ocorrendo também quando há dúvida ou indagação a respeito do código.",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-022",
+      "codigo": "PT1-22",
+      "tema": "Dissertação Expositiva vs. Dissertativo-Argumentativa",
+      "dificuldade": "dificil",
+      "enunciado": "Na página 21, qual é a distinção exata estabelecida pela apostila entre o texto dissertativo (expositivo) e o texto dissertativo-argumentativo?",
+      "respostaAberta": "Em princípio, o texto dissertativo pertence ao grupo expositivo/informativo, preocupado em explicar um assunto e transmitir conhecimento (como relatório, texto didático, apresentação científica e verbete enciclopédico); quando, além de explicar, também persuade o interlocutor e modifica seu comportamento, torna-se dissertativo-argumentativo.",
+      "quiz": {
+        "alternativas": {
+          "A": "O texto dissertativo expositivo busca convencer emocionalmente o leitor sem informar dados; o argumentativo evita defender qualquer ponto de vista.",
+          "B": "O texto dissertativo expositivo visa explicar e transmitir conhecimento (informativo, como relatórios e textos didáticos); quando também busca persuadir e modificar o comportamento do interlocutor, configura-se como dissertativo-argumentativo.",
+          "C": "Não existe diferença: todo texto didático ou artigo enciclopédico é obrigatoriamente injuntivo.",
+          "D": "O texto dissertativo-argumentativo substitui a explicação por um diálogo entre personagens no passado."
+        },
+        "gabarito": "B",
+        "eliminarNo5050": [
+          "A",
+          "C"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Observe a palavra-chave que separa os dois subtipos: transmitir conhecimento (expor/informar) vs. persuadir e modificar comportamento.",
+        "pistaArtigo": "Cap. 4 — Dissertação, p. 21."
+      },
+      "verso": {
+        "justificativaCorreta": "A p. 21 enquadra o dissertativo no grupo dos textos expositivos (apresentação científica, relatório, texto didático, artigo enciclopédico), voltado à transmissão de conhecimento, e define o dissertativo-argumentativo como aquele que, além de explicar, persuade e modifica o comportamento do interlocutor.",
+        "errosDasDemais": {
+          "A": "Inverte completamente os objetivos dos dois subtipos.",
+          "C": "Textos didáticos e enciclopédicos são citados como expositivos/dissertativos, não injuntivos.",
+          "D": "Diálogo entre interlocutores é tipo dialogal; relato no passado com personagens é narração."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 4, p. 21",
+          "trechoOriginal": "Texto dissertativo (expositivo): explica um assunto e transmite conhecimento/informação (relatório, texto didático, apresentação científica, artigo enciclopédico). Dissertativo-argumentativo: além de explicar, persuade o interlocutor e modifica seu comportamento.",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-023",
+      "codigo": "PT1-23",
+      "tema": "Coesão — Elementos Linguísticos e Textualidade",
+      "dificuldade": "dificil",
+      "enunciado": "Segundo o Capítulo 5 (p. 29), por quais elementos linguísticos a coesão se materializa e qual papel estrutural ela exerce no texto?",
+      "respostaAberta": "Materializa-se por nomes, conjunções, pronomes relativos, preposições, advérbios, locuções adverbiais e formas verbais; é o elemento responsável pela textualidade, abrangendo os processos de referenciação e segmentação que remetem a elementos mencionados no texto.",
+      "quiz": {
+        "alternativas": {
+          "A": "Materializa-se apenas por sinais gráficos de acentuação e exclamações, sem relação com pronomes ou conjunções.",
+          "B": "Atua somente em textos literários em verso para produzir rimas finais.",
+          "C": "Materializa-se por nomes, conjunções, pronomes relativos, preposições, advérbios, locuções adverbiais e formas verbais, respondendo pela textualidade via processos de referenciação e segmentação.",
+          "D": "Serve para quebrar o nexo entre períodos, isolando cada frase como unidade independente."
+        },
+        "gabarito": "C",
+        "eliminarNo5050": [
+          "A",
+          "D"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Lembre dos dois grandes mecanismos apontados na p. 29: referenciação e segmentação, sustentando a textualidade.",
+        "pistaArtigo": "Cap. 5 — Coesão, p. 29."
+      },
+      "verso": {
+        "justificativaCorreta": "Na p. 29, a apostila enumera os elementos linguísticos formadores da coesão (nomes, conjunções, pronomes relativos, preposições, advérbios, locuções adverbiais e formas verbais) e a define como responsável pela textualidade nos processos de referenciação e segmentação.",
+        "errosDasDemais": {
+          "A": "Pronomes relativos, conjunções, preposições e advérbios estão explicitamente na base da coesão.",
+          "B": "A coesão é requisito de textualidade em textos informativos, dissertativos, narrativos e jurídicos, não só em poemas.",
+          "D": "A função da coesão é exatamente a oposta: assegurar contexto, ligação e nexo entre partes do texto."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 5, p. 29",
+          "trechoOriginal": "Coesão é formada por nomes, conjunções, pronomes relativos, preposições, advérbios, locuções adverbiais e formas verbais; responde pela textualidade nos processos de referenciação ou segmentação que remetem a elementos do texto.",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-024",
+      "codigo": "PT1-24",
+      "tema": "Coesão Referencial na Prática (Texto XIII — IBGE)",
+      "dificuldade": "dificil",
+      "enunciado": "No Texto XIII do Capítulo 5 (p. 29–30), lê-se: 'gente que já vivia em áreas urbanas em 1991, mas que, no censo daquele ano, não se declarou como indígena passando a fazer isso apenas nove anos mais tarde'. Qual ideia a expressão coesiva 'fazer isso' recupera?",
+      "respostaAberta": "Recupera a ideia de 'autodeclarar-se como indígena' (conforme o gabarito da questão 02 na p. 30).",
+      "quiz": {
+        "alternativas": {
+          "A": "Viver em áreas urbanas.",
+          "B": "Causar um 'boom populacional' por migração de países vizinhos.",
+          "C": "Recusar-se permanentemente a responder ao censo.",
+          "D": "Autodeclarar-se como indígena."
+        },
+        "gabarito": "D",
+        "eliminarNo5050": [
+          "A",
+          "B"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Note o contraste temporal: em 1991 'não se declarou como indígena'; nove anos depois passou a 'fazer isso' (declarar-se).",
+        "pistaArtigo": "Cap. 5 — Texto XIII (Questão 02 e Gabarito), p. 29–30."
+      },
+      "verso": {
+        "justificativaCorreta": "A expressão anafórica 'fazer isso' retoma positivamente a ação negada na oração anterior ('não se declarou como indígena'), ou seja, autodeclarar-se como indígena (questão 02, gabarito A na p. 30).",
+        "errosDasDemais": {
+          "A": "Essas pessoas já viviam em áreas urbanas em 1991; o que mudou nove anos depois foi a autodeclaração.",
+          "B": "O próprio texto descarta a hipótese de boom populacional por fecundidade ou migração.",
+          "C": "Ao contrário, elas passaram a declarar-se indígenas no censo seguinte."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 5 (Texto XIII, Q. 02), p. 29–30",
+          "trechoOriginal": "No trecho 'não se declarou como indígena passando a fazer isso apenas nove anos mais tarde', a expressão coesiva 'fazer isso' recupera a ação de autodeclarar-se como indígena.",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    },
+    {
+      "id": "pt-b1-025",
+      "codigo": "PT1-25",
+      "tema": "Fato vs. Impressão do Narrador e Linguagem Verbal/Não-Verbal",
+      "dificuldade": "dificil",
+      "enunciado": "Na análise de Dom Casmurro (p. 30–31) e no quadro final da página 31, como se identifica uma impressão subjetiva do narrador frente a um fato objetivo, e como a apostila distingue linguagem verbal de não-verbal?",
+      "respostaAberta": "Em 'Só Capitu, amparando a viúva, parecia vencer-se a si mesma', o verbo 'parecia' marca uma impressão subjetiva do narrador (não um fato puramente observável); já a linguagem verbal utiliza a palavra falada ou escrita, enquanto a não-verbal utiliza outros sinais para transmitir a mensagem.",
+      "quiz": {
+        "alternativas": {
+          "A": "O trecho 'parecia vencer-se a si mesma' traduz uma impressão do narrador (e não um fato objetivo); linguagem verbal emprega palavras faladas ou escritas, e não-verbal emprega outros sinais (como ícones e placas).",
+          "B": "'Muitos homens choravam também' é uma impressão subjetiva sem base factual; linguagem não-verbal usa exclusivamente a escrita impressa.",
+          "C": "Linguagem verbal refere-se apenas à fala (excluindo a escrita), e linguagem não-verbal refere-se apenas à escrita.",
+          "D": "Num texto literário como Dom Casmurro, todas as frases representam fatos objetivos isentos de ponto de vista do narrador."
+        },
+        "gabarito": "A",
+        "eliminarNo5050": [
+          "B",
+          "C"
+        ]
+      },
+      "ajudas": {
+        "dicaConceitual": "Repare no verbo modalizador 'parecia' na questão 02 da p. 31, e lembre que 'verbal' abrange tanto a fala quanto a escrita.",
+        "pistaArtigo": "Cap. 5 — Texto XIV (Q. 02) e Linguagem Verbal e Não-Verbal, p. 30–31."
+      },
+      "verso": {
+        "justificativaCorreta": "Na p. 31, a questão 02 (gabarito D) destaca 'Só Capitu, amparando a viúva, parecia vencer-se a si mesma' como impressão do narrador; logo abaixo, a apostila define linguagem verbal (palavra falada ou escrita) e não-verbal (outros sinais).",
+        "errosDasDemais": {
+          "B": "O choro coletivo é relatado como fato observado na cena, e a escrita pertence à linguagem verbal.",
+          "C": "Tanto a palavra falada quanto a palavra escrita integram a linguagem verbal.",
+          "D": "A própria questão da p. 31 demonstra a distinção entre relato de fatos e impressão subjetiva do narrador."
+        },
+        "fonteArtigo": {
+          "referencia": "FILHO, Arnaldo. Língua Portuguesa. Carranza Cursos (Apostila, 172 p.)",
+          "localizacao": "Cap. 5 (Texto XIV e Quadro Final), p. 30–31",
+          "trechoOriginal": "Impressão do narrador (Q. 02): 'Só Capitu, amparando a viúva, parecia vencer-se a si mesma.' Linguagem verbal: utiliza a palavra falada ou escrita. Linguagem não-verbal: utiliza outros sinais para transmitir uma mensagem.",
+          "tipoTrecho": "sintese_fiel"
+        },
+        "fontesComplementares": []
+      },
+      "extensoes": {}
+    }
+  ]
+}
