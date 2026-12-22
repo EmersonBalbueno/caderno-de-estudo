@@ -1,11 +1,10 @@
 /**
  * Configuração do Pix Solidário — Caderno de Estudo
- * Para ativar a contribuição voluntária, basta preencher o campo `chave` abaixo
- * (recomendado: chave aleatória gerada no app do seu banco ou e-mail dedicado).
+ * Chave cadastrada para contribuição voluntária.
  */
 export const PIX_CONFIG = {
-  chave: "",
-  tipoChave: "Chave aleatória",
+  chave: "balbueno2027pesq.indep@gmail.com",
+  tipoChave: "E-mail",
   beneficiario: "Emerson Balbueno Teles",
   qrImagem: "",
   mensagem:
