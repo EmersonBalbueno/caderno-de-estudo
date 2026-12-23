@@ -1,11 +1,11 @@
 /**
  * sw.js — Service Worker Offline-First com Isolamento Estrito de Escopo
- * Caderno de Estudo · v4.9.4 (cache v26)
+ * Caderno de Estudo · v4.9.5 (cache v27)
  * Autoria: Emerson Balbueno Teles
  */
 
-const CACHE_SHELL = "caderno-estudo-shell-v26";
-const CACHE_DATA = "caderno-estudo-data-v26";
+const CACHE_SHELL = "caderno-estudo-shell-v27";
+const CACHE_DATA = "caderno-estudo-data-v27";
 const CADERNO_CACHE_PREFIX = "caderno-estudo-";
 
 const SHELL_ASSETS = [
