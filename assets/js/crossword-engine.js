@@ -41,7 +41,7 @@ export function normalizarPalavraCruzada(raw) {
 /**
  * Motor determinístico de cruzamento 2D (sem colisões paralelas ilegais).
  */
-export function resolverGradeCruzada(termos, maxSize = 15) {
+export function resolverGradeCruzada(termos, maxSize = 15, { rotacao = 0 } = {}) {
   const limpos = [];
   const vistos = new Set();
 
@@ -62,6 +62,11 @@ export function resolverGradeCruzada(termos, maxSize = 15) {
   if (limpos.length === 0) return null;
 
   limpos.sort((a, b) => b.norm.length - a.norm.length || a.norm.localeCompare(b.norm));
+  if (rotacao > 0 && limpos.length > 2) {
+    const shift = rotacao % limpos.length;
+    const girados = [...limpos.slice(shift), ...limpos.slice(0, shift)];
+    limpos.splice(0, limpos.length, ...girados);
+  }
 
   const grid = new Map();
   const placed = [];
@@ -268,7 +273,7 @@ export function resolverGradeCruzada(termos, maxSize = 15) {
 /**
  * Extrai automaticamente termos + dicas a partir de qualquer baralho JSON importado.
  */
-export function extrairTermosDeBaralho(deckData) {
+export function extrairTermosDeBaralho(deckData, excluirPalavras = null) {
   if (!deckData || !Array.isArray(deckData.cartas)) return { termos: [], curada: false };
 
   if (Array.isArray(deckData.cruzadas) && deckData.cruzadas.length >= 4) {
@@ -284,7 +289,13 @@ export function extrairTermosDeBaralho(deckData) {
       .filter((item) => item.palavra.length >= 3 && item.palavra.length <= 15 && item.dica.length >= 8);
 
     if (validos.length >= 4) {
-      return { termos: validos, curada: true };
+      if (excluirPalavras && excluirPalavras.size > 0) {
+        const ined = validos.filter((t) => !excluirPalavras.has(t.palavra));
+        const repet = validos.filter((t) => excluirPalavras.has(t.palavra));
+        const ordenados = ined.length >= 4 ? [...ined, ...repet] : [...ined, ...repet.reverse()];
+        return { termos: ordenados, curada: true, temIneditas: ined.length >= 4 };
+      }
+      return { termos: validos, curada: true, temIneditas: true };
     }
   }
 
@@ -300,6 +311,7 @@ export function extrairTermosDeBaralho(deckData) {
 
   const candidatos = [];
   const usados = new Set();
+  const evitar = excluirPalavras instanceof Set ? excluirPalavras : new Set();
   const maxFreqIdeal = Math.max(2, Math.floor(deckData.cartas.length / 5));
 
   for (const c of deckData.cartas) {
@@ -348,6 +360,7 @@ export function extrairTermosDeBaralho(deckData) {
         if (frase.length >= 45 && frase.length <= 215) score += 16;
         else if (frase.length > 260) score -= 18;
 
+        if (evitar.has(norm)) score -= 45;
         if (!melhor || score > melhor.score) {
           melhor = { score, original: tk, norm, frase };
         }
@@ -407,12 +420,18 @@ function criarEl(tag, { className, text, attrs } = {}, children = []) {
 }
 
 export class CrosswordModule {
-  constructor({ mostrarToast, a11y, getCatalogo, carregarBaralhoCompleto, onFicharTermo }) {
+  constructor({ mostrarToast, a11y, getCatalogo, carregarBaralhoCompleto, onFicharTermo, onIncluirMaisConteudo, onAbrirGuiaAlimentar, onMigrarOutroAssunto }) {
     this._toast = mostrarToast;
     this._a11y = a11y;
     this._getCatalogo = getCatalogo;
     this._carregarBaralhoCompleto = carregarBaralhoCompleto;
     this._onFicharTermo = onFicharTermo;
+    this._onIncluirMaisConteudo = onIncluirMaisConteudo;
+    this._onAbrirGuiaAlimentar = onAbrirGuiaAlimentar;
+    this._onMigrarOutroAssunto = onMigrarOutroAssunto;
+    this._variacaoPorId = {};
+    this._palavrasVistasPorAssunto = {};
+    this._puzzlesConcluidosIds = new Set();
 
     this._curadas = [];
     this._puzzleAtual = null;
@@ -450,6 +469,11 @@ export class CrosswordModule {
       btnLimpar: document.getElementById("btn-cw-limpar"),
       bannerConcluida: document.getElementById("cw-banner-concluida"),
       textoConcluida: document.getElementById("cw-texto-concluida"),
+      perguntaConcluida: document.getElementById("cw-pergunta-concluida"),
+      btnNovaMesmoAssunto: document.getElementById("btn-cw-nova-mesmo-assunto"),
+      btnIncluirConteudo: document.getElementById("btn-cw-incluir-conteudo"),
+      btnGuiaMaisConteudo: document.getElementById("btn-cw-guia-mais-conteudo"),
+      btnMigrarAssunto: document.getElementById("btn-cw-migrar-assunto"),
       fonteAtivaBox: document.getElementById("cw-fonte-ativa"),
       fonteAtivaTexto: document.getElementById("cw-fonte-ativa-texto"),
       btnFicharTermo: document.getElementById("btn-cw-fichar")
@@ -534,6 +558,23 @@ export class CrosswordModule {
     d.btnRevelarPalavra.addEventListener("click", () => this._revelarPalavraAtiva());
     d.btnLimpar.addEventListener("click", () => this._limparGrade());
 
+    d.btnNovaMesmoAssunto?.addEventListener("click", () => this._oferecerNovaGradeMesmoAssunto());
+    d.btnIncluirConteudo?.addEventListener("click", () => {
+      if (typeof this._onIncluirMaisConteudo === "function") {
+        this._onIncluirMaisConteudo(this._puzzleAtual?.disciplina || "");
+      }
+    });
+    d.btnGuiaMaisConteudo?.addEventListener("click", () => {
+      if (typeof this._onAbrirGuiaAlimentar === "function") {
+        this._onAbrirGuiaAlimentar();
+      }
+    });
+    d.btnMigrarAssunto?.addEventListener("click", () => {
+      if (typeof this._onMigrarOutroAssunto === "function") {
+        this._onMigrarOutroAssunto();
+      }
+    });
+
     d.btnFicharTermo.addEventListener("click", () => {
       const p = this._obterPalavraAtiva();
       if (!p) return;
@@ -569,7 +610,7 @@ export class CrosswordModule {
     return true;
   }
 
-  async gerarDeBaralhoPorId(deckId) {
+  async gerarDeBaralhoPorId(deckId, { variacao = 0, excluirPalavras = null } = {}) {
     if (!deckId) {
       this._toast("Selecione um baralho da Estante para gerar a cruzada.");
       return false;
@@ -580,14 +621,17 @@ export class CrosswordModule {
       this._toast("Não foi possível carregar este baralho.");
       return false;
     }
-    const { termos, curada } = extrairTermosDeBaralho(deckData);
+    const { termos, curada } = extrairTermosDeBaralho(deckData, excluirPalavras);
     if (termos.length < 3) {
       this._toast("Este baralho tem poucas cartas com termos definíveis para gerar cruzadas (mínimo 3).");
       return false;
     }
+    const sufixoVar = variacao > 0 ? `-v${variacao + 1}` : "";
     const puzzleDinamico = {
-      id: `cw-deck-${deckData.baralho.id}`,
-      titulo: `${curada ? "Cruzada Curada" : "Cruzada Automática"} · ${deckData.baralho.titulo}`,
+      id: `cw-deck-${deckData.baralho.id}${sufixoVar}`,
+      sourceDeckId: deckData.baralho.id,
+      rotacao: variacao,
+      titulo: `${curada ? "Cruzada Curada" : "Cruzada Automática"}${variacao > 0 ? ` (Grade #${variacao + 1})` : ""} · ${deckData.baralho.titulo}`,
       disciplina: deckData.baralho.disciplina,
       nivel: curada
         ? `Curada no baralho · ${termos.length} termos`
@@ -596,15 +640,101 @@ export class CrosswordModule {
     };
     this.carregarPuzzle(puzzleDinamico);
     this._toast(
-      curada
-        ? "Cruzada curada do baralho carregada!"
-        : "Cruzada automática gerada! Preencha o termo oculto (______) de cada pista."
+      variacao > 0
+        ? `Nova grade (#${variacao + 1}) gerada para ${deckData.baralho.disciplina}!`
+        : curada
+          ? "Cruzada curada do baralho carregada!"
+          : "Cruzada automática gerada! Preencha o termo oculto (______) de cada pista."
     );
     return true;
   }
 
+  _normalizarDisciplina(d) {
+    return String(d || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+  }
+
+  _encontrarProximoMesmoAssunto() {
+    if (!this._puzzleAtual) return null;
+    const discAlvo = this._normalizarDisciplina(this._puzzleAtual.disciplina);
+    const idAtual = this._puzzleAtual.id;
+    const deckAtual = this._puzzleAtual.sourceDeckId || this._puzzleAtual.baralhoId || "";
+
+    // 1. Outra cruzada curada da mesma disciplina ainda não concluída
+    const outraCurada = this._curadas.find(
+      (p) => p.id !== idAtual && !this._puzzlesConcluidosIds.has(p.id) && this._normalizarDisciplina(p.disciplina) === discAlvo
+    );
+    if (outraCurada) {
+      return { tipo: "curada", alvo: outraCurada, rotulo: `Próxima grade do assunto: ${outraCurada.titulo}` };
+    }
+
+    // 2. Outro baralho da mesma disciplina na Estante
+    const cat = this._getCatalogo();
+    const outroDeck = cat.find(
+      (b) => b.id !== deckAtual && !this._puzzlesConcluidosIds.has(`cw-deck-${b.id}`) && this._normalizarDisciplina(b.disciplina) === discAlvo
+    );
+    if (outroDeck) {
+      return { tipo: "outro_deck", alvo: outroDeck, rotulo: `Nova grade do assunto (${outroDeck.titulo})` };
+    }
+
+    // 3. Nova grade variada a partir do mesmo baralho ou mesma lista de termos
+    if (deckAtual) {
+      return { tipo: "variacao_deck", deckId: deckAtual, rotulo: "Gerar nova grade deste mesmo assunto" };
+    }
+    return { tipo: "variacao_curada", rotulo: "Gerar nova grade embaralhada deste assunto" };
+  }
+
+  async _oferecerNovaGradeMesmoAssunto() {
+    if (!this._puzzleAtual) return;
+    const discKey = this._normalizarDisciplina(this._puzzleAtual.disciplina) || "geral";
+    if (!this._palavrasVistasPorAssunto[discKey]) {
+      this._palavrasVistasPorAssunto[discKey] = new Set();
+    }
+    for (const w of this._grade?.palavras || []) {
+      this._palavrasVistasPorAssunto[discKey].add(w.norm);
+    }
+
+    const proximo = this._encontrarProximoMesmoAssunto();
+    if (!proximo) return;
+
+    if (proximo.tipo === "curada") {
+      this._dom.selectPuzzle.value = proximo.alvo.id;
+      this.carregarPuzzle(proximo.alvo);
+      this._toast(`Nova grade do mesmo assunto carregada: ${proximo.alvo.titulo}`);
+      return;
+    }
+
+    if (proximo.tipo === "outro_deck") {
+      await this.gerarDeBaralhoPorId(proximo.alvo.id);
+      return;
+    }
+
+    if (proximo.tipo === "variacao_deck") {
+      const proxVar = (this._variacaoPorId[proximo.deckId] || 0) + 1;
+      this._variacaoPorId[proximo.deckId] = proxVar;
+      await this.gerarDeBaralhoPorId(proximo.deckId, {
+        variacao: proxVar,
+        excluirPalavras: this._palavrasVistasPorAssunto[discKey]
+      });
+      return;
+    }
+
+    // Nova disposição espacial da cruzada curada atual (limpa progresso para novo desafio)
+    const baseId = String(this._puzzleAtual.baseId || this._puzzleAtual.id);
+    const proxVar = (this._variacaoPorId[baseId] || 0) + 1;
+    this._variacaoPorId[baseId] = proxVar;
+    const novaGrade = {
+      ...this._puzzleAtual,
+      baseId,
+      id: `${baseId}-v${proxVar + 1}`,
+      rotacao: proxVar,
+      titulo: `${String(this._puzzleAtual.titulo).replace(/ \(Grade #\d+\)$/, "")} (Grade #${proxVar + 1})`
+    };
+    this.carregarPuzzle(novaGrade);
+    this._toast(`Nova disposição de grade (#${proxVar + 1}) criada para ${this._puzzleAtual.disciplina}!`);
+  }
+
   carregarPuzzle(puzzle) {
-    const grade = resolverGradeCruzada(puzzle.termos, 15);
+    const grade = resolverGradeCruzada(puzzle.termos, 15, { rotacao: Number(puzzle.rotacao) || 0 });
     if (!grade || grade.palavras.length === 0) {
       this._toast("Não foi possível montar uma grade válida com os termos fornecidos.");
       return;
@@ -968,7 +1098,19 @@ export class CrosswordModule {
     const concluida = total > 0 && resolvidas === total;
     this._dom.bannerConcluida.hidden = !concluida;
     if (concluida) {
-      this._dom.textoConcluida.textContent = `Você dominou todas as ${total} palavras deste desafio com ${this._ajudasUsadas} ajuda(s) usada(s).`;
+      if (this._puzzleAtual?.id) this._puzzlesConcluidosIds.add(this._puzzleAtual.id);
+      const discAtual = this._puzzleAtual?.disciplina || "este assunto";
+      const prox = this._encontrarProximoMesmoAssunto();
+      this._dom.textoConcluida.textContent = `Parabéns! Você completou todas as ${total} palavras de "${discAtual}" com ${this._ajudasUsadas} ajuda(s) usada(s).`;
+      if (this._dom.perguntaConcluida) {
+        const temOutroConteudoMesmo = prox && (prox.tipo === "curada" || prox.tipo === "outro_deck");
+        this._dom.perguntaConcluida.textContent = temOutroConteudoMesmo
+          ? `Encontramos outro conteúdo de "${discAtual}" disponível! Deseja abrir uma nova grade deste mesmo assunto, incluir mais material dele ou migrar para outro assunto?`
+          : `Deseja gerar uma nova grade de "${discAtual}", incluir mais conteúdo deste mesmo assunto (.json) ou migrar para outro assunto?`;
+      }
+      if (this._dom.btnNovaMesmoAssunto && prox) {
+        this._dom.btnNovaMesmoAssunto.textContent = prox.rotulo;
+      }
     }
   }
 

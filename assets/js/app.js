@@ -7,6 +7,7 @@ import {
   saveImportedDeck,
   removeImportedDeck,
   validarBaralhoJSON,
+  auditarVeracidadeBaralho,
   criarModeloJSON,
   getErrorLog,
   registrarCausaErro,
@@ -417,7 +418,23 @@ const crossword = new CrosswordModule({
   a11y,
   getCatalogo: () => state.catalogo,
   carregarBaralhoCompleto: carregarBaralhoCompletoPorId,
-  onFicharTermo: (payload) => workspace.adicionarNotaRapidaDaCarta(payload)
+  onFicharTermo: (payload) => workspace.adicionarNotaRapidaDaCarta(payload),
+  onIncluirMaisConteudo: (disciplina) => {
+    mostrarToast(
+      disciplina
+        ? `Selecione um arquivo .json com mais cartas de "${disciplina}" para adicionar à Estante e às Cruzadas.`
+        : "Selecione um arquivo .json com mais conteúdo para adicionar."
+    );
+    dom.inputImportarJson.click();
+  },
+  onAbrirGuiaAlimentar: () => {
+    selecionarAba("guia");
+    selecionarSubAbaGuia("alimentar");
+    mostrarToast("Copie o Prompt Mestre abaixo para gerar mais cartas e cruzadas deste assunto com fidelidade às fontes.");
+  },
+  onMigrarOutroAssunto: () => {
+    abrirSeletorConteudo("cruzadas");
+  }
 });
 
 
@@ -888,12 +905,12 @@ function abrirSeletorConteudo(modulo, openerEl) {
   dom.btnFecharSeletorConteudo.focus();
 }
 
-/* --- NOTA TÉCNICA SOBRE O IDEALIZADOR --- */
+/* --- SOBRE EMERSON BALBUENO TELES --- */
 function abrirModalAutor(openerEl) {
   fecharMenuHamburguer();
   autorLastOpener = openerEl || document.activeElement || null;
 
-  dom.autorModalEyebrow.textContent = AUTOR_CONFIG.titulo || "Nota Técnica sobre o Idealizador";
+  dom.autorModalEyebrow.textContent = AUTOR_CONFIG.titulo || "Sobre Emerson Balbueno Teles";
   dom.autorModalTitulo.textContent = AUTOR_CONFIG.nome || "Emerson Balbueno Teles";
   dom.autorModalSubtitulo.textContent = AUTOR_CONFIG.formacao || "Graduando em Biblioteconomia";
   dom.autorModalNota.textContent = AUTOR_CONFIG.notaTecnica || "";
@@ -2303,16 +2320,22 @@ function inicializarEventosGlobais() {
       }
       const totalC = Array.isArray(parsed.cartas) ? parsed.cartas.length : 0;
       const temCruzadaCurada = Array.isArray(parsed.cruzadas) && parsed.cruzadas.length >= 4;
+      const audDeck = auditarVeracidadeBaralho(parsed);
+      const seloFonte =
+        audDeck.pctRastreavel === 100
+          ? "100% com fonte e localização rastreáveis"
+          : `${audDeck.completas}/${totalC} com localização e trecho — confira no Vide Verso`;
+
       if (totalC > 55 || texto.length > 350000) {
         mostrarToast(
-          `Baralho "${parsed.baralho.titulo}" importado (${totalC} cartas). Dica: para revisão mais ágil e economia de espaço local, prefira dividir apostilas longas em blocos de 25 a 40 cartas.`
+          `Baralho "${parsed.baralho.titulo}" importado (${totalC} cartas · ${seloFonte}). Dica: prefira blocos de 25 a 40 cartas.`
         );
       } else if (temCruzadaCurada) {
         mostrarToast(
-          `Baralho "${parsed.baralho.titulo}" importado com ${totalC} cartas + cruzada curada pronta!`
+          `Baralho "${parsed.baralho.titulo}" importado (${totalC} cartas + cruzada curada · ${seloFonte}).`
         );
       } else {
-        mostrarToast(`Baralho "${parsed.baralho.titulo}" importado com sucesso (${totalC} cartas).`);
+        mostrarToast(`Baralho "${parsed.baralho.titulo}" importado (${totalC} cartas · ${seloFonte}).`);
       }
       await carregarCatalogo();
       crossword.recarregarDoStorage();

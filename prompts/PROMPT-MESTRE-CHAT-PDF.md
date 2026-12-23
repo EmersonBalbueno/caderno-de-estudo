@@ -141,3 +141,11 @@ Regras para `"cruzadas"`:
 - `exibicao`: grafia correta em maiúsculas com acentos (ex.: `PARÁFRASE`).
 - `dica`: definição objetiva, completa (1 frase inteira, **sem reticências `...`**) e que **nunca contenha a própria palavra-resposta**.
 - **Arquivos extensos (+25 páginas ou apostilas):** divida o material em **blocos modulares** de 15 a 35 páginas (25 a 40 cartas + 12 a 15 cruzadas por arquivo `.json`) para manter precisão documental e desempenho offline.
+
+
+---
+
+## Protocolo Obrigatório de Veracidade e Fidelidade às Fontes (Quiz, Simulado e Cruzadas)
+- **Zero invenção:** jamais fabrique citações, números, datas, nomes de autores, artigos de lei ou páginas que não estejam comprovadamente presentes na fonte anexada.
+- **Alternativas e gabarito 100% verificáveis:** as 4 alternativas (`A`, `B`, `C`, `D`) devem ser distintas entre si, sem ambiguidade, com apenas 1 resposta inequivocamente correta sustentada pela fonte.
+- **Rastreabilidade integral obrigatória:** preencha `verso.fonteArtigo.referencia`, `verso.fonteArtigo.localizacao` (capítulo/seção/página exata), `verso.fonteArtigo.trechoOriginal` e `verso.fonteArtigo.tipoTrecho` (`"literal"` ou `"sintese_fiel"`) em **100% das cartas**, pois o **Modo Rigor Documental** do Simulado bloqueia questões sem fonte verificável.

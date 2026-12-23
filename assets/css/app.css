@@ -3548,7 +3548,7 @@ html[data-contrast="high"] .guia-table td {
 
 
 /* =====================================================================
-   v4.8 — VISIBILIDADE DO MENU HAMBÚRGUER, SELETOR DE CONTEÚDO & SOBRE O IDEALIZADOR
+   v4.8 — VISIBILIDADE DO MENU HAMBÚRGUER, SELETOR DE CONTEÚDO & SOBRE EMERSON BALBUENO TELES
    ===================================================================== */
 .btn-hamburger .gold-ic-chip {
   background: #141922;
@@ -4573,6 +4573,111 @@ html[data-contrast="high"] #tela-cruzadas #btn-cw-limpar {
   background: #000000 !important;
   color: #FFE600 !important;
   border: 2px solid #FFE600 !important;
+}
+
+
+/* =====================================================================
+   v4.9.4 — PÓS-CONCLUSÃO DAS CRUZADAS & CONTROLE DE VERACIDADE NO SIMULADO
+   ===================================================================== */
+.cw-complete-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 14px 16px;
+}
+
+.cw-complete-card[hidden] {
+  display: none !important;
+}
+
+.cw-complete-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cw-complete-question {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.48;
+  color: var(--text-primary);
+}
+
+.cw-complete-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sim-rigor-box {
+  margin: var(--space-3) 0;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-surface);
+  border: 1.25px solid var(--gold-border);
+  border-left: 4px solid var(--accent-primary);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.sim-veracidade-banner {
+  margin: var(--space-3) 0 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--status-correct-bg);
+  border: 1.25px solid var(--status-correct);
+  color: var(--status-correct);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.48;
+}
+
+.sim-veracidade-banner[hidden] {
+  display: none !important;
+}
+
+.sim-erros-box {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+}
+
+.sim-erros-title {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-warm);
+}
+
+.sim-erros-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+html[data-contrast="high"] .sim-rigor-box,
+html[data-contrast="high"] .sim-veracidade-banner,
+html[data-contrast="high"] .sim-erros-box {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #FFE600 !important;
+}
+
+html[data-contrast="high"] .sim-erros-title,
+html[data-contrast="high"] .sim-veracidade-banner {
+  color: #FFE600 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

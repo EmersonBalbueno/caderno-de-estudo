@@ -1,5 +1,5 @@
 import { exportarSimuladoPDF } from "./pdf-export.js";
-import { getDeckProgress, saveCardProgress } from "./storage.js";
+import { auditarVeracidadeCarta, getDeckProgress, saveCardProgress } from "./storage.js";
 
 function criarEl(tag, { className, text, attrs } = {}, children = []) {
   const el = document.createElement(tag);
@@ -59,6 +59,8 @@ export class ExamModule {
       listaBaralhos: document.getElementById("sim-lista-baralhos"),
       selectQtd: document.getElementById("sim-select-qtd"),
       selectTempo: document.getElementById("sim-select-tempo"),
+      checkRigor: document.getElementById("sim-check-rigor"),
+      veracidadeBanner: document.getElementById("sim-veracidade-banner"),
       btnIniciar: document.getElementById("btn-sim-iniciar"),
 
       relogio: document.getElementById("sim-relogio"),
@@ -125,7 +127,7 @@ export class ExamModule {
     for (const chk of checks) {
       chk.checked = alvo.has(chk.value);
     }
-    this._mostrarEstado("config");
+    this._mostrarEstado("CONFIG");
   }
 
   pararTimerSeAtivo() {
@@ -202,24 +204,47 @@ export class ExamModule {
       return;
     }
 
+    const exigirRigor = this._dom.checkRigor ? Boolean(this._dom.checkRigor.checked) : true;
     const pool = [];
+    let bloqueadasIntegridade = 0;
+    let filtradasSemFonte = 0;
+
     for (const id of selecionados) {
       const deckData = await this._carregarBaralhoCompleto(id);
       if (!deckData || !Array.isArray(deckData.cartas)) continue;
       for (const carta of deckData.cartas) {
+        const audit = auditarVeracidadeCarta(carta, deckData.baralho);
+        if (!audit.integra) {
+          bloqueadasIntegridade += 1;
+          continue;
+        }
+        if (exigirRigor && !audit.completa) {
+          filtradasSemFonte += 1;
+          continue;
+        }
         pool.push({
           deckId: deckData.baralho.id,
           deckTitulo: deckData.baralho.titulo,
           disciplina: deckData.baralho.disciplina,
+          audit,
           carta
         });
       }
     }
 
     if (pool.length === 0) {
-      this._toast("Não foi possível carregar questões dos baralhos selecionados.");
+      this._toast(
+        filtradasSemFonte > 0
+          ? "Nenhuma questão atendeu ao Modo Rigor Documental (fonte + página + trecho). Desmarque o filtro ou complete as fontes do baralho."
+          : "Nenhuma questão íntegra pôde ser carregada dos baralhos selecionados."
+      );
       return;
     }
+    this._auditoriaInicio = {
+      exigirRigor,
+      bloqueadasIntegridade,
+      filtradasSemFonte
+    };
 
     const qtdSel = Number(this._dom.selectQtd.value) || 0;
     const embaralhadas = embaralhar(pool);
@@ -249,7 +274,14 @@ export class ExamModule {
 
     this._mostrarEstado("ATIVO");
     this._renderQuestaoAtiva();
-    this._toast(`Simulado iniciado com ${this._questoes.length} questões. Boa prova!`);
+    const extras = [];
+    if (bloqueadasIntegridade > 0) extras.push(`${bloqueadasIntegridade} com defeito de gabarito bloqueada(s)`);
+    if (filtradasSemFonte > 0) extras.push(`${filtradasSemFonte} sem fonte completa filtrada(s)`);
+    this._toast(
+      extras.length > 0
+        ? `Simulado iniciado com ${this._questoes.length} questões verificadas (${extras.join("; ")}).`
+        : `Simulado iniciado com ${this._questoes.length} questões com fontes verificadas. Boa prova!`
+    );
   }
 
   _atualizarRelogio() {
@@ -385,10 +417,28 @@ export class ExamModule {
       );
     }
 
-    // Revisão comentada questão a questão (com Vide Verso)
+    // Selo de Auditoria de Veracidade e Rastreabilidade do Simulado
+    if (this._dom.veracidadeBanner) {
+      let completasCount = 0;
+      let literaisCount = 0;
+      let sintesesCount = 0;
+      for (const it of itens) {
+        const aud = it.audit || auditarVeracidadeCarta(it.carta);
+        if (aud.completa) completasCount += 1;
+        if (aud.tipoTrecho === "literal") literaisCount += 1;
+        else if (aud.tipoTrecho === "sintese_fiel") sintesesCount += 1;
+      }
+      const pctRast = total > 0 ? Math.round((completasCount / total) * 100) : 0;
+      this._dom.veracidadeBanner.hidden = false;
+      this._dom.veracidadeBanner.textContent =
+        `Controle de Veracidade & Fontes Fiéis: ${completasCount}/${total} questões (${pctRast}%) com gabarito validado, justificativa e rastreabilidade documental completa (${literaisCount} citação(ões) literal(is) · ${sintesesCount} síntese(s) fiel(is)). Confira cada fonte no Vide Verso abaixo.`;
+    }
+
+    // Revisão comentada questão a questão (com Vide Verso completo e erros das demais)
     this._dom.revisaoLista.replaceChildren();
     itens.forEach((it, i) => {
       const c = it.carta;
+      const aud = it.audit || auditarVeracidadeCarta(c);
       const statusTxt = it.acertou
         ? "✓ Acertou"
         : it.escolha
@@ -398,10 +448,19 @@ export class ExamModule {
       const trecho = c.verso?.fonteArtigo?.trechoOriginal || "";
       const ref = c.verso?.fonteArtigo?.referencia || "";
       const loc = c.verso?.fonteArtigo?.localizacao || "";
+      const tipoLabel =
+        aud.tipoTrecho === "literal"
+          ? "Citação literal da fonte"
+          : aud.tipoTrecho === "sintese_fiel"
+            ? "Síntese fiel à fonte"
+            : aud.completa
+              ? "Fonte rastreável"
+              : "Conferir no original";
 
       const filhos = [
         criarEl("div", { className: "sim-rev-head" }, [
           criarEl("span", { className: "badge badge-discipline", text: `Q${i + 1} · ${it.disciplina} (${c.codigo})` }),
+          criarEl("span", { className: "badge badge-period", text: tipoLabel }),
           criarEl("span", { className: it.acertou ? "badge sim-badge-ok" : "badge badge-review", text: statusTxt })
         ]),
         criarEl("p", { className: "sim-rev-q", text: c.enunciado }),
@@ -409,11 +468,37 @@ export class ExamModule {
         criarEl("p", { className: "note-body", text: c.verso?.justificativaCorreta || "" })
       ];
 
+      // Motivo do erro das demais alternativas (reforça o rigor didático no Simulado)
+      const errosMapa = c.verso?.errosDasDemais;
+      if (errosMapa && typeof errosMapa === "object") {
+        const itensErro = [];
+        for (const letra of ["A", "B", "C", "D"]) {
+          if (letra === it.gab) continue;
+          const desc = String(errosMapa[letra] || "").trim();
+          if (desc) {
+            itensErro.push(
+              criarEl("li", {}, [
+                criarEl("strong", { text: `(${letra}) ` }),
+                document.createTextNode(desc)
+              ])
+            );
+          }
+        }
+        if (itensErro.length > 0) {
+          filhos.push(
+            criarEl("div", { className: "sim-erros-box" }, [
+              criarEl("p", { className: "sim-erros-title", text: "Por que as demais alternativas estão incorretas:" }),
+              criarEl("ul", { className: "sim-erros-list" }, itensErro)
+            ])
+          );
+        }
+      }
+
       if (trecho) {
         filhos.push(criarEl("blockquote", { className: "vide-verso-quote", text: `“${trecho}”` }));
       }
       if (ref || loc) {
-        filhos.push(criarEl("p", { className: "trace-loc", text: `§ ${[ref, loc].filter(Boolean).join(" · ")}` }));
+        filhos.push(criarEl("p", { className: "trace-loc", text: `§ Fonte fiel: ${[ref, loc].filter(Boolean).join(" · ")}` }));
       }
 
       this._dom.revisaoLista.appendChild(

@@ -1,12 +1,12 @@
 /**
- * Guardião de Integridade & Isolamento de Escopo — Caderno de Estudo (v4.9.3)
+ * Guardião de Integridade & Isolamento de Escopo — Caderno de Estudo (v4.9.4)
  * - Verifica a identidade oficial do aplicativo (`data-app-id="caderno-de-estudo"`).
  * - Elimina automaticamente Service Workers intrusos e caches externos presos no escopo do Caderno,
  *   preservando integralmente outros aplicativos na mesma origem (ex.: /trilha-da-informacao-ufpb/).
  */
 
 export const CADERNO_APP_ID = "caderno-de-estudo";
-const CURRENT_CACHES = new Set(["caderno-estudo-shell-v25", "caderno-estudo-data-v25"]);
+const CURRENT_CACHES = new Set(["caderno-estudo-shell-v26", "caderno-estudo-data-v26"]);
 const CADERNO_CACHE_PREFIX = "caderno-estudo-";
 
 export function iniciarGuardiaoIntegridade() {

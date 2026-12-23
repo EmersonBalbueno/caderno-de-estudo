@@ -335,7 +335,7 @@ export function limparErrorLog() {
 /* --- BACKUP PORTÁTIL COMPLETO --- */
 export function exportarBackupCompleto() {
   return {
-    backupVersion: "4.9.3",
+    backupVersion: "4.9.4",
     exportadoEm: new Date().toISOString(),
     app: "Caderno de Estudo",
     appId: "caderno-de-estudo",
@@ -490,6 +490,23 @@ export function validarBaralhoJSON(data) {
       }
       if (!c.quiz || !validKeys.has(c.quiz.gabarito)) {
         erros.push(`${prefix}: 'quiz.gabarito' deve ser A, B, C ou D.`);
+      } else if (c.quiz.alternativas) {
+        const textosNorm = ["A", "B", "C", "D"]
+          .map((k) => String(c.quiz.alternativas[k] || "").trim().toLowerCase().replace(/\s+/g, " "))
+          .filter(Boolean);
+        if (textosNorm.length === 4 && new Set(textosNorm).size < 4) {
+          erros.push(`${prefix}: existem alternativas duplicadas (trava de veracidade do gabarito).`);
+        }
+        if (Array.isArray(c.quiz.eliminarNo5050)) {
+          if (c.quiz.eliminarNo5050.includes(c.quiz.gabarito)) {
+            erros.push(`${prefix}: 'quiz.eliminarNo5050' não pode conter a letra do gabarito.`);
+          }
+        }
+        if (c.verso && c.verso.errosDasDemais && typeof c.verso.errosDasDemais === "object" && !Array.isArray(c.verso.errosDasDemais)) {
+          if (Object.prototype.hasOwnProperty.call(c.verso.errosDasDemais, c.quiz.gabarito)) {
+            erros.push(`${prefix}: 'verso.errosDasDemais' não pode listar a letra do gabarito como erro.`);
+          }
+        }
       }
       if (!c.ajudas || typeof c.ajudas.dicaConceitual !== "string" || typeof c.ajudas.pistaArtigo !== "string") {
         erros.push(`${prefix}: 'ajudas.dicaConceitual' e 'ajudas.pistaArtigo' são obrigatórios.`);
@@ -530,6 +547,93 @@ export function validarBaralhoJSON(data) {
   }
 
   return { valido: erros.length === 0, erros };
+}
+
+
+/**
+ * Audita rigor de veracidade e rastreabilidade documental de uma única carta.
+ * - `integra`: gabarito consistente, 4 alternativas distintas, justificativa e referência presentes.
+ * - `completa`: além de íntegra, possui localização (página/seção/capítulo) e trecho da fonte (`literal` ou `sintese_fiel`).
+ */
+export function auditarVeracidadeCarta(carta, baralhoMeta = null) {
+  const problemas = [];
+  const avisos = [];
+  const validKeys = new Set(["A", "B", "C", "D"]);
+
+  if (!carta || typeof carta !== "object") {
+    return { integra: false, completa: false, problemas: ["Estrutura da carta inválida."], avisos: [], tipoTrecho: null };
+  }
+
+  const gab = carta.quiz?.gabarito;
+  const alts = carta.quiz?.alternativas || {};
+  if (!validKeys.has(gab)) {
+    problemas.push("Gabarito inválido (esperado A, B, C ou D).");
+  } else {
+    const vals = ["A", "B", "C", "D"].map((k) => String(alts[k] || "").trim());
+    if (vals.some((v) => !v)) {
+      problemas.push("Alternativa vazia ou ausente.");
+    } else if (new Set(vals.map((v) => v.toLowerCase().replace(/\s+/g, " "))).size < 4) {
+      problemas.push("Alternativas duplicadas detectadas.");
+    }
+    if (Array.isArray(carta.quiz?.eliminarNo5050) && carta.quiz.eliminarNo5050.includes(gab)) {
+      problemas.push("Ajuda 50/50 elimina o próprio gabarito.");
+    }
+    if (carta.verso?.errosDasDemais && Object.prototype.hasOwnProperty.call(carta.verso.errosDasDemais, gab)) {
+      problemas.push("Gabarito listado por engano em errosDasDemais.");
+    }
+  }
+
+  const just = String(carta.verso?.justificativaCorreta || "").trim();
+  if (just.length < 10) {
+    problemas.push("Justificativa oficial ausente ou insuficiente.");
+  }
+
+  const fa = carta.verso?.fonteArtigo || {};
+  const ref = String(fa.referencia || baralhoMeta?.artigoBase?.referencia || "").trim();
+  const loc = String(fa.localizacao || "").trim();
+  const trecho = String(fa.trechoOriginal || "").trim();
+  const tipoTrecho = fa.tipoTrecho === "literal" || fa.tipoTrecho === "sintese_fiel" ? fa.tipoTrecho : null;
+
+  if (ref.length < 4) {
+    problemas.push("Referência da fonte ausente.");
+  }
+  if (!loc) {
+    avisos.push("Localização exata (capítulo/página/seção) não informada.");
+  }
+  if (trecho.length < 15) {
+    avisos.push("Trecho documental ausente no Vide Verso.");
+  }
+
+  const integra = problemas.length === 0;
+  const completa = integra && Boolean(loc) && trecho.length >= 15;
+  return { integra, completa, problemas, avisos, tipoTrecho, referencia: ref, localizacao: loc };
+}
+
+export function auditarVeracidadeBaralho(deckData) {
+  const cartas = Array.isArray(deckData?.cartas) ? deckData.cartas : [];
+  let integras = 0;
+  let completas = 0;
+  let literais = 0;
+  let sinteses = 0;
+  const pendentes = [];
+
+  for (const c of cartas) {
+    const res = auditarVeracidadeCarta(c, deckData?.baralho);
+    if (res.integra) integras += 1;
+    if (res.completa) completas += 1;
+    if (res.tipoTrecho === "literal") literais += 1;
+    else if (res.tipoTrecho === "sintese_fiel") sinteses += 1;
+    if (!res.completa) {
+      pendentes.push({
+        codigo: c?.codigo || c?.id || "?",
+        motivos: [...res.problemas, ...res.avisos]
+      });
+    }
+  }
+
+  const total = cartas.length;
+  const pctRastreavel = total > 0 ? Math.round((completas / total) * 100) : 0;
+  return { total, integras, completas, literais, sinteses, pctRastreavel, pendentes };
 }
 
 export function criarModeloJSON() {

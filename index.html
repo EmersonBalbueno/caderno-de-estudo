@@ -271,7 +271,7 @@
         <img class="brand-logo-slim" src="./assets/icons/icon.svg" alt="" width="34" height="34">
         <div>
           <h2 id="drawer-titulo" class="drawer-title">Menu do Caderno</h2>
-          <p class="drawer-subtitle">Emerson Balbueno Teles · v4.9.3</p>
+          <p class="drawer-subtitle">Emerson Balbueno Teles · v4.9.4</p>
         </div>
       </div>
       <button id="btn-fechar-menu" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar menu">✕</button>
@@ -794,8 +794,17 @@
           <progress id="cw-barra-progresso" class="progress-bar" value="0" max="100" aria-label="Progresso das palavras cruzadas"></progress>
         </div>
 
-        <div id="cw-banner-concluida" class="result-banner is-correct" hidden role="status">
-          <span id="cw-texto-concluida"></span>
+        <div id="cw-banner-concluida" class="result-banner is-correct cw-complete-card" hidden role="status">
+          <div class="cw-complete-copy">
+            <strong id="cw-texto-concluida"></strong>
+            <p id="cw-pergunta-concluida" class="cw-complete-question">Deseja iniciar uma nova grade deste mesmo assunto, incluir mais conteúdo ou migrar para outro assunto?</p>
+          </div>
+          <div class="cw-complete-actions">
+            <button id="btn-cw-nova-mesmo-assunto" class="btn btn-primary btn-sm" type="button">Nova grade deste assunto</button>
+            <button id="btn-cw-incluir-conteudo" class="btn btn-graphite-gold btn-sm" type="button">+ Incluir conteúdo deste assunto (.json)</button>
+            <button id="btn-cw-guia-mais-conteudo" class="btn btn-secondary btn-sm" type="button">Prompts p/ gerar mais</button>
+            <button id="btn-cw-migrar-assunto" class="btn btn-secondary btn-sm" type="button">Migrar para outro assunto →</button>
+          </div>
         </div>
 
         <div class="cw-active-clue hud-panel">
@@ -915,6 +924,13 @@
           </div>
         </div>
 
+        <div class="sim-rigor-box">
+          <label class="toggle-check">
+            <input id="sim-check-rigor" type="checkbox" checked>
+            <span><strong>Modo Rigor Documental (Veracidade &amp; Fontes Fiéis):</strong> inclui apenas questões com gabarito consistente, 4 alternativas distintas, justificativa e fonte/trecho rastreáveis ao assunto abordado.</span>
+          </label>
+        </div>
+
         <div class="form-actions">
           <button id="btn-sim-iniciar" class="btn btn-graphite-gold" type="button">
             <svg class="ic" aria-hidden="true"><use href="#ic-exam"></use></svg> Iniciar Simulado
@@ -967,6 +983,7 @@
           <p class="eyebrow">Boletim de Desempenho</p>
           <h3 id="sim-resumo-headline" class="panel-heading">Resultado do Simulado</h3>
           <div id="sim-resumo-stats" class="summary-stats"></div>
+          <p id="sim-veracidade-banner" class="sim-veracidade-banner" hidden role="status"></p>
           <div id="sim-boletim-disciplinas" class="sim-disc-list"></div>
           <div class="form-actions">
             <button id="btn-sim-enviar-erros" class="btn btn-wrong btn-sm" type="button" hidden>Enviar erros para revisão</button>
@@ -2115,7 +2132,7 @@
     </div>
   </div>
 
-  <!-- MODAL: NOTA TÉCNICA SOBRE O IDEALIZADOR -->
+  <!-- MODAL: SOBRE EMERSON BALBUENO TELES -->
   <div id="modal-autor" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="autor-modal-titulo">
     <div class="modal-card editorial-panel hud-frame autor-modal-card">
       <div class="cb-top-row">
@@ -2126,7 +2143,7 @@
             <h2 id="autor-modal-titulo" class="section-title">Emerson Balbueno Teles</h2>
           </div>
         </div>
-        <button id="btn-fechar-autor" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar nota sobre o idealizador">✕</button>
+        <button id="btn-fechar-autor" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar janela Sobre Emerson Balbueno Teles">✕</button>
       </div>
 
       <p id="autor-modal-subtitulo" class="autor-subtitle"></p>
@@ -2308,7 +2325,7 @@
 
   <footer class="app-footer">
     <p>
-      <strong>Caderno de Estudo</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.9.3 · WCAG · Offline. <button id="btn-autor-footer" class="footer-autor-btn" type="button">Sobre Emerson Balbueno Teles</button>
+      <strong>Caderno de Estudo</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.9.4 · WCAG · Offline. <button id="btn-autor-footer" class="footer-autor-btn" type="button">Sobre Emerson Balbueno Teles</button>
     </p>
   </footer>
 

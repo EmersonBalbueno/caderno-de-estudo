@@ -87,7 +87,7 @@
         "justificativaCorreta": "No contrato 1.0.0, 'verso.errosDasDemais' é opcional: quando ausente ou vazio, o bloco correspondente permanece oculto sem comprometer a validação ou a exibição do verso.",
         "fonteArtigo": {
           "referencia": "EXEMPLO (2026)",
-          "localizacao": null,
+          "localizacao": "Seção 1, p. 2",
           "trechoOriginal": "No contrato JSON 1.0.0, o campo verso.errosDasDemais é opcional: quando ausente, a interface oculta o bloco sem impedir a validação do baralho.",
           "tipoTrecho": "sintese_fiel"
         },
