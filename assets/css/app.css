@@ -3988,6 +3988,166 @@ html[data-contrast="high"] .reveal-pill-label {
   color: #FFE600 !important;
 }
 
+
+/* =====================================================================
+   v4.9.1 — EQUILÍBRIO DAS COLUNAS DAS CRUZADAS & REALCE DE NÚMEROS/SETAS
+   ===================================================================== */
+.cw-top-strip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.cw-clues-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.cw-clues-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.cw-clues-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.cw-clues-panel-head .panel-heading {
+  margin: 0;
+}
+
+@media (min-width: 960px) {
+  .cw-workspace {
+    grid-template-columns: minmax(0, 1.14fr) minmax(340px, 0.96fr);
+    align-items: stretch;
+    gap: var(--space-4);
+  }
+
+  .cw-board-col {
+    gap: var(--space-3);
+  }
+
+  .cw-clues-col {
+    position: relative;
+    min-height: 520px;
+  }
+
+  .cw-clues-inner {
+    position: absolute;
+    inset: 0;
+    gap: var(--space-3);
+  }
+
+  .cw-clues-panel {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  .cw-clues-panel .cw-clues-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+  }
+}
+
+.cw-toolbar {
+  align-items: center;
+}
+
+/* Selo de número + seta em alto destaque no canto superior esquerdo da célula */
+.cw-num {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 1.5px 4px 2px 3px;
+  border-bottom-right-radius: 5px;
+  background: #141C27;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: clamp(0.6rem, 0.92vw, 0.72rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cw-num-digit {
+  color: #FFFFFF;
+}
+
+.cw-num-arrow {
+  color: #FFD659;
+  font-size: 1.08em;
+  line-height: 1;
+}
+
+.cw-cell.is-word-active .cw-num {
+  background: #8C3818;
+}
+
+.cw-cell.is-word-active .cw-num-arrow {
+  color: #FFF0B8;
+}
+
+.cw-cell.is-cell-active .cw-num {
+  background: #0F4668;
+}
+
+.cw-cell.is-cell-active .cw-num-arrow {
+  color: #FFE666;
+}
+
+.cw-cell.is-ok .cw-num {
+  background: #0E5A38;
+}
+
+.cw-cell.is-ok .cw-num-arrow {
+  color: #D6FFE8;
+}
+
+.cw-input {
+  padding: 11px 0 0 1px;
+  font-size: clamp(0.82rem, 1.38vw, 1.08rem);
+}
+
+@media (max-width: 560px) {
+  .cw-num {
+    padding: 1px 2.5px 1.5px 2px;
+    font-size: 0.56rem;
+  }
+  .cw-input {
+    padding: 9px 0 0 0;
+    font-size: 0.8rem;
+  }
+}
+
+html[data-contrast="high"] .cw-num,
+html[data-contrast="high"] .cw-cell.is-word-active .cw-num,
+html[data-contrast="high"] .cw-cell.is-cell-active .cw-num,
+html[data-contrast="high"] .cw-cell.is-ok .cw-num {
+  background: #FFE600 !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+}
+
+html[data-contrast="high"] .cw-num-digit,
+html[data-contrast="high"] .cw-num-arrow {
+  color: #000000 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; transform: none !important; }
   .btn-pix-accent { animation: none !important; }

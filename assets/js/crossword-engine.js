@@ -440,6 +440,8 @@ export class CrosswordModule {
       gradeContainer: document.getElementById("cw-grade"),
       listaHorizontais: document.getElementById("cw-lista-h"),
       listaVerticais: document.getElementById("cw-lista-v"),
+      countHorizontais: document.getElementById("cw-count-h"),
+      countVerticais: document.getElementById("cw-count-v"),
       btnVerificar: document.getElementById("btn-cw-verificar"),
       btnRevelarLetra: document.getElementById("btn-cw-revelar-letra"),
       btnRevelar2: document.getElementById("btn-cw-revelar-2"),
@@ -800,11 +802,23 @@ export class CrosswordModule {
           },
           [
             cell.numero
-              ? criarEl("span", {
-                  className: "cw-num",
-                  text: `${cell.numero}${cell.startsH && cell.startsV ? "↘" : cell.startsH ? "→" : "↓"}`,
-                  attrs: { "aria-hidden": "true" }
-                })
+              ? criarEl(
+                  "span",
+                  {
+                    className: "cw-num",
+                    attrs: {
+                      "aria-hidden": "true",
+                      "data-dir": cell.startsH && cell.startsV ? "HV" : cell.startsH ? "H" : "V"
+                    }
+                  },
+                  [
+                    criarEl("span", { className: "cw-num-digit", text: String(cell.numero) }),
+                    criarEl("span", {
+                      className: "cw-num-arrow",
+                      text: cell.startsH && cell.startsV ? "↘" : cell.startsH ? "→" : "↓"
+                    })
+                  ]
+                )
               : null,
             inp
           ]
@@ -870,6 +884,8 @@ export class CrosswordModule {
     const d = this._dom;
     d.listaHorizontais.replaceChildren();
     d.listaVerticais.replaceChildren();
+    let totalH = 0;
+    let totalV = 0;
 
     for (const p of this._grade.palavras) {
       const btn = criarEl(
@@ -886,11 +902,15 @@ export class CrosswordModule {
       );
       btn.addEventListener("click", () => this._selecionarPalavraPorId(p.id));
       if (p.dir === "H") {
+        totalH += 1;
         d.listaHorizontais.appendChild(btn);
       } else {
+        totalV += 1;
         d.listaVerticais.appendChild(btn);
       }
     }
+    if (d.countHorizontais) d.countHorizontais.textContent = String(totalH);
+    if (d.countVerticais) d.countVerticais.textContent = String(totalV);
   }
 
   _atualizarDestaquesEProgresso() {

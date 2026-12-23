@@ -271,7 +271,7 @@
         <img class="brand-logo-slim" src="./assets/icons/icon.svg" alt="" width="34" height="34">
         <div>
           <h2 id="drawer-titulo" class="drawer-title">Menu do Caderno</h2>
-          <p class="drawer-subtitle">Emerson Balbueno Teles · v4.9.0</p>
+          <p class="drawer-subtitle">Emerson Balbueno Teles · v4.9.1</p>
         </div>
       </div>
       <button id="btn-fechar-menu" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar menu">✕</button>
@@ -782,43 +782,45 @@
         </div>
       </section>
 
+      <div class="cw-top-strip">
+        <div class="cw-status-card hud-panel">
+          <div class="cw-status-head">
+            <div>
+              <h3 id="cw-titulo-ativo" class="panel-heading">Palavras Cruzadas</h3>
+              <p id="cw-meta-ativo" class="cw-meta-sub"></p>
+            </div>
+            <span id="cw-progresso-label" class="badge badge-period">0 de 0 palavras</span>
+          </div>
+          <progress id="cw-barra-progresso" class="progress-bar" value="0" max="100" aria-label="Progresso das palavras cruzadas"></progress>
+        </div>
+
+        <div id="cw-banner-concluida" class="result-banner is-correct" hidden role="status">
+          <span id="cw-texto-concluida"></span>
+        </div>
+
+        <div class="cw-active-clue hud-panel">
+          <div class="cw-active-clue-top">
+            <span id="cw-dica-ativa-dir" class="cw-dir-pill">→ Horizontal</span>
+            <button id="btn-cw-trocar-dir" class="btn btn-ghost btn-sm" type="button">Trocar direção (Espaço)</button>
+          </div>
+          <p id="cw-dica-ativa-texto" class="cw-active-clue-text">Selecione uma célula ou pista para começar.</p>
+          <div id="cw-fonte-ativa" class="cw-source-strip" hidden>
+            <span id="cw-fonte-ativa-texto" class="cw-source-text"></span>
+            <button id="btn-cw-fichar" class="btn btn-ghost btn-sm" type="button">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-pen"></use></svg> Fichar termo
+            </button>
+          </div>
+        </div>
+      </div>
+
       <div class="cw-workspace">
         <div class="cw-board-col">
-          <div class="cw-status-card hud-panel">
-            <div class="cw-status-head">
-              <div>
-                <h3 id="cw-titulo-ativo" class="panel-heading">Palavras Cruzadas</h3>
-                <p id="cw-meta-ativo" class="cw-meta-sub"></p>
-              </div>
-              <span id="cw-progresso-label" class="badge badge-period">0 de 0 palavras</span>
-            </div>
-            <progress id="cw-barra-progresso" class="progress-bar" value="0" max="100" aria-label="Progresso das palavras cruzadas"></progress>
-          </div>
-
-          <div id="cw-banner-concluida" class="result-banner is-correct" hidden role="status">
-            <span id="cw-texto-concluida"></span>
-          </div>
-
-          <div class="cw-active-clue hud-panel">
-            <div class="cw-active-clue-top">
-              <span id="cw-dica-ativa-dir" class="cw-dir-pill">→ Horizontal</span>
-              <button id="btn-cw-trocar-dir" class="btn btn-ghost btn-sm" type="button">Trocar direção (Espaço)</button>
-            </div>
-            <p id="cw-dica-ativa-texto" class="cw-active-clue-text">Selecione uma célula ou pista para começar.</p>
-            <div id="cw-fonte-ativa" class="cw-source-strip" hidden>
-              <span id="cw-fonte-ativa-texto" class="cw-source-text"></span>
-              <button id="btn-cw-fichar" class="btn btn-ghost btn-sm" type="button">
-                <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-pen"></use></svg> Fichar termo
-              </button>
-            </div>
-          </div>
-
           <div class="cw-grid-chassis hud-frame">
             <span class="corner-ornament corner-tl" aria-hidden="true"></span>
             <span class="corner-ornament corner-tr" aria-hidden="true"></span>
             <span class="corner-ornament corner-bl" aria-hidden="true"></span>
             <span class="corner-ornament corner-br" aria-hidden="true"></span>
-            <p class="cw-grid-legend"><strong>Leitura da grade:</strong> números com <strong>→</strong> iniciam palavras Horizontais e com <strong>↓</strong> iniciam Verticais (<strong>↘</strong> inicia ambas). Quando uma palavra cruza outra, a célula compartilhada usa a mesma letra nas duas direções.</p>
+            <p class="cw-grid-legend"><strong>Leitura da grade:</strong> selos com <strong>→</strong> iniciam palavras Horizontais e com <strong>↓</strong> iniciam Verticais (<strong>↘</strong> inicia ambas). Quando duas palavras se cruzam, compartilham a mesma letra naquela célula.</p>
             <div class="cw-grid-scroll">
               <div id="cw-grade" class="cw-grid cw-cols-14" role="application" aria-label="Grade de palavras cruzadas"></div>
             </div>
@@ -832,25 +834,33 @@
               <span class="reveal-pill-label">
                 <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-bulb"></use></svg> Revelar:
               </span>
-              <button id="btn-cw-revelar-letra" class="btn btn-hint btn-sm reveal-pill-btn" type="button" aria-label="Revelar 1 letra da palavra ativa">+1 letra</button>
+              <button id="btn-cw-revelar-letra" class="btn btn-hint btn-sm reveal-pill-btn" type="button" aria-label="Revelar 1 letra da palavra ativa">+1</button>
               <button id="btn-cw-revelar-2" class="btn btn-hint btn-sm reveal-pill-btn" type="button" aria-label="Revelar 2 letras da palavra ativa">+2</button>
               <button id="btn-cw-revelar-3" class="btn btn-hint btn-sm reveal-pill-btn" type="button" aria-label="Revelar 3 letras da palavra ativa">+3</button>
             </div>
             <button id="btn-cw-revelar-palavra" class="btn btn-hint btn-sm" type="button">
-              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-bookmark"></use></svg> Revelar palavra
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-bookmark"></use></svg> Palavra
             </button>
-            <button id="btn-cw-limpar" class="btn btn-ghost btn-sm" type="button">Limpar grade</button>
+            <button id="btn-cw-limpar" class="btn btn-ghost btn-sm" type="button">Limpar</button>
           </div>
         </div>
 
         <aside class="cw-clues-col" aria-label="Lista de pistas">
-          <div class="editorial-panel hud-panel">
-            <h3 class="panel-heading">→ Horizontais</h3>
-            <div id="cw-lista-h" class="cw-clues-list"></div>
-          </div>
-          <div class="editorial-panel hud-panel">
-            <h3 class="panel-heading">↓ Verticais</h3>
-            <div id="cw-lista-v" class="cw-clues-list"></div>
+          <div class="cw-clues-inner">
+            <div class="editorial-panel hud-panel cw-clues-panel">
+              <div class="cw-clues-panel-head">
+                <h3 class="panel-heading">→ Horizontais</h3>
+                <span id="cw-count-h" class="badge badge-period">0</span>
+              </div>
+              <div id="cw-lista-h" class="cw-clues-list"></div>
+            </div>
+            <div class="editorial-panel hud-panel cw-clues-panel">
+              <div class="cw-clues-panel-head">
+                <h3 class="panel-heading">↓ Verticais</h3>
+                <span id="cw-count-v" class="badge badge-period">0</span>
+              </div>
+              <div id="cw-lista-v" class="cw-clues-list"></div>
+            </div>
           </div>
         </aside>
       </div>
@@ -2298,7 +2308,7 @@
 
   <footer class="app-footer">
     <p>
-      <strong>Caderno de Estudo</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.9.0 · WCAG · Offline. <button id="btn-autor-footer" class="footer-autor-btn" type="button">Sobre o idealizador</button>
+      <strong>Caderno de Estudo</strong> · Autoria: <strong>Emerson Balbueno Teles</strong> · v4.9.1 · WCAG · Offline. <button id="btn-autor-footer" class="footer-autor-btn" type="button">Sobre o idealizador</button>
     </p>
   </footer>
 
