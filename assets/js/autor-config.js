@@ -1,21 +1,20 @@
 /**
- * Nota Técnica sobre o Idealizador — Caderno de Estudo
+ * Sobre Emerson Balbueno Teles — Caderno de Estudo
  * Arquivo separado para edição rápida sem alterar a lógica do aplicativo.
  *
- * Para adicionar projetos educacionais afins já publicados (ex.: Trilha da Informação),
- * basta incluir objetos no array `projetosRelacionados`:
- *   { nome: "Trilha da Informação", descricao: "Jogo educativo em Biblioteconomia e acessibilidade.", url: "https://emersonbalbueno.github.io/trilha-da-informacao-ufpb/" }
+ * Para listar futuramente iniciativas educacionais relacionadas, inclua objetos em `projetosRelacionados`:
+ *   { nome: "Nome do Projeto", descricao: "Descrição técnica breve.", url: "https://..." }
  */
-export const AUTOR_CONFIG = {
+export const AUTOR_CONFIG = Object.freeze({
   nome: "Emerson Balbueno Teles",
-  titulo: "Idealizador e Responsável Técnico",
-  formacao: "Graduando em Biblioteconomia",
+  titulo: "Sobre Emerson Balbueno Teles",
+  formacao: "Graduando em Biblioteconomia (UFPB) · Idealizador e Responsável Técnico",
   notaTecnica:
-    "Graduando em Biblioteconomia com atuação independente no desenvolvimento de recursos educacionais digitais voltados à mediação da informação, à organização do conhecimento e ao estudo ativo. Dedica-se à aplicação crítica, metodológica e responsável de inteligência artificial e tecnologias web abertas no meio acadêmico e no ensino — com foco em verificação documental (Vide Verso), acessibilidade (WCAG 2.1 AA/AAA) e funcionamento offline-first.",
-  principios: [
-    "Fidelidade às fontes e conferência humana de conteúdos acadêmicos (Vide Verso).",
+    "Graduando em Biblioteconomia pela Universidade Federal da Paraíba (UFPB), com atuação independente na concepção e no desenvolvimento de recursos educacionais digitais voltados à mediação da informação, à organização do conhecimento e ao estudo ativo. Dedica-se à aplicação crítica, metodológica e responsável de inteligência artificial e tecnologias web abertas no meio acadêmico e no ensino — com foco em verificação documental (Vide Verso), acessibilidade digital (WCAG 2.1 AA/AAA) e funcionamento offline-first.",
+  principios: Object.freeze([
+    "Rigor documental e conferência humana de conteúdos acadêmicos (Vide Verso).",
     "Acessibilidade digital (WCAG 2.1 AA/AAA), conforto sensorial e leitura facilitada.",
     "Privacidade local, arquitetura offline-first e acesso gratuito sem anúncios."
-  ],
-  projetosRelacionados: []
-};
+  ]),
+  projetosRelacionados: Object.freeze([])
+});

@@ -1,5 +1,12 @@
-const CACHE_SHELL = "caderno-estudo-shell-v23";
-const CACHE_DATA = "caderno-estudo-data-v23";
+/**
+ * sw.js — Service Worker Offline-First com Isolamento Estrito de Escopo
+ * Caderno de Estudo · v4.9.2 (cache v24)
+ * Autoria: Emerson Balbueno Teles
+ */
+
+const CACHE_SHELL = "caderno-estudo-shell-v24";
+const CACHE_DATA = "caderno-estudo-data-v24";
+const CADERNO_CACHE_PREFIX = "caderno-estudo-";
 
 const SHELL_ASSETS = [
   "./",
@@ -7,6 +14,7 @@ const SHELL_ASSETS = [
   "./manifest.json",
   "./assets/css/tokens.css",
   "./assets/css/app.css",
+  "./assets/js/integrity-guard.js",
   "./assets/js/storage.js",
   "./assets/js/text-prep.js",
   "./assets/js/study-engine.js",
@@ -45,25 +53,60 @@ const SHELL_ASSETS = [
   "./prompts/GUIA-CONFERENCIA-VIDE-VERSO.md"
 ];
 
+async function sanearCachesNoEscopo() {
+  const allowed = new Set([CACHE_SHELL, CACHE_DATA]);
+  const myScope = self.registration ? self.registration.scope : new URL("./", self.location.href).href;
+  const keys = await caches.keys();
+
+  await Promise.all(
+    keys.map(async (key) => {
+      if (allowed.has(key)) return;
+
+      if (key.startsWith(CADERNO_CACHE_PREFIX)) {
+        await caches.delete(key);
+        return;
+      }
+
+      try {
+        const foreignCache = await caches.open(key);
+        const reqs = await foreignCache.keys();
+        let removed = 0;
+        for (const req of reqs) {
+          if (req && typeof req.url === "string" && req.url.startsWith(myScope)) {
+            await foreignCache.delete(req);
+            removed += 1;
+          }
+        }
+        if (removed > 0) {
+          const left = await foreignCache.keys();
+          if (left.length === 0) {
+            await caches.delete(key);
+          }
+        }
+      } catch {
+        // Ignora cache inacessível
+      }
+    })
+  );
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_SHELL).then((cache) => cache.addAll(SHELL_ASSETS))
+    caches.open(CACHE_SHELL).then((cache) => cache.addAll(SHELL_ASSETS)).then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
-  const allowed = new Set([CACHE_SHELL, CACHE_DATA]);
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => !allowed.has(key))
-          .map((key) => caches.delete(key))
-      )
-    )
-  );
-  self.clients.claim();
+  event.waitUntil(sanearCachesNoEscopo().then(() => self.clients.claim()));
+});
+
+self.addEventListener("message", (event) => {
+  if (!event.data) return;
+  if (event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  } else if (event.data.type === "PURGE_FOREIGN_AGENTS") {
+    event.waitUntil(sanearCachesNoEscopo());
+  }
 });
 
 self.addEventListener("fetch", (event) => {
@@ -73,34 +116,37 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Configuração Pix: network-first com revalidação para refletir alterações sem trocar versão do cache
+  const myScope = self.registration ? self.registration.scope : new URL("./", self.location.href).href;
+  if (!url.href.startsWith(myScope)) return;
+
   if (url.pathname.endsWith("/pix-config.js") || url.pathname.endsWith("/autor-config.js")) {
     event.respondWith(
       fetch(request, { cache: "no-cache" })
         .then((response) => {
           if (response && response.ok && response.type === "basic") {
             const clone = response.clone();
-            caches.open(CACHE_SHELL).then((cache) => cache.put(request, clone));
+            event.waitUntil(caches.open(CACHE_SHELL).then((cache) => cache.put(request, clone)));
           }
           return response;
         })
         .catch(() =>
-          caches.match(request).then(
-            (cached) => cached || new Response("", { status: 503, statusText: "Offline" })
+          caches.open(CACHE_SHELL).then((cache) =>
+            cache.match(request).then(
+              (cached) => cached || new Response("", { status: 503, statusText: "Offline" })
+            )
           )
         )
     );
     return;
   }
 
-  // Baralhos e arquivos de estudo: stale-while-revalidate com fallback seguro offline
   if (url.pathname.includes("/estudos/") && url.pathname.endsWith(".json")) {
     event.respondWith(
       caches.open(CACHE_DATA).then(async (cache) => {
         const cached = await cache.match(request);
         const networkPromise = fetch(request)
           .then((response) => {
-            if (response && response.ok) {
+            if (response && response.ok && response.type === "basic") {
               cache.put(request, response.clone());
             }
             return response;
@@ -112,9 +158,11 @@ self.addEventListener("fetch", (event) => {
           return cached;
         }
         const fresh = await networkPromise;
+        if (fresh) return fresh;
+        const shellCache = await caches.open(CACHE_SHELL);
+        const fromShell = await shellCache.match(request);
         return (
-          fresh ||
-          (await caches.match(request)) ||
+          fromShell ||
           new Response("{}", {
             status: 503,
             statusText: "Offline",
@@ -126,26 +174,46 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Demais ativos: cache-first com fallback controlado quando offline
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request)
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request, { cache: "no-cache" })
         .then((response) => {
           if (response && response.ok && response.type === "basic") {
-            const clone = response.clone();
-            caches.open(CACHE_SHELL).then((cache) => cache.put(request, clone));
+            const c1 = response.clone();
+            const c2 = response.clone();
+            event.waitUntil(
+              caches.open(CACHE_SHELL).then((cache) =>
+                Promise.all([cache.put("./index.html", c1), cache.put("./", c2)])
+              )
+            );
           }
           return response;
         })
-        .catch(() => {
-          if (request.mode === "navigate") {
-            return caches.match("./index.html").then(
-              (fallback) => fallback || new Response("Offline", { status: 503, statusText: "Offline" })
-            );
-          }
-          return new Response("", { status: 503, statusText: "Offline" });
-        });
-    })
+        .catch(() =>
+          caches.open(CACHE_SHELL).then((cache) =>
+            cache.match("./index.html").then(
+              (fallback) => fallback || cache.match("./") || new Response("Offline", { status: 503, statusText: "Offline" })
+            )
+          )
+        )
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.open(CACHE_SHELL).then((cache) =>
+      cache.match(request).then((cached) => {
+        if (cached) return cached;
+        return fetch(request)
+          .then((response) => {
+            if (response && response.ok && response.type === "basic") {
+              const clone = response.clone();
+              event.waitUntil(cache.put(request, clone));
+            }
+            return response;
+          })
+          .catch(() => new Response("", { status: 503, statusText: "Offline" }));
+      })
+    )
   );
 });

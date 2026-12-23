@@ -335,9 +335,10 @@ export function limparErrorLog() {
 /* --- BACKUP PORTÁTIL COMPLETO --- */
 export function exportarBackupCompleto() {
   return {
-    backupVersion: "4.9.1",
+    backupVersion: "4.9.2",
     exportadoEm: new Date().toISOString(),
     app: "Caderno de Estudo",
+    appId: "caderno-de-estudo",
     prefs: getPrefs(),
     progresso: getAllProgress(),
     baralhosImportados: getImportedDecksMap(),
@@ -355,8 +356,14 @@ export function restaurarBackupCompleto(data) {
   if (!data || typeof data !== "object" || Array.isArray(data)) {
     return { ok: false, erro: "Arquivo de backup inválido." };
   }
-  if (data.app !== "Caderno de Estudo" || typeof data.backupVersion !== "string") {
-    return { ok: false, erro: "Este arquivo não é um backup válido do Caderno de Estudo." };
+  if (temChaveProibidaProto(data)) {
+    return { ok: false, erro: "Backup bloqueado pela trava de segurança: estrutura incompatível." };
+  }
+  if (data.baralho && Array.isArray(data.cartas)) {
+    return { ok: false, erro: "Este arquivo é um baralho de cartas, não um Backup Portátil. Use 'Importar .json' na Estante." };
+  }
+  if (data.app !== "Caderno de Estudo" || typeof data.backupVersion !== "string" || (data.appId && data.appId !== "caderno-de-estudo")) {
+    return { ok: false, erro: "Arquivo bloqueado pela trava de conteúdo: não é um backup oficial do Caderno de Estudo." };
   }
 
   let falhas = 0;
@@ -395,10 +402,35 @@ export function restaurarBackupCompleto(data) {
   return { ok: true };
 }
 
+function temChaveProibidaProto(obj, prof = 0) {
+  if (!obj || typeof obj !== "object" || prof > 6) return false;
+  if (Object.prototype.hasOwnProperty.call(obj, "__proto__") ||
+      Object.prototype.hasOwnProperty.call(obj, "constructor") ||
+      Object.prototype.hasOwnProperty.call(obj, "prototype")) {
+    return true;
+  }
+  const valores = Array.isArray(obj) ? obj : Object.values(obj);
+  for (let i = 0; i < Math.min(valores.length, 60); i += 1) {
+    if (valores[i] && typeof valores[i] === "object" && temChaveProibidaProto(valores[i], prof + 1)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 export function validarBaralhoJSON(data) {
   const erros = [];
   if (!data || typeof data !== "object" || Array.isArray(data)) {
-    return { valido: false, erros: ["O arquivo precisa ser um objeto JSON válido."] };
+    return { valido: false, erros: ["Arquivo recusado: o conteúdo precisa ser um objeto JSON válido do Caderno de Estudo."] };
+  }
+  if (temChaveProibidaProto(data)) {
+    return { valido: false, erros: ["Arquivo bloqueado pela trava de segurança: estrutura JSON suspeita ou incompatível."] };
+  }
+  if (data.app === "Caderno de Estudo" && typeof data.backupVersion === "string") {
+    return { valido: false, erros: ["Este arquivo é um Backup Portátil, não um baralho. Use o botão 'Backup Portátil (.json)' no Menu para restaurá-lo."] };
+  }
+  if (typeof data.start_url === "string" || typeof data.short_name === "string" || typeof data.dependencies === "object" || typeof data.devDependencies === "object" || (typeof data.appId === "string" && data.appId !== "caderno-de-estudo")) {
+    return { valido: false, erros: ["Arquivo bloqueado pela trava de conteúdo: este JSON pertence a configuração externa ou outro aplicativo, não a um baralho de estudo."] };
   }
 
   if (typeof data.schemaVersion !== "string" || !data.schemaVersion.trim()) {

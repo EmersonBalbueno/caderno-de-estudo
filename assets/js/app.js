@@ -22,6 +22,7 @@ import { PdfLibraryModule } from "./pdf-module.js";
 import { exportarBaralhoPDF } from "./pdf-export.js";
 import { PIX_CONFIG } from "./pix-config.js";
 import { AUTOR_CONFIG } from "./autor-config.js";
+import { iniciarGuardiaoIntegridade } from "./integrity-guard.js";
 
 const DIFF_LABELS = {
   facil: "FÁCIL",
@@ -2645,9 +2646,10 @@ function inicializarEventosGlobais() {
 }
 
 function registrarServiceWorker() {
+  iniciarGuardiaoIntegridade();
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {
+      navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" }).catch(() => {
         // Ambiente sem contexto seguro (ex.: file://)
       });
     });
