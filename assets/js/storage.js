@@ -335,7 +335,7 @@ export function limparErrorLog() {
 /* --- BACKUP PORTÁTIL COMPLETO --- */
 export function exportarBackupCompleto() {
   return {
-    backupVersion: "4.9.2",
+    backupVersion: "4.9.3",
     exportadoEm: new Date().toISOString(),
     app: "Caderno de Estudo",
     appId: "caderno-de-estudo",

@@ -4148,6 +4148,433 @@ html[data-contrast="high"] .cw-num-arrow {
   color: #000000 !important;
 }
 
+
+/* =====================================================================
+   v4.9.3 — LAYOUT FUTURISTA METÁLICO-EDITORIAL DAS PALAVRAS CRUZADAS
+   ===================================================================== */
+.cw-top-strip {
+  gap: 12px;
+  margin-bottom: var(--space-4);
+}
+
+.cw-status-card {
+  position: relative;
+  overflow: hidden;
+  border-top: 2px solid var(--gold-mid);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    0 10px 26px -14px rgba(10, 18, 28, 0.35);
+}
+
+.cw-status-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 140px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #38BDF8, #FFD659);
+  pointer-events: none;
+}
+
+.cw-active-clue {
+  position: relative;
+  border: 1.25px solid var(--gold-border);
+  border-left: 4px solid var(--gold-mid);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 12px 28px -14px rgba(10, 18, 28, 0.38);
+}
+
+.cw-dir-pill {
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #243244 0%, #111823 60%, #1D293A 100%);
+  color: #FFE99E;
+  border: 1.25px solid rgba(228, 172, 52, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 2px 10px rgba(8, 14, 24, 0.32);
+  letter-spacing: 0.08em;
+}
+
+/* Chassi principal da matriz das cruzadas (console metálico futurista) */
+.cw-grid-chassis {
+  position: relative;
+  background:
+    radial-gradient(circle at 14% 10%, rgba(56, 189, 248, 0.14), transparent 42%),
+    radial-gradient(circle at 88% 90%, rgba(228, 172, 52, 0.15), transparent 44%),
+    linear-gradient(155deg, #1A2433 0%, #0E1520 52%, #172130 100%);
+  border: 1.5px solid rgba(228, 172, 52, 0.62);
+  border-radius: 16px;
+  padding: clamp(0.9rem, 2vw, 1.25rem);
+  box-shadow:
+    inset 0 0 0 1px rgba(168, 194, 224, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 20px 44px -18px rgba(6, 11, 20, 0.72);
+}
+
+.cw-grid-chassis::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.65), rgba(255, 214, 89, 0.85), rgba(56, 189, 248, 0.65), transparent);
+  pointer-events: none;
+}
+
+/* Faixa de telemetria / legenda integrada ao chassi escuro */
+.cw-grid-legend {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(10, 16, 25, 0.78);
+  border: 1px solid rgba(228, 172, 52, 0.34);
+  border-left: 3px solid #38BDF8;
+  color: #DCE8F5;
+  font-size: 0.77rem;
+  line-height: 1.48;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.cw-grid-legend strong {
+  color: #FFD659;
+}
+
+.cw-grid-scroll {
+  padding: 2px 0;
+}
+
+/* Cavidade interna da matriz */
+.cw-grid {
+  gap: 3.5px;
+  padding: 7px;
+  border-radius: 12px;
+  background: rgba(6, 10, 17, 0.76);
+  border: 1px solid rgba(148, 178, 210, 0.24);
+  box-shadow:
+    inset 0 4px 16px rgba(0, 0, 0, 0.68),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.cw-cell {
+  border-radius: 6px;
+}
+
+/* Blocos vazios com acabamento de metal usinado/hachura tecnológica discreta */
+.cw-cell.is-block {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.024) 0 2px,
+      transparent 2px 6px
+    ),
+    linear-gradient(145deg, #16202E 0%, #0C121B 100%);
+  border: 1px solid rgba(130, 160, 195, 0.13);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.62);
+}
+
+/* Teclas de letra em metal-porcelana chanfrado */
+.cw-cell.is-letter {
+  background: linear-gradient(160deg, #FFFFFF 0%, #EEF4FA 100%);
+  border: 1.25px solid rgba(148, 174, 200, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 0 rgba(18, 34, 52, 0.14),
+    0 2px 5px rgba(0, 0, 0, 0.34);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+:root[data-theme="dark"] .cw-cell.is-letter {
+  background: linear-gradient(160deg, #1E2E40 0%, #131E2C 100%);
+  border-color: rgba(130, 168, 204, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45),
+    0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+.cw-cell.is-letter:hover {
+  border-color: #E4AC34;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 0 0 1px rgba(228, 172, 52, 0.45),
+    0 3px 8px rgba(0, 0, 0, 0.42);
+}
+
+/* Feixe de seleção da palavra ativa */
+.cw-cell.is-word-active {
+  background: linear-gradient(160deg, #EAF6FF 0%, #D4EAF9 100%);
+  border: 1.5px solid #2B8AC6;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 8px rgba(56, 189, 248, 0.28);
+}
+
+:root[data-theme="dark"] .cw-cell.is-word-active {
+  background: linear-gradient(160deg, #1B3B54 0%, #122A3E 100%);
+  border-color: #38BDF8;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 10px rgba(56, 189, 248, 0.34);
+}
+
+/* Célula sob foco (alvo dourado luminoso) */
+.cw-cell.is-cell-active {
+  background: linear-gradient(160deg, #FFF7DC 0%, #FBE6A4 100%);
+  border: 2px solid #E4AC34;
+  box-shadow:
+    0 0 0 2px rgba(228, 172, 52, 0.42),
+    0 0 14px rgba(255, 214, 89, 0.48);
+  z-index: 4;
+}
+
+:root[data-theme="dark"] .cw-cell.is-cell-active {
+  background: linear-gradient(160deg, #473612 0%, #2F230B 100%);
+  border-color: #FFD659;
+  box-shadow:
+    0 0 0 2px rgba(255, 214, 89, 0.45),
+    0 0 14px rgba(255, 214, 89, 0.4);
+}
+
+/* Estados semânticos com brilho metálico sutil */
+.cw-cell.is-ok {
+  background: linear-gradient(160deg, #E8FAF0 0%, #CEEFE0 100%);
+  border: 1.5px solid #168052;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 0 6px rgba(22, 163, 74, 0.24);
+}
+
+:root[data-theme="dark"] .cw-cell.is-ok {
+  background: linear-gradient(160deg, #133B2A 0%, #0C291D 100%);
+  border-color: #34D399;
+}
+
+.cw-cell.is-reveal {
+  background: linear-gradient(160deg, #FFF6DC 0%, #F6E3AF 100%);
+  border: 1.5px solid #D49A26;
+}
+
+:root[data-theme="dark"] .cw-cell.is-reveal {
+  background: linear-gradient(160deg, #3D2E11 0%, #2B200B 100%);
+  border-color: #E4AC34;
+}
+
+.cw-cell.is-err {
+  background: linear-gradient(160deg, #FFEBEF 0%, #F9D2DA 100%);
+  border: 1.5px solid #B91C3C;
+}
+
+:root[data-theme="dark"] .cw-cell.is-err {
+  background: linear-gradient(160deg, #451520 0%, #2E0D15 100%);
+  border-color: #FB7185;
+}
+
+/* Selo de índice de precisão (compacto, nítido e sem encostar na letra) */
+.cw-num {
+  padding: 1px 3.5px 1.5px 2.5px;
+  border-bottom-right-radius: 5px;
+  background: linear-gradient(135deg, #1D293B 0%, #0E1520 100%);
+  border-right: 1px solid rgba(255, 214, 89, 0.55);
+  border-bottom: 1px solid rgba(255, 214, 89, 0.55);
+  font-size: clamp(0.52rem, 0.78vw, 0.64rem);
+  gap: 1px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.42);
+}
+
+.cw-num-arrow {
+  color: #FFD659;
+  font-size: 1.04em;
+}
+
+.cw-input {
+  padding: 12px 0 1px 2px;
+  font-size: clamp(0.76rem, 1.24vw, 1.02rem);
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 560px) {
+  .cw-grid {
+    padding: 4px;
+    gap: 2.5px;
+  }
+  .cw-num {
+    padding: 1px 2.5px 1px 2px;
+    font-size: 0.5rem;
+  }
+  .cw-input {
+    padding: 10px 0 0 1px;
+    font-size: 0.75rem;
+  }
+}
+
+/* Dock futurista de comandos abaixo da grade */
+#tela-cruzadas .cw-toolbar {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #192332 0%, #0F1622 55%, #16202F 100%);
+  border: 1.25px solid rgba(228, 172, 52, 0.56);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 12px 28px -14px rgba(6, 11, 20, 0.65);
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#tela-cruzadas .reveal-pill-group {
+  background: rgba(8, 13, 22, 0.72);
+  border: 1px solid rgba(228, 172, 52, 0.48);
+  border-radius: 10px;
+  padding: 3px 5px;
+}
+
+#tela-cruzadas .reveal-pill-label {
+  color: #CBD8E6;
+}
+
+#tela-cruzadas #btn-cw-limpar {
+  background: rgba(30, 42, 58, 0.85);
+  color: #E4EEF8;
+  border: 1px solid rgba(148, 178, 210, 0.42);
+}
+
+#tela-cruzadas #btn-cw-limpar:hover {
+  background: rgba(45, 62, 84, 0.95);
+  border-color: #E4AC34;
+  color: #FFF0B8;
+}
+
+/* Painéis laterais de pistas com estética HUD editorial */
+.cw-clues-panel {
+  border: 1.25px solid var(--gold-border);
+  border-top: 2.5px solid var(--graphite-mid);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 14px 30px -16px rgba(10, 18, 28, 0.36);
+}
+
+.cw-clues-panel-head {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gold-border-soft);
+}
+
+.cw-clues-panel-head .panel-heading {
+  font-size: 0.96rem;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cw-clues-panel-head .badge {
+  background: linear-gradient(135deg, #253345 0%, #121A26 100%);
+  color: #FFD659;
+  border: 1px solid rgba(228, 172, 52, 0.65);
+  min-width: 28px;
+  text-align: center;
+}
+
+.cw-clue-item {
+  border-left: 3px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-shadow: 0 2px 6px -3px rgba(10, 18, 28, 0.14);
+}
+
+.cw-clue-item:hover {
+  border-left-color: #E4AC34;
+  transform: translateX(2px);
+}
+
+.cw-clue-item.is-active {
+  background: linear-gradient(135deg, #233144 0%, #111824 62%, #1C2838 100%);
+  color: #F4F8FC;
+  border-color: rgba(228, 172, 52, 0.85);
+  border-left: 4px solid #38BDF8;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 6px 16px -6px rgba(8, 14, 24, 0.55);
+}
+
+.cw-clue-item.is-solved {
+  border-left: 4px solid #168052;
+}
+
+.cw-clue-item.is-solved .cw-clue-text {
+  text-decoration-color: rgba(14, 90, 56, 0.45);
+}
+
+.cw-clue-len {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(127, 147, 168, 0.14);
+  font-size: 0.7rem;
+}
+
+.cw-clue-item.is-active .cw-clue-len {
+  background: rgba(255, 214, 89, 0.18);
+  color: #FFE99E;
+  opacity: 1;
+}
+
+/* Proteção total para Baixo Estímulo Sensorial & Alto Contraste WCAG AAA */
+html[data-low-sensory="true"] .cw-grid-chassis,
+html[data-low-sensory="true"] .cw-cell,
+html[data-low-sensory="true"] .cw-clue-item {
+  box-shadow: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+html[data-low-sensory="true"] .cw-grid-chassis::before,
+html[data-low-sensory="true"] .cw-status-card::after {
+  display: none !important;
+}
+
+html[data-contrast="high"] .cw-grid-chassis,
+html[data-contrast="high"] .cw-grid,
+html[data-contrast="high"] #tela-cruzadas .cw-toolbar,
+html[data-contrast="high"] #tela-cruzadas .reveal-pill-group {
+  background: #000000 !important;
+  background-image: none !important;
+  border: 2px solid #FFE600 !important;
+  box-shadow: none !important;
+}
+
+html[data-contrast="high"] .cw-grid-chassis::before,
+html[data-contrast="high"] .cw-status-card::after {
+  display: none !important;
+}
+
+html[data-contrast="high"] .cw-cell.is-block {
+  background: #242424 !important;
+  border: 1px solid #666666 !important;
+  box-shadow: none !important;
+}
+
+html[data-contrast="high"] .cw-cell.is-letter {
+  background: #000000 !important;
+  border: 2px solid #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+html[data-contrast="high"] .cw-cell.is-word-active {
+  background: #002840 !important;
+  border: 2px solid #FFE600 !important;
+}
+
+html[data-contrast="high"] .cw-cell.is-cell-active {
+  background: #332E00 !important;
+  border: 2.5px solid #FFE600 !important;
+}
+
+html[data-contrast="high"] #tela-cruzadas #btn-cw-limpar {
+  background: #000000 !important;
+  color: #FFE600 !important;
+  border: 2px solid #FFE600 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; transform: none !important; }
   .btn-pix-accent { animation: none !important; }
